@@ -389,6 +389,110 @@ export const ACADEMIC_DOCUMENTS: CourseDocument[] = [
       'η_O = (J / 2π) · (K_T / K_Q)'
     ],
     recommendedFor: 'Marine Engineering Cadets, Naval Architecture Undergraduates & Ship Trial Teams'
+  },
+  {
+    id: 'nit-srt-06107-p1',
+    title: 'Ship Design Methodology I: Phases, Canals & Deadweight Ratio',
+    subtitle: 'Design spiral (J.H. Evans), Panama & St. Lawrence Seaway limits, and Deadweight Coefficient CD',
+    code: 'NIT SRT 06107 (P1)',
+    category: 'naval-architecture',
+    categoryLabel: 'Ship Design Methodology',
+    source: 'National Institute of Transport (NIT), Dar es Salaam',
+    author: 'Department of Maritime Transport & Naval Architecture (SRT 06107 & G6107)',
+    filename: 'Ship_Design_Methodology_1N_4d5d64d5.pdf',
+    filePath: '/assets/aistudio/Ship_Design_Methodology_1N_4d5d64d5.pdf',
+    fileSize: '1.0 MB',
+    description: 'Part 1 of the NIT Ship Design Methodology series detailing the four sequential stages of ship design (Concept, Preliminary, Contract, Detail), J.H. Evans (1959) Iterative Design Spiral, international canal & port dimensional constraints (Panama Canal & St. Lawrence Seaway), and initial displacement estimation via the Deadweight Coefficient (CD = dwt / W).',
+    keyTopics: [
+      '4 Design Phases: Concept, Preliminary, Contract & Detail Design',
+      'J.H. Evans (1959) Iterative Ship Design Spiral',
+      'Panama Canal Limits: L ≤ 289.56m, B ≤ 32.26m, T ≤ 12.04m TFW',
+      'St. Lawrence Seaway Limits: L ≤ 225.5m, B ≤ 23.8m, T ≤ 8.0m',
+      'Deadweight Coefficient CD = dwt / (lwt + dwt)',
+      'Typical CD Benchmarks: Oil Tankers (0.80-0.86) vs Ro-Ro (0.30)'
+    ],
+    keyFormulas: [
+      'W = lwt + dwt',
+      'C_D = dwt / W'
+    ],
+    recommendedFor: 'Naval Architecture Students, Marine Surveyors & Shipowners Technical Representatives'
+  },
+  {
+    id: 'nit-srt-06107-p2',
+    title: 'Ship Design Methodology II: Principal Length Estimation',
+    subtitle: 'Cube root format, Geosim law, Schneekluth, Ayre, Posdunine & Völker length equations',
+    code: 'NIT SRT 06107 (P2)',
+    category: 'naval-architecture',
+    categoryLabel: 'Ship Design Methodology',
+    source: 'National Institute of Transport (NIT), Dar es Salaam',
+    author: 'Department of Maritime Transport & Naval Architecture (SRT 06107 & G6107)',
+    filename: 'Ship_Design_Methodology_2_ecaf61a5.pdf',
+    filePath: '/assets/aistudio/Ship_Design_Methodology_2_ecaf61a5.pdf',
+    fileSize: '935 KB',
+    description: 'Part 2 of the NIT Ship Design Methodology series devoted to determining optimal ship length (LBP) during preliminary sizing. Derives the Cube Root Format from Archimedes displacement, Geometric Similarity (Geosim) scaling laws, and empirical length equations by Schneekluth, Ayre, Posdunine (Wageningen corrected), and Völker (1974).',
+    keyTopics: [
+      'Cube Root Format from dwt, (L/B), (B/H), CB & CD',
+      'Geosim (Geometric Similarity) cubic scaling law: (L2/L1)³ = W2/W1',
+      'Schneekluth Length Formula (Δ ≥ 1000t, 0.16 ≤ Fn ≤ 0.32)',
+      'Ayre Formula relating L / ∇^(1/3) to speed-length ratio',
+      'Posdunine Formula (Wageningen C = 7.25 for 15.5-18.5 knots)',
+      'Völker (1974) statistical hull length adjustments'
+    ],
+    keyFormulas: [
+      'L = [ (dwt · (L/B)² · (B/H)) / (ρ · C_B · C_D) ]^(1/3)',
+      '(L2 / L1)³ = W2 / W1',
+      'L_PP = Δ^0.3 · V^0.3 · 3.2 · (C_B + 0.5) / ((0.145 / Fn) + 0.5)'
+    ],
+    recommendedFor: 'Naval Architecture Degree Candidates, Preliminary Ship Designers & Estimators'
+  },
+  {
+    id: 'nit-srt-g7104-prop',
+    title: 'Marine Propulsion Systems: Prime Movers & Propulsors',
+    subtitle: 'Brayton, Rankine, Diesel CI & Electric cycles, shafting trains & 360° azimuthing pods',
+    code: 'NIT SRT G7104',
+    category: 'propulsion',
+    categoryLabel: 'Ship Propulsion & Prime Movers',
+    source: 'National Institute of Transport (NIT), Dar es Salaam',
+    author: 'Lecturer Joseph Luanda — Department of Marine Engineering',
+    filename: 'SHIP_PROPULSIONdocx_260120_114642_10003367.pdf',
+    filePath: '/assets/aistudio/SHIP_PROPULSIONdocx_260120_114642_10003367.pdf',
+    fileSize: '71 KB',
+    description: 'Foundational NIT SRT G7104 propulsion engineering paper breaking down the three essential links of marine propulsion: Prime Movers (compression-ignition Diesel, Brayton-cycle Gas Turbine, Rankine-cycle Steam Turbine, Electromagnetic Electric Motors), Transmission Trains (thrust block, intermediate & tail shafts, reduction gears), and Propulsors (screw propellers, waterjets, and 360° azimuthing pods).',
+    keyTopics: [
+      'Prime Movers: Diesel (Compression Ignition) vs Gas Turbine (Brayton)',
+      'Steam Turbine (Rankine Cycle) & Electric Pod Propulsion',
+      'Transmission Train: Thrust Shaft, Intermediate Shaft & Stern Tube',
+      'Screw Propeller vs High-Speed Waterjet vs 360° Azimuth Pod',
+      'Mechanical Torque Transmission & Stern Tube Sealing Integrity'
+    ],
+    recommendedFor: 'NIT SRT G7104 Candidates, Marine Engineering Cadets & Watchkeeping Officers'
+  },
+  {
+    id: 'nit-srt-04104-p1-illus',
+    title: 'Ship Knowledge & Equipment I (Illustrated Geometry Edition)',
+    subtitle: 'Full sectional nomenclature (camber, sheer, flare, tumblehome, deadrise) & lines plan',
+    code: 'NIT SRT 04104 (ILLUS)',
+    category: 'naval-architecture',
+    categoryLabel: 'Hull Geometry & Terminology',
+    source: 'National Institute of Transport (NIT), Dar es Salaam',
+    author: 'Maritime Transport & Naval Architecture Faculty',
+    filename: 'Ship_Knowledge_and_Equipments_01_31dad8ed.pdf',
+    filePath: '/assets/aistudio/Ship_Knowledge_and_Equipments_01_31dad8ed.pdf',
+    fileSize: '2.4 MB',
+    description: 'High-resolution illustrated edition of NIT SRT 04104 Part 1 featuring visual hull diagrams for transverse section features (camber/round of beam, sheer, flare, tumblehome, rise of floor/deadrise, bilge radius, freeboard), orthogonal projection planes (Body Plan, Sheer Plan, Half-Breadth Plan), and Tonnes Per Centimeter (TPC) hydrostatic calculations.',
+    keyTopics: [
+      'Transverse Section Diagrams: Camber, Deadrise, Flare & Tumblehome',
+      'Sheer profile, Molded Depth (D), Draft (d) & Statutory Freeboard',
+      'Waterplane Coefficient CW = WPA / (L × B)',
+      'Block, Midship & Prismatic Coefficient Relationships (CP = CB / CM)',
+      'TPC = WPA(m²) × (1/100) × δ (Water Density)'
+    ],
+    keyFormulas: [
+      'C_W = WPA / (L × B)',
+      'C_P = ∇ / (L × A_m) = C_b / C_m',
+      'TPC = WPA × (1 / 100) × δ'
+    ],
+    recommendedFor: 'First Year Naval Architecture & Marine Engineering Students, Deck Cadets'
   }
 ];
 
@@ -398,7 +502,7 @@ export const AcademicLibrarySection: React.FC = () => {
   const [activePdfModal, setActivePdfModal] = useState<CourseDocument | null>(null);
 
   const categories = [
-    { id: 'all', label: 'All Documents (13 Courses)' },
+    { id: 'all', label: `All Documents (${ACADEMIC_DOCUMENTS.length} Courses)` },
     { id: 'naval-architecture', label: 'Naval Architecture' },
     { id: 'stability', label: 'Stability & Exercises' },
     { id: 'propulsion', label: 'Propulsion Systems' },
@@ -435,8 +539,8 @@ export const AcademicLibrarySection: React.FC = () => {
             </div>
 
             <div className="space-y-1.5">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFC107]/10 border border-[#FFC107]/30 text-[#FFC107] text-xs font-bold uppercase tracking-wider">
-                <GraduationCap className="w-3.5 h-3.5" />
+              <div className="inline-flex items-center gap-2 text-[#FFC107] text-xs font-bold uppercase tracking-wider">
+                <GraduationCap className="w-4 h-4" />
                 <span>National Institute of Transport (NIT) Courseware & Textbooks</span>
               </div>
               <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-white editorial-font tracking-tight">
@@ -450,11 +554,11 @@ export const AcademicLibrarySection: React.FC = () => {
 
           <div className="shrink-0 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full lg:w-auto">
             <div className="p-3 bg-zinc-900/80 rounded-2xl border border-white/10 text-center">
-              <span className="block text-2xl font-black text-[#FFC107]">13</span>
+              <span className="block text-2xl font-black text-[#FFC107] tabular-nums">{ACADEMIC_DOCUMENTS.length}</span>
               <span className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider">Official Modules</span>
             </div>
             <div className="p-3 bg-zinc-900/80 rounded-2xl border border-white/10 text-center">
-              <span className="block text-2xl font-black text-emerald-400">100%</span>
+              <span className="block text-2xl font-black text-emerald-400 tabular-nums">100%</span>
               <span className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider">Free PDF Access</span>
             </div>
           </div>

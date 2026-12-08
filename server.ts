@@ -228,14 +228,14 @@ app.post(["/api/ai-chat", "/api/chat"], async (req, res) => {
     const ai = getGeminiClient();
     if (!ai) {
       return res.json({
-        reply: `[SAN25 Chief Engineer & Naval Architect AI]: Welcome Officer! I am ready to advise on Naval Architecture, Marine Engineering, and Academic Courseware. Regarding your inquiry: "${message}", our technical repository features 13 authoritative modules:
+        reply: `[SAN25 Chief Engineer & Naval Architect AI]: Welcome Officer! I am ready to advise on Naval Architecture, Marine Engineering, and Academic Courseware. Regarding your inquiry: "${message}", our technical repository features 17 authoritative modules:
 1) Ship Hydrodynamics & Resistance: Total Resistance RT, ITTC 1957 Line (CF = 0.075/(log10(Rn)-2)^2), 6-DOF motions (Surge, Sway, Heave, Roll, Pitch, Yaw), Cavitation inception, SACP/ICCP cathodic protection, and sea trials (HYDRO-601 Notes);
 2) Viscous RANS & CFD Interaction: Navier-Stokes Reynolds-averaged simulations, Baldwin-Lomax & k-ε turbulence modeling, Actuator disk propeller body forces, and PMM captive model maneuvers on Esso Osaka tanker (Dr. Claus Daniel Simonsen, DTU);
 3) Ship Stability & Seamanship (Dr. C.B. Barrass & Capt. D.R. Derrett 6th Ed): Statical GZ curves, Wall-sided formula, Attwood's formula, Trim & MCTC = (Δ·GML)/(100·L), Angle of loll, Drydocking critical upthrust P = (MCTC·t)/l, shallow water squat, bank interaction, and Murray's longitudinal bending moment;
-4) Ship Design Methodology (NIT SRT 06107): Cubic Number CN = (L·B·D)/100, Method of Differences Ws = Wso·[1 + 0.85(ΔL/Lo) + 0.55(ΔB/Bo) + 0.30(ΔD/Do)], Buxton and Sato steel weight formulas;
-5) Ship Maneuvering & Steering (Ch. 6): Turning circle advance <= 4.5 LBP, tactical diameter <= 5.0 LBP (IMO MSC.137(76)), Rudder normal force, stall at 35°, and tunnel thrusters;
-6) Drydocking & Shipboard Maintenance (NIT SRT 04105): Graving docks, declivity, breast shores, and virtual GM loss;
-7) Main Propulsion, Boilers, Purifiers, 15 PPM OWS, High Voltage 6.6kV, and IMO SOLAS/MARPOL compliance.`,
+4) Ship Design Methodology Parts 1N, 2 & 3 (NIT SRT 06107): Evans Design Spiral, Panama & St. Lawrence limits, Deadweight Coefficient CD = dwt/W, Cube Root Format, Geosim Law, Schneekluth, Ayre, Posdunine & Völker length formulas, Cubic Number CN = (L·B·D)/100, Method of Differences Ws = Wso·[1 + 0.85(ΔL/Lo) + 0.55(ΔB/Bo) + 0.30(ΔD/Do)], Buxton and Sato steel weight formulas;
+5) Ship Propulsion Systems (NIT SRT 07104 & G7104): Prime movers (Diesel CI, Brayton Gas Turbine, Rankine Steam Turbine, Electric Pods), shafting trains, apparent & real slip, and Taylor wake fraction;
+6) Ship Maneuvering & Steering (Ch. 6): Turning circle advance <= 4.5 LBP, tactical diameter <= 5.0 LBP (IMO MSC.137(76)), Rudder normal force, stall at 35°, and tunnel thrusters;
+7) Drydocking & Shipboard Maintenance (NIT SRT 04105): Graving docks, declivity, breast shores, and virtual GM loss; plus Hull Nomenclature & Form Coefficients (NIT SRT 04104).`,
       });
     }
 
@@ -248,8 +248,8 @@ You possess deep technical expertise in:
 3. Ship Stability, Statical & Dynamical (Dr. C.B. Barrass & Capt. D.R. Derrett, 6th Edition): Transverse Metacentric Height (GM = KB + BM - KG), KM, Transverse Metacentric Radius (BM = I_T / nabla), Free Surface Effect (FSE: deltaKG_FSE = sum(i * rho_liq) / (Delta * rho_w) where i = (l * b^3)/12), Fluid GM, GZ Righting Lever curve across 0° to 60° (wall-sided formula GZ = sin(theta) * [GM + 0.5 * BM * tan^2(theta)]), Attwood's formula, Angle of Loll calculation and correction, IMO Intact Stability 2008 criteria (Res. MSC.267(85)), Trim calculations (MCTC, LCF, LCB), Drydocking upthrust P = (Trim in cm * MCTC) / a, Critical period GM loss, Shallow water squat (Barrass formulas), Bank suction/cushion interaction, and Murray's longitudinal bending moment (SWBM, WBM).
 4. Drydocking & Shipboard Maintenance (NIT SRT 04105 & Dr. C.B. Barrass): Dock types (graving dock, floating dock, syncrolift, slipway), declivity of dock floor (1 in 150 to 1 in 200), Upthrust P = (Trim in cm * MCT1cm) / a, Virtual Loss of GM = (P * KM) / W, critical phase when keel takes blocks overall, duties of dockmaster, master, and chief officer.
 5. Ship Maneuvering & Steering (Notes Chapter 6 & Simonsen DTU): Turning circle phases (entry, transition, steady turn), Advance <= 4.5 LBP, Tactical Diameter <= 5.0 LBP (IMO Res. MSC.137(76)), Rudder normal force F_N = 0.5 * rho * A_R * V_R^2 * C_L, rudder stall angle at ~35°, SOLAS rudder test (35° to 30° in <= 28 seconds), lateral thrusters (~0.125 kN/kW).
-6. Ship Design Methodology (NIT SRT 06107): Cubic Number CN = (L * B * D) / 100, Method of Differences Ws = Wso * [1 + 0.85*(deltaL/Lo) + 0.55*(deltaB/Bo) + 0.30*(deltaD/Do)], Buxton formula Ws = 0.0487 * CN^1.077, Sato formula for cargo ships & bulkers. Lines plan and form coefficients from NIT SRT 04104 (LOA, LBP, Cb, Cm, Cp, Cwp, TPC).
-7. Main Propulsion Engines: MAN B&W ME-C (HPS servo oil, ELFI, ELVA, MPC), WinGD X-DF, indicator diagrams (Pmax, Pcomp, IHP, BHP), turbocharger surging, scavenge fire emergency procedures, crankcase explosion & OMD protocols.
+6. Ship Design Methodology Parts 1N, 2 & 3 (NIT SRT 06107): Design Phases & J.H. Evans Spiral, Panama Canal & St. Lawrence limits, Deadweight Coefficient CD = dwt/W, Cube Root Format L = [dwt*(L/B)^2*(B/H) / (rho*CB*CD)]^(1/3), Geosim similarity (L2/L1)^3 = W2/W1, Schneekluth, Ayre, Posdunine, Völker length estimation, Cubic Number CN = (L * B * D) / 100, Method of Differences Ws = Wso * [1 + 0.85*(deltaL/Lo) + 0.55*(deltaB/Bo) + 0.30*(deltaD/Do)], Buxton formula Ws = 0.0487 * CN^1.077, Sato formula. Lines plan, hull section nomenclature, and form coefficients from NIT SRT 04104 (LOA, LBP, Cb, Cm, Cp, Cwp, TPC).
+7. Main Propulsion Engines & Prime Movers (NIT SRT 07104 & G7104): Diesel Compression Ignition (MAN B&W ME-C, WinGD X-DF), Brayton Gas Turbine, Rankine Steam Turbine, Electric Motors & 360° Azimuthing Pods, apparent/real slip, wake fraction, indicator diagrams, turbocharger surging, scavenge fire emergency procedures.
 8. Auxiliary Machinery: Boilers & water treatment, Alfa Laval centrifugal purifiers & cat fines, 15 PPM OWS (MARPOL Annex I), Fresh Water Generators, 4-Ram electro-hydraulic steering gear.
 9. Shipboard Electrical Systems: High Voltage 6.6kV/11kV safety, vacuum circuit breakers, alternator synchronization & reverse power, ESB 45s blackout recovery, 440V Insulated Neutral (IT) earth fault detection.
 10. Maritime Regulatory Framework: IMO SOLAS, MARPOL Annex I-VI, STCW 2010 MEO Class 1, 2, 4 licensing, Port State Control (PSC) zero-detention.
@@ -417,6 +417,20 @@ app.get("/sitemap.json", (_req, res) => {
     return res.sendFile(rootSitemap);
   }
   return res.status(404).json({ error: "Sitemap not found" });
+});
+
+// Serve static downloads (e.g. Cheat sheets, markdown guides)
+app.use("/downloads", express.static(path.resolve(rootDir, "public", "downloads")));
+
+// Direct formula cheat sheet raw text / markdown download
+app.get("/api/cheat-sheet", (_req, res) => {
+  const filePath = path.resolve(rootDir, "public", "downloads", "SAN25_Marine_Formulas_CheatSheet.md");
+  if (fs.existsSync(filePath)) {
+    res.setHeader("Content-Disposition", 'attachment; filename="SAN25_Marine_Formulas_CheatSheet.md"');
+    res.setHeader("Content-Type", "text/markdown");
+    return res.sendFile(filePath);
+  }
+  return res.status(404).json({ error: "Cheat sheet not found" });
 });
 
 // Catch-all API 404 handler

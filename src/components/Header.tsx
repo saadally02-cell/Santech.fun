@@ -19,7 +19,8 @@ import {
   CheckCircle2,
   Compass,
   Waves,
-  GraduationCap
+  GraduationCap,
+  Sparkles
 } from 'lucide-react';
 import { CategoryId } from '../types';
 
@@ -52,7 +53,7 @@ export const Header: React.FC<HeaderProps> = ({
 
   const mainNavItems = [
     { id: 'zote' as CategoryId, label: 'Home' },
-    { id: 'library' as CategoryId, label: 'NIT PDF Library (13 Files)' },
+    { id: 'library' as CategoryId, label: 'NIT PDF Library (17 Files)' },
     { id: 'naval-architecture' as CategoryId, label: 'Naval Architecture' },
     { id: 'injini-kuu' as CategoryId, label: 'Main Engines' },
     { id: 'mitambo-msaidizi' as CategoryId, label: 'Auxiliary Systems' },
@@ -63,7 +64,8 @@ export const Header: React.FC<HeaderProps> = ({
 
   const allCategoryItems = [
     { id: 'zote' as CategoryId, label: 'Home (Maritime Hub)', icon: Anchor },
-    { id: 'library' as CategoryId, label: 'NIT Courseware & PDF Library (13 Files Download)', icon: GraduationCap },
+    { id: 'memorization' as CategoryId, label: 'Kukariri Kanuni & Vitu Muhimu (Cheat Sheet Deck)', icon: Sparkles },
+    { id: 'library' as CategoryId, label: 'NIT Courseware & PDF Library (17 Files Download)', icon: GraduationCap },
     { id: 'naval-architecture' as CategoryId, label: 'Naval Architecture Suite (Hydrodynamics, Stability, Sizing)', icon: Compass },
     { id: 'injini-kuu' as CategoryId, label: 'Main Engines & Propulsion (MAN B&W, WinGD)', icon: Ship },
     { id: 'mitambo-msaidizi' as CategoryId, label: 'Auxiliary Machinery (Boilers, Purifiers, OWS)', icon: Wrench },
@@ -165,6 +167,16 @@ export const Header: React.FC<HeaderProps> = ({
 
         {/* Header Action Buttons */}
         <div className="flex items-center gap-2 shrink-0">
+          {/* Quick Kanuni & Cheat Sheet Anchor */}
+          <button
+            onClick={() => onSelectCategory('memorization')}
+            className="hidden lg:flex items-center gap-1.5 px-2.5 py-1.5 bg-[#FFC107]/15 hover:bg-[#FFC107]/25 text-[#FFC107] border border-[#FFC107]/40 rounded-xl text-xs font-black uppercase tracking-wider transition-all cursor-pointer"
+            title="Kukariri Kanuni & Vitu Muhimu (Cheat Sheet)"
+          >
+            <Sparkles className="w-3.5 h-3.5 text-[#FFC107]" />
+            <span>Kukariri Kanuni</span>
+          </button>
+
           {/* Quick Marine Calculator Anchor */}
           <button
             onClick={() => {

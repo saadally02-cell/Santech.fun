@@ -21,9 +21,11 @@ import { ShipDesignMethodologyModule } from './ShipDesignMethodologyModule';
 import { ShipManeuveringModule } from './ShipManeuveringModule';
 import { DrydockingModule } from './DrydockingModule';
 import { AcademicLibrarySection } from '../academic/AcademicLibrarySection';
+import { MarineMemorizationStudio } from './MarineMemorizationStudio';
+import { Sparkles } from 'lucide-react';
 
 interface NavalArchitectureHubProps {
-  initialTab?: 'hydrodynamics' | 'stability' | 'design' | 'maneuvering' | 'drydocking' | 'library' | 'formulas';
+  initialTab?: 'hydrodynamics' | 'stability' | 'design' | 'maneuvering' | 'drydocking' | 'library' | 'memorization' | 'formulas';
   onNavigateSubpage?: (category: string, slug: string) => void;
 }
 
@@ -31,15 +33,16 @@ export const NavalArchitectureHub: React.FC<NavalArchitectureHubProps> = ({
   initialTab = 'hydrodynamics',
   onNavigateSubpage,
 }) => {
-  const [activeTab, setActiveTab] = useState<'hydrodynamics' | 'stability' | 'design' | 'maneuvering' | 'drydocking' | 'library' | 'formulas'>(initialTab);
+  const [activeTab, setActiveTab] = useState<'hydrodynamics' | 'stability' | 'design' | 'maneuvering' | 'drydocking' | 'library' | 'memorization' | 'formulas'>(initialTab);
 
   const navTabs = [
+    { id: 'memorization' as const, label: 'Kukariri Kanuni & Vitu Muhimu (Cheat Sheet)', icon: Sparkles },
     { id: 'hydrodynamics' as const, label: 'Hydrodynamics & Resistance', icon: Waves },
     { id: 'stability' as const, label: 'Ship Stability & GZ Curves', icon: Compass },
     { id: 'design' as const, label: 'Ship Design & Sizing (NIT SRT 06107)', icon: Layers },
     { id: 'maneuvering' as const, label: 'Maneuvering & Steering (Ch. 6)', icon: Compass },
     { id: 'drydocking' as const, label: 'Drydocking & Maintenance (SRT 04105)', icon: Wrench },
-    { id: 'library' as const, label: 'NIT Courseware & Library (13 PDFs)', icon: GraduationCap },
+    { id: 'library' as const, label: 'NIT Courseware & Library (17 PDFs)', icon: GraduationCap },
     { id: 'formulas' as const, label: 'Naval Architecture Handbook', icon: BookOpen },
   ];
 
@@ -69,12 +72,12 @@ export const NavalArchitectureHub: React.FC<NavalArchitectureHubProps> = ({
         </div>
 
         <div className="hidden xl:flex items-center gap-2 px-3 text-[11px] font-mono text-zinc-400">
-          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
           <span>NIT Maritime Aligned</span>
         </div>
       </div>
 
       {/* Render Active Tab Module */}
+      {activeTab === 'memorization' && <MarineMemorizationStudio />}
       {activeTab === 'hydrodynamics' && <ShipHydrodynamicsModule />}
       {activeTab === 'stability' && <ShipStabilityModule />}
       {activeTab === 'design' && <ShipDesignMethodologyModule />}

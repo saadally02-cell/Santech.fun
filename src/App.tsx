@@ -109,7 +109,7 @@ function MainApp() {
     if (SUBPAGE_CATEGORY_KEYS.includes(path)) {
       return normalizeCategory(path) as CategoryId;
     }
-    if (['calculator', 'checklist', 'quiz', 'naval-architecture', 'hydrodynamics', 'ship-stability', 'ship-design', 'maneuvering', 'drydocking', 'library', 'forum', 'audio', 'showcase'].includes(path)) {
+    if (['calculator', 'checklist', 'quiz', 'naval-architecture', 'hydrodynamics', 'ship-stability', 'ship-design', 'maneuvering', 'drydocking', 'library', 'memorization', 'forum', 'audio', 'showcase'].includes(path)) {
       return path as CategoryId;
     }
 
@@ -122,6 +122,9 @@ function MainApp() {
 
     if (SUBPAGE_CATEGORY_KEYS.includes(clean)) {
       return normalizeCategory(clean) as CategoryId;
+    }
+    if (['memorization', 'kukariri', 'kukariri-kanuni', 'cheat-sheet', 'cheatsheet', 'kanuni'].includes(clean)) {
+      return 'memorization';
     }
     if (['naval-architecture', 'naval', 'architecture', 'usanifu-wa-meli'].includes(clean)) {
       return 'naval-architecture';
@@ -384,7 +387,7 @@ function MainApp() {
             onNavigateToSubpage={handleNavigateToSubpage}
             onBackToHome={handleBackToHome}
           />
-        ) : ['naval-architecture', 'hydrodynamics', 'ship-stability', 'ship-design', 'maneuvering', 'drydocking', 'library'].includes(activeCategory) ? (
+        ) : ['naval-architecture', 'hydrodynamics', 'ship-stability', 'ship-design', 'maneuvering', 'drydocking', 'library', 'memorization'].includes(activeCategory) ? (
           /* CASE 3: NAVAL ARCHITECTURE, HYDRODYNAMICS, STABILITY & ACADEMIC LIBRARY SUITE */
           <div className="space-y-6">
             <div className="flex items-center justify-between bg-zinc-900 border border-white/10 p-4 rounded-2xl">
@@ -393,7 +396,9 @@ function MainApp() {
                   Naval Architecture & Marine Engineering Suite
                 </span>
                 <h2 className="text-xl font-black text-white">
-                  Ship Hydrodynamics, Stability, Design & Academic Courseware
+                  {activeCategory === 'memorization'
+                    ? 'Kukariri Kanuni & Vitu Muhimu (High-Yield Formula Reference)'
+                    : 'Ship Hydrodynamics, Stability, Design & Academic Courseware'}
                 </h2>
               </div>
               <button
@@ -405,7 +410,9 @@ function MainApp() {
             </div>
             <NavalArchitectureHub
               initialTab={
-                activeCategory === 'hydrodynamics'
+                activeCategory === 'memorization'
+                  ? 'memorization'
+                  : activeCategory === 'hydrodynamics'
                   ? 'hydrodynamics'
                   : activeCategory === 'ship-stability'
                   ? 'stability'
@@ -417,7 +424,7 @@ function MainApp() {
                   ? 'drydocking'
                   : activeCategory === 'library'
                   ? 'library'
-                  : 'hydrodynamics'
+                  : 'memorization'
               }
               onNavigateSubpage={handleNavigateToSubpage}
             />
@@ -505,90 +512,107 @@ function MainApp() {
               />
             )}
 
-            {/* Quick Interactive Marine Engine & Naval Architecture Tools Bar (5 Cards) */}
+            {/* Quick Interactive Marine Engine & Naval Architecture Tools Bar (6 Cards) */}
             {!searchQuery && (
-              <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+              <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-3">
                 <div
-                  onClick={() => handleNavigateToCategory('library')}
-                  className="bg-zinc-900/90 hover:bg-zinc-850 border border-[#FFC107]/40 hover:border-[#FFC107] rounded-2xl p-5 cursor-pointer transition-all group shadow-md"
+                  onClick={() => handleNavigateToCategory('memorization')}
+                  className="bg-zinc-900/90 hover:bg-zinc-850 border border-[#FFC107] rounded-2xl p-4 cursor-pointer transition-all group shadow-lg ring-1 ring-[#FFC107]/30"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-[#FFC107]/20 text-[#FFC107] border border-[#FFC107]/40 flex items-center justify-center font-black">
+                    <div className="w-10 h-10 rounded-xl bg-[#FFC107] text-black flex items-center justify-center font-black shrink-0 shadow">
+                      <Sparkles className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <h4 className="text-xs font-black text-[#FFC107] uppercase tracking-wide group-hover:text-white transition-colors">
+                        Kukariri Kanuni
+                      </h4>
+                      <p className="text-[10px] text-zinc-300">Cheat Sheet & Cards</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  onClick={() => handleNavigateToCategory('library')}
+                  className="bg-zinc-900/90 hover:bg-zinc-850 border border-white/10 hover:border-[#FFC107] rounded-2xl p-4 cursor-pointer transition-all group shadow-md"
+                >
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-xl bg-[#FFC107]/20 text-[#FFC107] border border-[#FFC107]/40 flex items-center justify-center font-black shrink-0">
                       <GraduationCap className="w-5 h-5" />
                     </div>
                     <div>
-                      <h4 className="text-sm font-black text-white group-hover:text-[#FFC107] transition-colors">
+                      <h4 className="text-xs font-black text-white group-hover:text-[#FFC107] transition-colors">
                         NIT PDF Library
                       </h4>
-                      <p className="text-[11px] text-zinc-400">13 Lecture Notes & Books</p>
+                      <p className="text-[10px] text-zinc-400">17 Notes & Books</p>
                     </div>
                   </div>
                 </div>
 
                 <div
                   onClick={() => handleNavigateToCategory('naval-architecture')}
-                  className="bg-zinc-900/90 hover:bg-zinc-850 border border-blue-500/30 hover:border-blue-400 rounded-2xl p-5 cursor-pointer transition-all group shadow-md"
+                  className="bg-zinc-900/90 hover:bg-zinc-850 border border-blue-500/30 hover:border-blue-400 rounded-2xl p-4 cursor-pointer transition-all group shadow-md"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-blue-500/20 text-blue-400 border border-blue-500/30 flex items-center justify-center font-black">
+                    <div className="w-10 h-10 rounded-xl bg-blue-500/20 text-blue-400 border border-blue-500/30 flex items-center justify-center font-black shrink-0">
                       <Compass className="w-5 h-5" />
                     </div>
                     <div>
-                      <h4 className="text-sm font-black text-white group-hover:text-blue-400 transition-colors">
+                      <h4 className="text-xs font-black text-white group-hover:text-blue-400 transition-colors">
                         Naval Architecture
                       </h4>
-                      <p className="text-[11px] text-zinc-400">Hydrodynamics, GZ & Design</p>
+                      <p className="text-[10px] text-zinc-400">Hydrodynamics & GZ</p>
                     </div>
                   </div>
                 </div>
 
                 <div
                   onClick={() => handleNavigateToCategory('calculator')}
-                  className="bg-zinc-900/90 hover:bg-zinc-850 border border-white/10 hover:border-[#FFC107]/60 rounded-2xl p-5 cursor-pointer transition-all group shadow-md"
+                  className="bg-zinc-900/90 hover:bg-zinc-850 border border-white/10 hover:border-[#FFC107]/60 rounded-2xl p-4 cursor-pointer transition-all group shadow-md"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-[#FFC107] text-black flex items-center justify-center font-black">
+                    <div className="w-10 h-10 rounded-xl bg-zinc-800 text-[#FFC107] border border-white/10 flex items-center justify-center font-black shrink-0">
                       <Calculator className="w-5 h-5" />
                     </div>
                     <div>
-                      <h4 className="text-sm font-black text-white group-hover:text-[#FFC107] transition-colors">
+                      <h4 className="text-xs font-black text-white group-hover:text-[#FFC107] transition-colors">
                         Marine Calculator
                       </h4>
-                      <p className="text-[11px] text-zinc-400">SFOC, Slip, ASTM & OWS</p>
+                      <p className="text-[10px] text-zinc-400">SFOC, Slip & OWS</p>
                     </div>
                   </div>
                 </div>
 
                 <div
                   onClick={() => handleNavigateToCategory('checklist')}
-                  className="bg-zinc-900/90 hover:bg-zinc-850 border border-white/10 hover:border-[#FFC107]/60 rounded-2xl p-5 cursor-pointer transition-all group shadow-md"
+                  className="bg-zinc-900/90 hover:bg-zinc-850 border border-white/10 hover:border-[#FFC107]/60 rounded-2xl p-4 cursor-pointer transition-all group shadow-md"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-amber-500/20 text-[#FFC107] border border-[#FFC107]/40 flex items-center justify-center font-black">
+                    <div className="w-10 h-10 rounded-xl bg-amber-500/20 text-[#FFC107] border border-[#FFC107]/40 flex items-center justify-center font-black shrink-0">
                       <FileCheck2 className="w-5 h-5" />
                     </div>
                     <div>
-                      <h4 className="text-sm font-black text-white group-hover:text-[#FFC107] transition-colors">
+                      <h4 className="text-xs font-black text-white group-hover:text-[#FFC107] transition-colors">
                         Engine Checklists
                       </h4>
-                      <p className="text-[11px] text-zinc-400">Watchkeeping & Rounds</p>
+                      <p className="text-[10px] text-zinc-400">Rounds & Watch</p>
                     </div>
                   </div>
                 </div>
 
                 <div
                   onClick={() => handleNavigateToCategory('quiz')}
-                  className="bg-zinc-900/90 hover:bg-zinc-850 border border-white/10 hover:border-[#FFC107]/60 rounded-2xl p-5 cursor-pointer transition-all group shadow-md"
+                  className="bg-zinc-900/90 hover:bg-zinc-850 border border-white/10 hover:border-[#FFC107]/60 rounded-2xl p-4 cursor-pointer transition-all group shadow-md"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 flex items-center justify-center font-black">
+                    <div className="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 flex items-center justify-center font-black shrink-0">
                       <GraduationCap className="w-5 h-5" />
                     </div>
                     <div>
-                      <h4 className="text-sm font-black text-white group-hover:text-[#FFC107] transition-colors">
+                      <h4 className="text-xs font-black text-white group-hover:text-[#FFC107] transition-colors">
                         MEO Exam Prep
                       </h4>
-                      <p className="text-[11px] text-zinc-400">Oral Viva & Class 1/2/4</p>
+                      <p className="text-[10px] text-zinc-400">Oral Viva Simulator</p>
                     </div>
                   </div>
                 </div>
@@ -641,7 +665,7 @@ function MainApp() {
                       className="px-5 py-2.5 rounded-xl bg-[#FFC107] hover:bg-amber-400 text-black font-black text-xs uppercase tracking-wider flex items-center gap-2 shadow-lg transition-transform hover:scale-102 cursor-pointer"
                     >
                       <BookOpen className="w-4 h-4" />
-                      <span>Open Full Library (13 Files)</span>
+                      <span>Open Full Library (17 Files)</span>
                     </button>
                     <a
                       href="mailto:saadally02@gmail.com"
@@ -655,11 +679,11 @@ function MainApp() {
                 {/* Mission statement */}
                 <div className="relative z-10">
                   <p className="text-sm text-zinc-300 leading-relaxed max-w-4xl">
-                    Karibu kwenye <strong className="text-white">SAN25 Marine Engineering Hub</strong>. Tovuti hii imeanzishwa na <strong className="text-[#FFC107]">Saad Ally Nassor</strong> kwa ajili ya kuwapatia mainjinia wa meli, wanafunzi wa Chuo cha Taifa cha Usafirishaji (NIT), DMI, na mabaharia wa Tanzania na kimataifa upatikanaji wa bure wa mafaili yote ya kitaaluma (PDF 13), mahesabu ya usanifu wa meli (Naval Architecture), na maandalizi ya mitihani ya leseni za MEO Class 1, 2 na 4.
+                    Karibu kwenye <strong className="text-white">SAN25 Marine Engineering Hub</strong>. Tovuti hii imeanzishwa na <strong className="text-[#FFC107]">Saad Ally Nassor</strong> kwa ajili ya kuwapatia mainjinia wa meli, wanafunzi wa Chuo cha Taifa cha Usafirishaji (NIT), DMI, na mabaharia wa Tanzania na kimataifa upatikanaji wa bure wa mafaili yote ya kitaaluma (PDF 17), mahesabu ya usanifu wa meli (Naval Architecture), na maandalizi ya mitihani ya leseni za MEO Class 1, 2 na 4.
                   </p>
                 </div>
 
-                {/* Instant 13 PDF Downloads Grid */}
+                {/* Instant 17 PDF Downloads Grid */}
                 <div className="relative z-10 pt-4 border-t border-white/10 space-y-4">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
@@ -669,7 +693,7 @@ function MainApp() {
                       </h3>
                     </div>
                     <span className="text-xs text-zinc-400 font-mono hidden sm:inline">
-                      13 Files • Direct 1-Click PDF Download
+                      17 Files • Direct 1-Click PDF Download
                     </span>
                   </div>
 

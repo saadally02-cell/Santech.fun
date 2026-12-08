@@ -15,6 +15,7 @@ export type CategoryId =
   | 'maneuvering'
   | 'drydocking'
   | 'library'
+  | 'memorization'
   | 'diagrams'
   | 'kuhusu'
   | 'privacy'
