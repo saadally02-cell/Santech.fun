@@ -221,15 +221,15 @@ export const ArticleDetailModal: React.FC<ArticleDetailModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-6 bg-black/80 backdrop-blur-md overflow-y-auto animate-fadeIn">
-      <div className="bg-zinc-900 border border-white/10 w-full max-w-4xl max-h-[92vh] rounded-2xl shadow-2xl overflow-y-auto overflow-x-hidden max-w-full flex flex-col my-auto relative">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-6 bg-slate-900/60 dark:bg-black/80 backdrop-blur-md overflow-y-auto animate-fadeIn">
+      <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-white/10 w-full max-w-4xl max-h-[92vh] rounded-2xl shadow-2xl overflow-y-auto overflow-x-hidden max-w-full flex flex-col my-auto relative">
         {/* Sticky Modal Bar */}
-        <div className="sticky top-0 z-20 bg-zinc-900/95 backdrop-blur border-b border-white/10 px-5 py-3.5 flex items-center justify-between gap-3">
+        <div className="sticky top-0 z-20 bg-white/95 dark:bg-zinc-900/95 backdrop-blur border-b border-slate-200 dark:border-white/10 px-5 py-3.5 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <span className="px-2.5 py-1 rounded text-[10px] font-black uppercase tracking-widest bg-[#10b981]/20 text-[#10b981] border border-[#10b981]/30">
+            <span className="px-2.5 py-1 rounded text-[10px] font-black uppercase tracking-widest bg-emerald-50 dark:bg-[#10b981]/20 text-emerald-800 dark:text-[#10b981] border border-emerald-200 dark:border-[#10b981]/30">
               {article.categoryName}
             </span>
-            <span className="text-xs text-zinc-400 font-medium hidden sm:inline uppercase tracking-wider">
+            <span className="text-xs text-slate-500 dark:text-zinc-400 font-medium hidden sm:inline uppercase tracking-wider">
               Soma Makala
             </span>
           </div>
@@ -237,23 +237,23 @@ export const ArticleDetailModal: React.FC<ArticleDetailModalProps> = ({
           {/* Action Bar */}
           <div className="flex items-center gap-2">
             {/* Font Adjuster */}
-            <div className="flex items-center bg-zinc-800 rounded p-1 border border-white/10">
-              <Type className="w-3.5 h-3.5 text-zinc-400 mx-1" />
+            <div className="flex items-center bg-slate-100 dark:bg-zinc-800 rounded p-1 border border-slate-200 dark:border-white/10">
+              <Type className="w-3.5 h-3.5 text-slate-500 dark:text-zinc-400 mx-1" />
               <button
                 onClick={() => setFontSize('normal')}
-                className={`px-1.5 py-0.5 text-xs font-bold rounded ${fontSize === 'normal' ? 'bg-[#10b981] text-black' : 'text-zinc-300'}`}
+                className={`px-1.5 py-0.5 text-xs font-bold rounded ${fontSize === 'normal' ? 'bg-[#10b981] text-black' : 'text-slate-700 dark:text-zinc-300'}`}
               >
                 A
               </button>
               <button
                 onClick={() => setFontSize('large')}
-                className={`px-1.5 py-0.5 text-xs font-bold rounded ${fontSize === 'large' ? 'bg-[#10b981] text-black' : 'text-zinc-300'}`}
+                className={`px-1.5 py-0.5 text-xs font-bold rounded ${fontSize === 'large' ? 'bg-[#10b981] text-black' : 'text-slate-700 dark:text-zinc-300'}`}
               >
                 A+
               </button>
               <button
                 onClick={() => setFontSize('xlarge')}
-                className={`px-1.5 py-0.5 text-xs font-bold rounded ${fontSize === 'xlarge' ? 'bg-[#10b981] text-black' : 'text-zinc-300'}`}
+                className={`px-1.5 py-0.5 text-xs font-bold rounded ${fontSize === 'xlarge' ? 'bg-[#10b981] text-black' : 'text-slate-700 dark:text-zinc-300'}`}
               >
                 A++
               </button>
@@ -265,7 +265,7 @@ export const ArticleDetailModal: React.FC<ArticleDetailModalProps> = ({
               className={`p-2 rounded border transition-all cursor-pointer ${
                 isBookmarked
                   ? 'bg-[#10b981] text-black border-[#10b981]'
-                  : 'bg-zinc-800 text-zinc-300 border-white/10 hover:text-white'
+                  : 'bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 border-slate-200 dark:border-white/10 hover:text-slate-900 dark:hover:text-white'
               }`}
               title="Hifadhi Makala"
             >
@@ -275,7 +275,7 @@ export const ArticleDetailModal: React.FC<ArticleDetailModalProps> = ({
             {/* Close */}
             <button
               onClick={onClose}
-              className="p-2 bg-zinc-800 hover:bg-zinc-700 text-zinc-300 hover:text-white rounded border border-white/10 transition-colors cursor-pointer"
+              className="p-2 bg-slate-100 dark:bg-zinc-800 hover:bg-slate-200 dark:hover:bg-zinc-700 text-slate-700 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white rounded border border-slate-200 dark:border-white/10 transition-colors cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
@@ -286,29 +286,29 @@ export const ArticleDetailModal: React.FC<ArticleDetailModalProps> = ({
         <div className="p-6 sm:p-10 space-y-6">
           {/* Article Header */}
           <div>
-            <h1 className="display-serif text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-4 leading-tight">
+            <h1 className="display-serif text-3xl sm:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-4 leading-tight">
               {article.title}
             </h1>
 
             {/* Author Meta */}
-            <div className="flex items-center justify-between flex-wrap gap-4 pb-6 border-b border-white/10 text-xs text-zinc-400">
+            <div className="flex items-center justify-between flex-wrap gap-4 pb-6 border-b border-slate-200 dark:border-white/10 text-xs text-slate-500 dark:text-zinc-400">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-[#10b981]/20 text-[#10b981] font-bold flex items-center justify-center border border-[#10b981]/30">
+                <div className="w-10 h-10 rounded-full bg-emerald-50 dark:bg-[#10b981]/20 text-emerald-700 dark:text-[#10b981] font-bold flex items-center justify-center border border-emerald-200 dark:border-[#10b981]/30">
                   <User className="w-5 h-5" />
                 </div>
                 <div>
-                  <p className="font-bold text-white text-sm">{article.author}</p>
-                  <p className="text-[11px] text-zinc-400">{article.authorRole}</p>
+                  <p className="font-bold text-slate-900 dark:text-white text-sm">{article.author}</p>
+                  <p className="text-[11px] text-slate-500 dark:text-zinc-400">{article.authorRole}</p>
                 </div>
               </div>
 
               <div className="flex items-center gap-4 text-xs font-medium">
                 <span className="flex items-center gap-1.5">
-                  <Clock className="w-4 h-4 text-[#10b981]" />
+                  <Clock className="w-4 h-4 text-emerald-700 dark:text-[#10b981]" />
                   {article.date} ({article.readTime})
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <Eye className="w-4 h-4 text-[#10b981]" />
+                  <Eye className="w-4 h-4 text-emerald-700 dark:text-[#10b981]" />
                   {article.views.toLocaleString()} Wasomaji
                 </span>
               </div>
@@ -316,39 +316,39 @@ export const ArticleDetailModal: React.FC<ArticleDetailModalProps> = ({
           </div>
 
           {/* Banner Image */}
-          <div className="rounded-2xl overflow-hidden border border-white/10 shadow-2xl max-h-[420px] bg-zinc-950">
+          <div className="rounded-2xl overflow-hidden border border-slate-200 dark:border-white/10 shadow-lg dark:shadow-2xl max-h-[420px] bg-slate-100 dark:bg-zinc-950">
             <img
               src={article.image}
               alt={article.title}
-              className="w-full h-full object-cover opacity-90"
+              className="w-full h-full object-cover opacity-95 dark:opacity-90"
             />
           </div>
 
           {/* Swahili AI Audio Player Widget */}
-          <div className="bg-gradient-to-r from-zinc-950 via-zinc-900 to-zinc-950 p-4 sm:p-5 rounded-2xl border border-[#10b981]/30 shadow-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div className="bg-gradient-to-r from-slate-50 via-emerald-50/40 to-slate-50 dark:from-zinc-950 dark:via-zinc-900 dark:to-zinc-950 p-4 sm:p-5 rounded-2xl border border-emerald-200 dark:border-[#10b981]/30 shadow-sm dark:shadow-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <div className="w-11 h-11 rounded-xl bg-[#10b981]/20 border border-[#10b981]/40 flex items-center justify-center text-[#10b981] shrink-0">
+              <div className="w-11 h-11 rounded-xl bg-emerald-100 dark:bg-[#10b981]/20 border border-emerald-300 dark:border-[#10b981]/40 flex items-center justify-center text-emerald-700 dark:text-[#10b981] shrink-0">
                 <Volume2 className={`w-6 h-6 ${isPlayingAudio ? 'animate-bounce' : ''}`} />
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="text-[10px] font-black uppercase tracking-widest text-[#10b981]">
+                  <span className="text-[10px] font-black uppercase tracking-widest text-emerald-700 dark:text-[#10b981]">
                     SWAHILI AI AUDIO NARRATION
                   </span>
                   {isPlayingAudio && (
-                    <span className="flex items-center gap-1 text-[10px] text-emerald-400 font-mono">
+                    <span className="flex items-center gap-1 text-[10px] text-emerald-700 dark:text-emerald-400 font-mono">
                       <span className="w-1.5 h-1.5 rounded-full bg-[#10b981] animate-ping" />
                       Inasoma Sasa...
                     </span>
                   )}
                 </div>
-                <h4 className="text-xs font-bold text-white">Sikiliza Makala Hii kwa Sauti</h4>
+                <h4 className="text-xs font-bold text-slate-900 dark:text-white">Sikiliza Makala Hii kwa Sauti</h4>
               </div>
             </div>
 
             {/* Audio Player Controls */}
             <div className="flex items-center gap-2 w-full sm:w-auto justify-between sm:justify-end">
-              <div className="flex items-center gap-1.5 bg-zinc-900 p-1 rounded-xl border border-white/10">
+              <div className="flex items-center gap-1.5 bg-white dark:bg-zinc-900 p-1 rounded-xl border border-slate-200 dark:border-white/10">
                 {!isPlayingAudio ? (
                   <button
                     onClick={handlePlayAudio}
@@ -370,7 +370,7 @@ export const ArticleDetailModal: React.FC<ArticleDetailModalProps> = ({
                 {(isPlayingAudio || isPausedAudio) && (
                   <button
                     onClick={handleStopAudio}
-                    className="p-1.5 text-zinc-400 hover:text-white rounded hover:bg-zinc-800 transition-colors cursor-pointer"
+                    className="p-1.5 text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white rounded hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
                     title="Acha Sauti"
                   >
                     <Square className="w-3.5 h-3.5 fill-current" />
@@ -379,13 +379,13 @@ export const ArticleDetailModal: React.FC<ArticleDetailModalProps> = ({
               </div>
 
               {/* Speed Pills */}
-              <div className="flex items-center gap-1 text-[10px] font-mono font-bold bg-zinc-900 p-1 rounded-xl border border-white/10">
+              <div className="flex items-center gap-1 text-[10px] font-mono font-bold bg-white dark:bg-zinc-900 p-1 rounded-xl border border-slate-200 dark:border-white/10">
                 {[1.0, 1.25, 1.5].map((rate) => (
                   <button
                     key={rate}
                     onClick={() => handleChangeRate(rate)}
                     className={`px-2 py-1 rounded transition-colors cursor-pointer ${
-                      playbackRate === rate ? 'bg-[#10b981] text-black' : 'text-zinc-400 hover:text-white'
+                      playbackRate === rate ? 'bg-[#10b981] text-black' : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white'
                     }`}
                   >
                     {rate}x
@@ -396,7 +396,7 @@ export const ArticleDetailModal: React.FC<ArticleDetailModalProps> = ({
           </div>
 
           {/* Body Paragraphs */}
-          <div className={`space-y-4 text-zinc-200 ${getTextClass()}`}>
+          <div className={`space-y-4 text-slate-700 dark:text-zinc-200 ${getTextClass()}`}>
             {Array.isArray(article.content) ? (
               article.content.map((paragraph, idx) => (
                 <p key={idx} className="leading-relaxed">
@@ -412,11 +412,11 @@ export const ArticleDetailModal: React.FC<ArticleDetailModalProps> = ({
 
           {/* Tags */}
           <div className="pt-4 flex items-center gap-2 flex-wrap">
-            <span className="text-xs font-bold text-zinc-400 uppercase tracking-wider">Vipengele:</span>
+            <span className="text-xs font-bold text-slate-500 dark:text-zinc-400 uppercase tracking-wider">Vipengele:</span>
             {article.tags.map((tag) => (
               <span
                 key={tag}
-                className="px-2.5 py-1 bg-zinc-800 text-[#10b981] text-xs rounded border border-white/10 font-medium"
+                className="px-2.5 py-1 bg-slate-100 dark:bg-zinc-800 text-emerald-700 dark:text-[#10b981] text-xs rounded border border-slate-200 dark:border-white/10 font-medium"
               >
                 #{tag}
               </span>
@@ -424,14 +424,14 @@ export const ArticleDetailModal: React.FC<ArticleDetailModalProps> = ({
           </div>
 
           {/* Social Share & Like Bar */}
-          <div className="bg-zinc-950/90 border border-white/10 p-4 rounded-xl flex items-center justify-between flex-wrap gap-4">
+          <div className="bg-slate-50 dark:bg-zinc-950/90 border border-slate-200 dark:border-white/10 p-4 rounded-xl flex items-center justify-between flex-wrap gap-4">
             <div className="flex items-center gap-3">
               <button
                 onClick={handleLike}
                 className={`flex items-center gap-2 px-4 py-2 rounded text-xs font-bold border transition-colors cursor-pointer uppercase tracking-wider ${
                   hasLiked
                     ? 'bg-[#10b981] text-black border-[#10b981]'
-                    : 'bg-zinc-800 text-zinc-300 border-white/10 hover:text-white'
+                    : 'bg-white dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 border-slate-200 dark:border-white/10 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
                 <ThumbsUp className="w-4 h-4" />
@@ -440,15 +440,15 @@ export const ArticleDetailModal: React.FC<ArticleDetailModalProps> = ({
 
               <button
                 onClick={handleCopyLink}
-                className="flex items-center gap-2 px-4 py-2 rounded text-xs font-bold bg-zinc-800 text-zinc-300 border border-white/10 hover:text-white transition-colors cursor-pointer uppercase tracking-wider"
+                className="flex items-center gap-2 px-4 py-2 rounded text-xs font-bold bg-white dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 border border-slate-200 dark:border-white/10 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer uppercase tracking-wider"
               >
-                {copied ? <Check className="w-4 h-4 text-[#10b981]" /> : <Share2 className="w-4 h-4" />}
+                {copied ? <Check className="w-4 h-4 text-emerald-700 dark:text-[#10b981]" /> : <Share2 className="w-4 h-4" />}
                 <span>{copied ? 'Imenakiliwa!' : 'Share Link'}</span>
               </button>
             </div>
 
-            <div className="text-xs text-zinc-400 font-medium uppercase tracking-wider">
-              SANTECH TZ • Habari za Uhakika
+            <div className="text-xs text-slate-500 dark:text-zinc-400 font-medium uppercase tracking-wider">
+              SAN25 MARINE • Technical Knowledge
             </div>
           </div>
 
@@ -457,28 +457,28 @@ export const ArticleDetailModal: React.FC<ArticleDetailModalProps> = ({
 
           {/* Related Articles Slider */}
           {relatedArticles.length > 0 && (
-            <div className="pt-6 border-t border-white/10">
-              <h3 className="text-xs font-black uppercase tracking-[0.2em] text-zinc-300 mb-4 flex items-center justify-between">
+            <div className="pt-6 border-t border-slate-200 dark:border-white/10">
+              <h3 className="text-xs font-black uppercase tracking-[0.2em] text-slate-700 dark:text-zinc-300 mb-4 flex items-center justify-between">
                 <span>Makala Zinazofanana</span>
-                <span className="text-[#10b981]">Soma Zaidi</span>
+                <span className="text-emerald-700 dark:text-[#10b981]">Soma Zaidi</span>
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {relatedArticles.slice(0, 2).map((rel) => (
                   <div
                     key={rel.id}
                     onClick={() => onSelectRelated(rel)}
-                    className="p-3 bg-zinc-950/80 border border-white/10 rounded-xl flex items-center gap-3 hover:border-[#10b981]/40 transition-colors cursor-pointer group"
+                    className="p-3 bg-slate-50 dark:bg-zinc-950/80 border border-slate-200 dark:border-white/10 rounded-xl flex items-center gap-3 hover:border-emerald-500 dark:hover:border-[#10b981]/40 transition-colors cursor-pointer group"
                   >
                     <img
                       src={rel.image}
                       alt={rel.title}
-                      className="w-16 h-16 rounded object-cover shrink-0 opacity-90"
+                      className="w-16 h-16 rounded object-cover shrink-0 opacity-95 dark:opacity-90"
                     />
                     <div>
-                      <span className="text-[10px] font-extrabold text-[#10b981] uppercase tracking-wider">
+                      <span className="text-[10px] font-extrabold text-emerald-700 dark:text-[#10b981] uppercase tracking-wider">
                         {rel.categoryName}
                       </span>
-                      <h4 className="text-xs font-bold text-white group-hover:text-[#10b981] line-clamp-2 leading-snug">
+                      <h4 className="text-xs font-bold text-slate-900 dark:text-white group-hover:text-emerald-700 dark:group-hover:text-[#10b981] line-clamp-2 leading-snug">
                         {rel.title}
                       </h4>
                     </div>
@@ -489,10 +489,10 @@ export const ArticleDetailModal: React.FC<ArticleDetailModalProps> = ({
           )}
 
           {/* Interactive Comments Section */}
-          <div className="pt-6 border-t border-white/10 space-y-4">
+          <div className="pt-6 border-t border-slate-200 dark:border-white/10 space-y-4">
             <div className="flex items-center justify-between flex-wrap gap-2">
-              <h3 className="text-xs font-black uppercase tracking-[0.2em] text-zinc-300 flex items-center gap-2">
-                <MessageSquare className="w-4 h-4 text-[#10b981]" />
+              <h3 className="text-xs font-black uppercase tracking-[0.2em] text-slate-700 dark:text-zinc-300 flex items-center gap-2">
+                <MessageSquare className="w-4 h-4 text-emerald-700 dark:text-[#10b981]" />
                 Maoni ya Wasomaji ({currentComments.length})
               </h3>
               <a
@@ -501,14 +501,14 @@ export const ArticleDetailModal: React.FC<ArticleDetailModalProps> = ({
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[11px] font-bold text-[#25D366] hover:underline flex items-center gap-1 bg-[#25D366]/10 px-2.5 py-1 rounded border border-[#25D366]/30"
+                className="text-[11px] font-bold text-emerald-800 dark:text-[#25D366] hover:underline flex items-center gap-1 bg-emerald-50 dark:bg-[#25D366]/10 px-2.5 py-1 rounded border border-emerald-200 dark:border-[#25D366]/30"
               >
                 💬 Tuma Maoni WhatsApp Direct
               </a>
             </div>
 
             {/* Add Comment Form */}
-            <form onSubmit={handleAddComment} className="bg-zinc-950/80 p-4 rounded-xl border border-white/10 space-y-3">
+            <form onSubmit={handleAddComment} className="bg-slate-50 dark:bg-zinc-950/80 p-4 rounded-xl border border-slate-200 dark:border-white/10 space-y-3">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <input
                   type="text"
@@ -516,7 +516,7 @@ export const ArticleDetailModal: React.FC<ArticleDetailModalProps> = ({
                   value={newCommentName}
                   onChange={(e) => setNewCommentName(e.target.value)}
                   required
-                  className="bg-zinc-800 border border-white/10 text-white text-xs p-2.5 rounded focus:outline-none focus:border-[#10b981]"
+                  className="bg-white dark:bg-zinc-800 border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white text-xs p-2.5 rounded focus:outline-none focus:border-[#10b981]"
                 />
               </div>
               <textarea
@@ -525,7 +525,7 @@ export const ArticleDetailModal: React.FC<ArticleDetailModalProps> = ({
                 onChange={(e) => setNewCommentText(e.target.value)}
                 rows={2}
                 required
-                className="w-full bg-zinc-800 border border-white/10 text-white text-xs p-2.5 rounded focus:outline-none focus:border-[#10b981]"
+                className="w-full bg-white dark:bg-zinc-800 border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white text-xs p-2.5 rounded focus:outline-none focus:border-[#10b981]"
               />
               <div className="flex flex-wrap items-center gap-3">
                 <button
@@ -552,12 +552,12 @@ export const ArticleDetailModal: React.FC<ArticleDetailModalProps> = ({
             {/* Comments List */}
             <div className="space-y-3">
               {currentComments.map((item) => (
-                <div key={item.id} className="p-3.5 bg-zinc-950/60 rounded-xl border border-white/10">
+                <div key={item.id} className="p-3.5 bg-slate-50 dark:bg-zinc-950/60 rounded-xl border border-slate-200 dark:border-white/10">
                   <div className="flex items-center justify-between mb-1">
-                    <span className="text-xs font-bold text-[#10b981]">{item.author}</span>
-                    <span className="text-[11px] text-zinc-500">{item.date}</span>
+                    <span className="text-xs font-bold text-emerald-700 dark:text-[#10b981]">{item.author}</span>
+                    <span className="text-[11px] text-slate-500 dark:text-zinc-500">{item.date}</span>
                   </div>
-                  <p className="text-xs text-zinc-300 leading-relaxed">{item.text}</p>
+                  <p className="text-xs text-slate-700 dark:text-zinc-300 leading-relaxed">{item.text}</p>
                 </div>
               ))}
             </div>

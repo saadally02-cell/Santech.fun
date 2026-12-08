@@ -83,28 +83,28 @@ export const MarineEngineeringCalculator: React.FC = () => {
   const squatConfinedChannelM = (squatCb * Math.pow(squatSpeedKnots, 2)) / 50;
 
   return (
-    <section id="marine-calculator" className="my-8 rounded-3xl bg-gradient-to-br from-zinc-950 via-zinc-900 to-black p-6 sm:p-8 border border-white/10 shadow-2xl">
+    <section id="marine-calculator" className="my-8 rounded-3xl bg-white dark:bg-gradient-to-br dark:from-zinc-950 dark:via-zinc-900 dark:to-black p-6 sm:p-8 border border-slate-200 dark:border-white/10 shadow-xl dark:shadow-2xl">
       {/* Header */}
-      <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mb-6 pb-4 border-b border-white/10">
+      <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-200 dark:border-white/10">
         <div className="flex items-center gap-3">
-          <div className="w-12 h-12 rounded-2xl bg-amber-500/20 text-[#FFC107] border border-[#FFC107]/40 flex items-center justify-center font-black shadow-lg">
+          <div className="w-12 h-12 rounded-2xl bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-[#FFC107] border border-amber-300 dark:border-[#FFC107]/40 flex items-center justify-center font-black shadow-sm dark:shadow-lg">
             <Calculator className="w-6 h-6" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-[11px] font-bold text-[#FFC107] uppercase tracking-wider">
+              <span className="text-[11px] font-bold text-amber-700 dark:text-[#FFC107] uppercase tracking-wider">
                 SAN25 Technical Suite
               </span>
-              <span className="px-2 py-0.5 rounded text-[10px] font-black bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+              <span className="px-2 py-0.5 rounded text-[10px] font-black bg-emerald-50 dark:bg-emerald-500/20 text-emerald-800 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/30">
                 STCW & NIT Aligned
               </span>
             </div>
-            <h2 className="text-xl sm:text-2xl font-black text-white editorial-font">
+            <h2 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white editorial-font">
               Marine Engineering Technical Calculator Suite
             </h2>
           </div>
         </div>
-        <p className="text-xs text-zinc-400 max-w-sm">
+        <p className="text-xs text-slate-600 dark:text-zinc-400 max-w-sm">
           Precision naval architecture & watchkeeping formulas: Propeller Slip, SFOC, Bunkering Tonnes (ASTM 54B), Drydocking Upthrust P (NIT SRT 04105), and Shallow Water Squat (Dr. Barrass).
         </p>
       </div>
@@ -116,7 +116,7 @@ export const MarineEngineeringCalculator: React.FC = () => {
           className={`p-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
             activeTab === 'slip'
               ? 'bg-[#FFC107] text-black font-black shadow-lg scale-102'
-              : 'bg-white/5 text-zinc-300 hover:bg-white/10 border border-white/5'
+              : 'bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-zinc-300 hover:bg-slate-200 dark:hover:bg-white/10 border border-slate-200 dark:border-white/5'
           }`}
         >
           <Ship className="w-3.5 h-3.5" />
@@ -128,7 +128,7 @@ export const MarineEngineeringCalculator: React.FC = () => {
           className={`p-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
             activeTab === 'sfoc'
               ? 'bg-[#FFC107] text-black font-black shadow-lg scale-102'
-              : 'bg-white/5 text-zinc-300 hover:bg-white/10 border border-white/5'
+              : 'bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-zinc-300 hover:bg-slate-200 dark:hover:bg-white/10 border border-slate-200 dark:border-white/5'
           }`}
         >
           <Flame className="w-3.5 h-3.5" />
@@ -140,7 +140,7 @@ export const MarineEngineeringCalculator: React.FC = () => {
           className={`p-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
             activeTab === 'bunker'
               ? 'bg-[#FFC107] text-black font-black shadow-lg scale-102'
-              : 'bg-white/5 text-zinc-300 hover:bg-white/10 border border-white/5'
+              : 'bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-zinc-300 hover:bg-slate-200 dark:hover:bg-white/10 border border-slate-200 dark:border-white/5'
           }`}
         >
           <Fuel className="w-3.5 h-3.5" />
@@ -152,7 +152,7 @@ export const MarineEngineeringCalculator: React.FC = () => {
           className={`p-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
             activeTab === 'ows'
               ? 'bg-[#FFC107] text-black font-black shadow-lg scale-102'
-              : 'bg-white/5 text-zinc-300 hover:bg-white/10 border border-white/5'
+              : 'bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-zinc-300 hover:bg-slate-200 dark:hover:bg-white/10 border border-slate-200 dark:border-white/5'
           }`}
         >
           <Droplet className="w-3.5 h-3.5" />
@@ -164,7 +164,7 @@ export const MarineEngineeringCalculator: React.FC = () => {
           className={`p-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
             activeTab === 'drydock'
               ? 'bg-[#FFC107] text-black font-black shadow-lg scale-102'
-              : 'bg-white/5 text-zinc-300 hover:bg-white/10 border border-white/5'
+              : 'bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-zinc-300 hover:bg-slate-200 dark:hover:bg-white/10 border border-slate-200 dark:border-white/5'
           }`}
         >
           <Wrench className="w-3.5 h-3.5" />
@@ -176,7 +176,7 @@ export const MarineEngineeringCalculator: React.FC = () => {
           className={`p-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
             activeTab === 'squat'
               ? 'bg-[#FFC107] text-black font-black shadow-lg scale-102'
-              : 'bg-white/5 text-zinc-300 hover:bg-white/10 border border-white/5'
+              : 'bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-zinc-300 hover:bg-slate-200 dark:hover:bg-white/10 border border-slate-200 dark:border-white/5'
           }`}
         >
           <Compass className="w-3.5 h-3.5" />
@@ -190,33 +190,33 @@ export const MarineEngineeringCalculator: React.FC = () => {
           <div className="lg:col-span-7 space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="text-xs font-bold text-zinc-300 block mb-1">
-                  Propeller Pitch ($P$ in meters):
+                <label className="text-xs font-bold text-slate-700 dark:text-zinc-300 block mb-1">
+                  Propeller Pitch (P in meters):
                 </label>
                 <input
                   type="number"
                   step="0.1"
                   value={pitch}
                   onChange={(e) => setPitch(parseFloat(e.target.value) || 0)}
-                  className="w-full bg-black/70 border border-white/15 rounded-xl px-3 py-2 text-sm text-white font-mono focus:outline-none focus:border-[#FFC107]"
+                  className="w-full bg-slate-50 dark:bg-black/70 border border-slate-300 dark:border-white/15 rounded-xl px-3 py-2 text-sm text-slate-900 dark:text-white font-mono focus:outline-none focus:border-[#FFC107]"
                 />
               </div>
 
               <div>
-                <label className="text-xs font-bold text-zinc-300 block mb-1">
-                  Average Shaft Speed ($N$ in RPM):
+                <label className="text-xs font-bold text-slate-700 dark:text-zinc-300 block mb-1">
+                  Average Shaft Speed (N in RPM):
                 </label>
                 <input
                   type="number"
                   step="1"
                   value={rpm}
                   onChange={(e) => setRpm(parseFloat(e.target.value) || 0)}
-                  className="w-full bg-black/70 border border-white/15 rounded-xl px-3 py-2 text-sm text-white font-mono focus:outline-none focus:border-[#FFC107]"
+                  className="w-full bg-slate-50 dark:bg-black/70 border border-slate-300 dark:border-white/15 rounded-xl px-3 py-2 text-sm text-slate-900 dark:text-white font-mono focus:outline-none focus:border-[#FFC107]"
                 />
               </div>
 
               <div>
-                <label className="text-xs font-bold text-zinc-300 block mb-1">
+                <label className="text-xs font-bold text-slate-700 dark:text-zinc-300 block mb-1">
                   Noon-to-Noon Steaming Time (hours):
                 </label>
                 <input
@@ -224,12 +224,12 @@ export const MarineEngineeringCalculator: React.FC = () => {
                   step="0.5"
                   value={hours}
                   onChange={(e) => setHours(parseFloat(e.target.value) || 0)}
-                  className="w-full bg-black/70 border border-white/15 rounded-xl px-3 py-2 text-sm text-white font-mono focus:outline-none focus:border-[#FFC107]"
+                  className="w-full bg-slate-50 dark:bg-black/70 border border-slate-300 dark:border-white/15 rounded-xl px-3 py-2 text-sm text-slate-900 dark:text-white font-mono focus:outline-none focus:border-[#FFC107]"
                 />
               </div>
 
               <div>
-                <label className="text-xs font-bold text-zinc-300 block mb-1">
+                <label className="text-xs font-bold text-slate-700 dark:text-zinc-300 block mb-1">
                   Observed Distance by GPS (Nautical Miles):
                 </label>
                 <input
@@ -237,37 +237,37 @@ export const MarineEngineeringCalculator: React.FC = () => {
                   step="1"
                   value={observedDist}
                   onChange={(e) => setObservedDist(parseFloat(e.target.value) || 0)}
-                  className="w-full bg-black/70 border border-white/15 rounded-xl px-3 py-2 text-sm text-white font-mono focus:outline-none focus:border-[#FFC107]"
+                  className="w-full bg-slate-50 dark:bg-black/70 border border-slate-300 dark:border-white/15 rounded-xl px-3 py-2 text-sm text-slate-900 dark:text-white font-mono focus:outline-none focus:border-[#FFC107]"
                 />
               </div>
             </div>
 
-            <div className="p-3 bg-black/40 rounded-xl border border-white/5 text-xs text-zinc-400">
-              <span className="text-[#FFC107] font-bold">Standard Formula: </span>
+            <div className="p-3 bg-slate-50 dark:bg-black/40 rounded-xl border border-slate-200 dark:border-white/5 text-xs text-slate-600 dark:text-zinc-400">
+              <span className="text-amber-700 dark:text-[#FFC107] font-bold">Standard Formula: </span>
               Apparent Slip (%) = [(Engine Distance - Observed Distance) / Engine Distance] × 100
             </div>
           </div>
 
-          <div className="lg:col-span-5 p-6 rounded-2xl bg-black/80 border border-white/10 space-y-4">
-            <span className="text-xs font-bold text-zinc-400 uppercase tracking-wider block">
+          <div className="lg:col-span-5 p-6 rounded-2xl bg-slate-50 dark:bg-black/80 border border-slate-200 dark:border-white/10 space-y-4">
+            <span className="text-xs font-bold text-slate-500 dark:text-zinc-400 uppercase tracking-wider block">
               Hydrodynamic Propeller Results:
             </span>
             <div className="space-y-3">
-              <div className="flex justify-between items-center py-2 border-b border-white/10">
-                <span className="text-xs text-zinc-400">Theoretical Engine Dist:</span>
-                <span className="font-mono text-sm font-bold text-white">{engineDistance.toFixed(2)} NM</span>
+              <div className="flex justify-between items-center py-2 border-b border-slate-200 dark:border-white/10">
+                <span className="text-xs text-slate-600 dark:text-zinc-400">Theoretical Engine Dist:</span>
+                <span className="font-mono text-sm font-bold text-slate-900 dark:text-white">{engineDistance.toFixed(2)} NM</span>
               </div>
-              <div className="flex justify-between items-center py-2 border-b border-white/10">
-                <span className="text-xs text-zinc-400">Actual Ship Speed over Ground:</span>
-                <span className="font-mono text-sm font-bold text-white">{shipSpeed.toFixed(2)} knots</span>
+              <div className="flex justify-between items-center py-2 border-b border-slate-200 dark:border-white/10">
+                <span className="text-xs text-slate-600 dark:text-zinc-400">Actual Ship Speed over Ground:</span>
+                <span className="font-mono text-sm font-bold text-slate-900 dark:text-white">{shipSpeed.toFixed(2)} knots</span>
               </div>
-              <div className="flex justify-between items-center py-2 border-b border-white/10">
-                <span className="text-xs text-zinc-400">Theoretical Engine Speed:</span>
-                <span className="font-mono text-sm font-bold text-white">{engineSpeed.toFixed(2)} knots</span>
+              <div className="flex justify-between items-center py-2 border-b border-slate-200 dark:border-white/10">
+                <span className="text-xs text-slate-600 dark:text-zinc-400">Theoretical Engine Speed:</span>
+                <span className="font-mono text-sm font-bold text-slate-900 dark:text-white">{engineSpeed.toFixed(2)} knots</span>
               </div>
               <div className="flex justify-between items-center py-2">
-                <span className="text-xs font-bold text-white">Apparent Propeller Slip:</span>
-                <span className={`font-mono text-lg font-black ${apparentSlip < 15 ? 'text-emerald-400' : 'text-amber-400'}`}>
+                <span className="text-xs font-bold text-slate-900 dark:text-white">Apparent Propeller Slip:</span>
+                <span className={`font-mono text-lg font-black ${apparentSlip < 15 ? 'text-emerald-700 dark:text-emerald-400' : 'text-amber-700 dark:text-amber-400'}`}>
                   {apparentSlip.toFixed(2)}%
                 </span>
               </div>
@@ -282,7 +282,7 @@ export const MarineEngineeringCalculator: React.FC = () => {
           <div className="lg:col-span-7 space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="text-xs font-bold text-zinc-300 block mb-1">
+                <label className="text-xs font-bold text-slate-700 dark:text-zinc-300 block mb-1">
                   24-Hour Fuel Consumption (kg/day):
                 </label>
                 <input
@@ -290,46 +290,46 @@ export const MarineEngineeringCalculator: React.FC = () => {
                   step="500"
                   value={fuelKgDay}
                   onChange={(e) => setFuelKgDay(parseFloat(e.target.value) || 0)}
-                  className="w-full bg-black/70 border border-white/15 rounded-xl px-3 py-2 text-sm text-white font-mono focus:outline-none focus:border-[#FFC107]"
+                  className="w-full bg-slate-50 dark:bg-black/70 border border-slate-300 dark:border-white/15 rounded-xl px-3 py-2 text-sm text-slate-900 dark:text-white font-mono focus:outline-none focus:border-[#FFC107]"
                 />
               </div>
 
               <div>
-                <label className="text-xs font-bold text-zinc-300 block mb-1">
-                  Engine Shaft Power Output ($P$ in kW):
+                <label className="text-xs font-bold text-slate-700 dark:text-zinc-300 block mb-1">
+                  Engine Shaft Power Output (P in kW):
                 </label>
                 <input
                   type="number"
                   step="100"
                   value={engineKw}
                   onChange={(e) => setEngineKw(parseFloat(e.target.value) || 0)}
-                  className="w-full bg-black/70 border border-white/15 rounded-xl px-3 py-2 text-sm text-white font-mono focus:outline-none focus:border-[#FFC107]"
+                  className="w-full bg-slate-50 dark:bg-black/70 border border-slate-300 dark:border-white/15 rounded-xl px-3 py-2 text-sm text-slate-900 dark:text-white font-mono focus:outline-none focus:border-[#FFC107]"
                 />
               </div>
             </div>
 
-            <div className="p-3 bg-black/40 rounded-xl border border-white/5 text-xs text-zinc-400">
-              <span className="text-[#FFC107] font-bold">Standard Formula: </span>
+            <div className="p-3 bg-slate-50 dark:bg-black/40 rounded-xl border border-slate-200 dark:border-white/5 text-xs text-slate-600 dark:text-zinc-400">
+              <span className="text-amber-700 dark:text-[#FFC107] font-bold">Standard Formula: </span>
               SFOC (g/kWh) = [Fuel per hour (kg/h) × 1000] / Engine Power (kW)
             </div>
           </div>
 
-          <div className="lg:col-span-5 p-6 rounded-2xl bg-black/80 border border-white/10 space-y-4">
-            <span className="text-xs font-bold text-zinc-400 uppercase tracking-wider block">
+          <div className="lg:col-span-5 p-6 rounded-2xl bg-slate-50 dark:bg-black/80 border border-slate-200 dark:border-white/10 space-y-4">
+            <span className="text-xs font-bold text-slate-500 dark:text-zinc-400 uppercase tracking-wider block">
               Specific Fuel & Power Results:
             </span>
             <div className="space-y-3">
-              <div className="flex justify-between items-center py-2 border-b border-white/10">
-                <span className="text-xs text-zinc-400">Hourly Fuel Flow Rate:</span>
-                <span className="font-mono text-sm font-bold text-white">{fuelKgHour.toFixed(1)} kg/h</span>
+              <div className="flex justify-between items-center py-2 border-b border-slate-200 dark:border-white/10">
+                <span className="text-xs text-slate-600 dark:text-zinc-400">Hourly Fuel Flow Rate:</span>
+                <span className="font-mono text-sm font-bold text-slate-900 dark:text-white">{fuelKgHour.toFixed(1)} kg/h</span>
               </div>
-              <div className="flex justify-between items-center py-2 border-b border-white/10">
-                <span className="text-xs text-zinc-400">Equivalent Brake Horsepower:</span>
-                <span className="font-mono text-sm font-bold text-white">{brakeHorsePower.toFixed(0)} BHP</span>
+              <div className="flex justify-between items-center py-2 border-b border-slate-200 dark:border-white/10">
+                <span className="text-xs text-slate-600 dark:text-zinc-400">Equivalent Brake Horsepower:</span>
+                <span className="font-mono text-sm font-bold text-slate-900 dark:text-white">{brakeHorsePower.toFixed(0)} BHP</span>
               </div>
               <div className="flex justify-between items-center py-2">
-                <span className="text-xs font-bold text-white">Specific Fuel Consumption (SFOC):</span>
-                <span className={`font-mono text-lg font-black ${sfoc < 175 ? 'text-emerald-400' : 'text-amber-400'}`}>
+                <span className="text-xs font-bold text-slate-900 dark:text-white">Specific Fuel Consumption (SFOC):</span>
+                <span className={`font-mono text-lg font-black ${sfoc < 175 ? 'text-emerald-700 dark:text-emerald-400' : 'text-amber-700 dark:text-amber-400'}`}>
                   {sfoc.toFixed(1)} g/kWh
                 </span>
               </div>
@@ -344,20 +344,20 @@ export const MarineEngineeringCalculator: React.FC = () => {
           <div className="lg:col-span-7 space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div>
-                <label className="text-xs font-bold text-zinc-300 block mb-1">
-                  Tank Sounding Volume ($m^3$):
+                <label className="text-xs font-bold text-slate-700 dark:text-zinc-300 block mb-1">
+                  Tank Sounding Volume (m³):
                 </label>
                 <input
                   type="number"
                   step="10"
                   value={soundingVolume}
                   onChange={(e) => setSoundingVolume(parseFloat(e.target.value) || 0)}
-                  className="w-full bg-black/70 border border-white/15 rounded-xl px-3 py-2 text-sm text-white font-mono focus:outline-none focus:border-[#FFC107]"
+                  className="w-full bg-slate-50 dark:bg-black/70 border border-slate-300 dark:border-white/15 rounded-xl px-3 py-2 text-sm text-slate-900 dark:text-white font-mono focus:outline-none focus:border-[#FFC107]"
                 />
               </div>
 
               <div>
-                <label className="text-xs font-bold text-zinc-300 block mb-1">
+                <label className="text-xs font-bold text-slate-700 dark:text-zinc-300 block mb-1">
                   Density @ 15°C (kg/L):
                 </label>
                 <input
@@ -365,12 +365,12 @@ export const MarineEngineeringCalculator: React.FC = () => {
                   step="0.005"
                   value={density15}
                   onChange={(e) => setDensity15(parseFloat(e.target.value) || 0)}
-                  className="w-full bg-black/70 border border-white/15 rounded-xl px-3 py-2 text-sm text-white font-mono focus:outline-none focus:border-[#FFC107]"
+                  className="w-full bg-slate-50 dark:bg-black/70 border border-slate-300 dark:border-white/15 rounded-xl px-3 py-2 text-sm text-slate-900 dark:text-white font-mono focus:outline-none focus:border-[#FFC107]"
                 />
               </div>
 
               <div>
-                <label className="text-xs font-bold text-zinc-300 block mb-1">
+                <label className="text-xs font-bold text-slate-700 dark:text-zinc-300 block mb-1">
                   Observed Fuel Temp (°C):
                 </label>
                 <input
@@ -378,33 +378,33 @@ export const MarineEngineeringCalculator: React.FC = () => {
                   step="1"
                   value={fuelTemp}
                   onChange={(e) => setFuelTemp(parseFloat(e.target.value) || 0)}
-                  className="w-full bg-black/70 border border-white/15 rounded-xl px-3 py-2 text-sm text-white font-mono focus:outline-none focus:border-[#FFC107]"
+                  className="w-full bg-slate-50 dark:bg-black/70 border border-slate-300 dark:border-white/15 rounded-xl px-3 py-2 text-sm text-slate-900 dark:text-white font-mono focus:outline-none focus:border-[#FFC107]"
                 />
               </div>
             </div>
 
-            <div className="p-3 bg-black/40 rounded-xl border border-white/5 text-xs text-zinc-400">
-              <span className="text-[#FFC107] font-bold">ASTM Table 54B: </span>
+            <div className="p-3 bg-slate-50 dark:bg-black/40 rounded-xl border border-slate-200 dark:border-white/5 text-xs text-slate-600 dark:text-zinc-400">
+              <span className="text-amber-700 dark:text-[#FFC107] font-bold">ASTM Table 54B: </span>
               Volume Correction Factor (VCF) adjusts for thermal expansion; weight in air includes 0.0011 buoyancy correction.
             </div>
           </div>
 
-          <div className="lg:col-span-5 p-6 rounded-2xl bg-black/80 border border-white/10 space-y-4">
-            <span className="text-xs font-bold text-zinc-400 uppercase tracking-wider block">
+          <div className="lg:col-span-5 p-6 rounded-2xl bg-slate-50 dark:bg-black/80 border border-slate-200 dark:border-white/10 space-y-4">
+            <span className="text-xs font-bold text-slate-500 dark:text-zinc-400 uppercase tracking-wider block">
               ASTM Bunkering Weight Results:
             </span>
             <div className="space-y-3">
-              <div className="flex justify-between items-center py-2 border-b border-white/10">
-                <span className="text-xs text-zinc-400">Volume Correction Factor (VCF):</span>
-                <span className="font-mono text-sm font-bold text-white">{vcf.toFixed(4)}</span>
+              <div className="flex justify-between items-center py-2 border-b border-slate-200 dark:border-white/10">
+                <span className="text-xs text-slate-600 dark:text-zinc-400">Volume Correction Factor (VCF):</span>
+                <span className="font-mono text-sm font-bold text-slate-900 dark:text-white">{vcf.toFixed(4)}</span>
               </div>
-              <div className="flex justify-between items-center py-2 border-b border-white/10">
-                <span className="text-xs text-zinc-400">Corrected Volume @ 15°C:</span>
-                <span className="font-mono text-sm font-bold text-white">{correctedVolume.toFixed(2)} m³</span>
+              <div className="flex justify-between items-center py-2 border-b border-slate-200 dark:border-white/10">
+                <span className="text-xs text-slate-600 dark:text-zinc-400">Corrected Volume @ 15°C:</span>
+                <span className="font-mono text-sm font-bold text-slate-900 dark:text-white">{correctedVolume.toFixed(2)} m³</span>
               </div>
               <div className="flex justify-between items-center py-2">
-                <span className="text-xs font-bold text-white">Net Weight in Air:</span>
-                <span className="font-mono text-lg font-black text-[#FFC107]">
+                <span className="text-xs font-bold text-slate-900 dark:text-white">Net Weight in Air:</span>
+                <span className="font-mono text-lg font-black text-amber-700 dark:text-[#FFC107]">
                   {metricTonnes.toFixed(2)} Metric Tonnes
                 </span>
               </div>
@@ -419,20 +419,20 @@ export const MarineEngineeringCalculator: React.FC = () => {
           <div className="lg:col-span-7 space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="text-xs font-bold text-zinc-300 block mb-1">
-                  Bilge Water Volume to Discharge ($m^3$):
+                <label className="text-xs font-bold text-slate-700 dark:text-zinc-300 block mb-1">
+                  Bilge Water Volume to Discharge (m³):
                 </label>
                 <input
                   type="number"
                   step="1"
                   value={bilgeVolume}
                   onChange={(e) => setBilgeVolume(parseFloat(e.target.value) || 0)}
-                  className="w-full bg-black/70 border border-white/15 rounded-xl px-3 py-2 text-sm text-white font-mono focus:outline-none focus:border-[#FFC107]"
+                  className="w-full bg-slate-50 dark:bg-black/70 border border-slate-300 dark:border-white/15 rounded-xl px-3 py-2 text-sm text-slate-900 dark:text-white font-mono focus:outline-none focus:border-[#FFC107]"
                 />
               </div>
 
               <div>
-                <label className="text-xs font-bold text-zinc-300 block mb-1">
+                <label className="text-xs font-bold text-slate-700 dark:text-zinc-300 block mb-1">
                   Oil Content Monitor (OCM) Reading (PPM):
                 </label>
                 <input
@@ -440,22 +440,22 @@ export const MarineEngineeringCalculator: React.FC = () => {
                   step="1"
                   value={oilPpm}
                   onChange={(e) => setOilPpm(parseFloat(e.target.value) || 0)}
-                  className="w-full bg-black/70 border border-white/15 rounded-xl px-3 py-2 text-sm text-white font-mono focus:outline-none focus:border-[#FFC107]"
+                  className="w-full bg-slate-50 dark:bg-black/70 border border-slate-300 dark:border-white/15 rounded-xl px-3 py-2 text-sm text-slate-900 dark:text-white font-mono focus:outline-none focus:border-[#FFC107]"
                 />
               </div>
             </div>
 
-            <div className="p-3 bg-black/40 rounded-xl border border-white/5 text-xs text-zinc-400">
-              <span className="text-[#FFC107] font-bold">MARPOL Annex I Regulation 14: </span>
+            <div className="p-3 bg-slate-50 dark:bg-black/40 rounded-xl border border-slate-200 dark:border-white/5 text-xs text-slate-600 dark:text-zinc-400">
+              <span className="text-amber-700 dark:text-[#FFC107] font-bold">MARPOL Annex I Regulation 14: </span>
               Overboard discharge prohibited if oil content equals or exceeds 15 PPM. 3-way valve must trip automatically.
             </div>
           </div>
 
-          <div className="lg:col-span-5 p-6 rounded-2xl bg-black/80 border border-white/10 space-y-4">
-            <span className="text-xs font-bold text-zinc-400 uppercase tracking-wider block">
+          <div className="lg:col-span-5 p-6 rounded-2xl bg-slate-50 dark:bg-black/80 border border-slate-200 dark:border-white/10 space-y-4">
+            <span className="text-xs font-bold text-slate-500 dark:text-zinc-400 uppercase tracking-wider block">
               MARPOL Compliance Verdict:
             </span>
-            <div className={`p-4 rounded-xl border flex items-center gap-3 ${isPpmCompliant ? 'bg-emerald-950/40 border-emerald-500/40 text-emerald-300' : 'bg-red-950/50 border-red-500/50 text-red-300'}`}>
+            <div className={`p-4 rounded-xl border flex items-center gap-3 ${isPpmCompliant ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-300 dark:border-emerald-500/40 text-emerald-800 dark:text-emerald-300' : 'bg-rose-50 dark:bg-red-950/50 border-rose-300 dark:border-red-500/50 text-rose-800 dark:text-red-300'}`}>
               {isPpmCompliant ? <CheckCircle2 className="w-6 h-6 shrink-0" /> : <AlertTriangle className="w-6 h-6 shrink-0" />}
               <div className="text-xs">
                 <span className="font-bold block text-sm">
@@ -474,114 +474,114 @@ export const MarineEngineeringCalculator: React.FC = () => {
           <div className="lg:col-span-7 space-y-4">
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
               <div>
-                <label className="text-zinc-400 font-bold block mb-1">Displacement ($W$):</label>
+                <label className="text-slate-600 dark:text-zinc-400 font-bold block mb-1">Displacement (W):</label>
                 <div className="relative">
                   <input
                     type="number"
                     value={dockDisplacement}
                     onChange={(e) => setDockDisplacement(parseFloat(e.target.value) || 0)}
-                    className="w-full bg-black/50 border border-white/10 rounded-xl px-3 py-1.5 text-white font-mono"
+                    className="w-full bg-slate-50 dark:bg-black/50 border border-slate-300 dark:border-white/10 rounded-xl px-3 py-1.5 text-slate-900 dark:text-white font-mono"
                   />
-                  <span className="absolute right-2 top-1.5 text-zinc-500 text-[10px]">t</span>
+                  <span className="absolute right-2 top-1.5 text-slate-500 dark:text-zinc-500 text-[10px]">t</span>
                 </div>
               </div>
 
               <div>
-                <label className="text-zinc-400 font-bold block mb-1">Height $KM$:</label>
+                <label className="text-slate-600 dark:text-zinc-400 font-bold block mb-1">Height KM:</label>
                 <div className="relative">
                   <input
                     type="number"
                     step={0.01}
                     value={dockKM}
                     onChange={(e) => setDockKM(parseFloat(e.target.value) || 0)}
-                    className="w-full bg-black/50 border border-white/10 rounded-xl px-3 py-1.5 text-white font-mono"
+                    className="w-full bg-slate-50 dark:bg-black/50 border border-slate-300 dark:border-white/10 rounded-xl px-3 py-1.5 text-slate-900 dark:text-white font-mono"
                   />
-                  <span className="absolute right-2 top-1.5 text-zinc-500 text-[10px]">m</span>
+                  <span className="absolute right-2 top-1.5 text-slate-500 dark:text-zinc-500 text-[10px]">m</span>
                 </div>
               </div>
 
               <div>
-                <label className="text-zinc-400 font-bold block mb-1">Center $KG$:</label>
+                <label className="text-slate-600 dark:text-zinc-400 font-bold block mb-1">Center KG:</label>
                 <div className="relative">
                   <input
                     type="number"
                     step={0.01}
                     value={dockKG}
                     onChange={(e) => setDockKG(parseFloat(e.target.value) || 0)}
-                    className="w-full bg-black/50 border border-white/10 rounded-xl px-3 py-1.5 text-white font-mono"
+                    className="w-full bg-slate-50 dark:bg-black/50 border border-slate-300 dark:border-white/10 rounded-xl px-3 py-1.5 text-slate-900 dark:text-white font-mono"
                   />
-                  <span className="absolute right-2 top-1.5 text-zinc-500 text-[10px]">m</span>
+                  <span className="absolute right-2 top-1.5 text-slate-500 dark:text-zinc-500 text-[10px]">m</span>
                 </div>
               </div>
 
               <div>
-                <label className="text-zinc-400 font-bold block mb-1">Stern Trim:</label>
+                <label className="text-slate-600 dark:text-zinc-400 font-bold block mb-1">Stern Trim:</label>
                 <div className="relative">
                   <input
                     type="number"
                     step={0.05}
                     value={dockTrimM}
                     onChange={(e) => setDockTrimM(parseFloat(e.target.value) || 0)}
-                    className="w-full bg-black/50 border border-white/10 rounded-xl px-3 py-1.5 text-white font-mono"
+                    className="w-full bg-slate-50 dark:bg-black/50 border border-slate-300 dark:border-white/10 rounded-xl px-3 py-1.5 text-slate-900 dark:text-white font-mono"
                   />
-                  <span className="absolute right-2 top-1.5 text-zinc-500 text-[10px]">m</span>
+                  <span className="absolute right-2 top-1.5 text-slate-500 dark:text-zinc-500 text-[10px]">m</span>
                 </div>
               </div>
 
               <div>
-                <label className="text-zinc-400 font-bold block mb-1">$MCT_{'{1cm}'}$:</label>
+                <label className="text-slate-600 dark:text-zinc-400 font-bold block mb-1">MCT (1cm):</label>
                 <div className="relative">
                   <input
                     type="number"
                     value={dockMCT1cm}
                     onChange={(e) => setDockMCT1cm(parseFloat(e.target.value) || 0)}
-                    className="w-full bg-black/50 border border-white/10 rounded-xl px-3 py-1.5 text-white font-mono"
+                    className="w-full bg-slate-50 dark:bg-black/50 border border-slate-300 dark:border-white/10 rounded-xl px-3 py-1.5 text-slate-900 dark:text-white font-mono"
                   />
-                  <span className="absolute right-2 top-1.5 text-zinc-500 text-[10px]">t-m</span>
+                  <span className="absolute right-2 top-1.5 text-slate-500 dark:text-zinc-500 text-[10px]">t-m</span>
                 </div>
               </div>
 
               <div>
-                <label className="text-zinc-400 font-bold block mb-1">Dist Aft to LCF ($a$):</label>
+                <label className="text-slate-600 dark:text-zinc-400 font-bold block mb-1">Dist Aft to LCF (a):</label>
                 <div className="relative">
                   <input
                     type="number"
                     step={0.5}
                     value={dockDistAftToLCF}
                     onChange={(e) => setDockDistAftToLCF(parseFloat(e.target.value) || 0)}
-                    className="w-full bg-black/50 border border-white/10 rounded-xl px-3 py-1.5 text-white font-mono"
+                    className="w-full bg-slate-50 dark:bg-black/50 border border-slate-300 dark:border-white/10 rounded-xl px-3 py-1.5 text-slate-900 dark:text-white font-mono"
                   />
-                  <span className="absolute right-2 top-1.5 text-zinc-500 text-[10px]">m</span>
+                  <span className="absolute right-2 top-1.5 text-slate-500 dark:text-zinc-500 text-[10px]">m</span>
                 </div>
               </div>
             </div>
 
-            <div className="p-3 bg-black/40 rounded-xl border border-white/5 text-xs text-zinc-400">
-              <span className="text-[#FFC107] font-bold">NIT SRT 04105: </span>
+            <div className="p-3 bg-slate-50 dark:bg-black/40 rounded-xl border border-slate-200 dark:border-white/5 text-xs text-slate-600 dark:text-zinc-400">
+              <span className="text-amber-700 dark:text-[#FFC107] font-bold">NIT SRT 04105: </span>
               Upthrust P = (Trim(cm) × MCT1cm) / a, Virtual Loss of GM = (P × KM) / W.
             </div>
           </div>
 
-          <div className="lg:col-span-5 p-6 rounded-2xl bg-black/80 border border-white/10 space-y-4">
-            <span className="text-xs font-bold text-zinc-400 uppercase tracking-wider block">
+          <div className="lg:col-span-5 p-6 rounded-2xl bg-slate-50 dark:bg-black/80 border border-slate-200 dark:border-white/10 space-y-4">
+            <span className="text-xs font-bold text-slate-500 dark:text-zinc-400 uppercase tracking-wider block">
               Critical Docking Stability:
             </span>
             <div className="space-y-3">
-              <div className="flex justify-between items-center py-2 border-b border-white/10">
-                <span className="text-xs text-zinc-400">Upthrust $P$ at Stern Blocks:</span>
-                <span className="font-mono text-sm font-bold text-[#FFC107]">{dockUpthrustP.toFixed(1)} tonnes</span>
+              <div className="flex justify-between items-center py-2 border-b border-slate-200 dark:border-white/10">
+                <span className="text-xs text-slate-600 dark:text-zinc-400">Upthrust P at Stern Blocks:</span>
+                <span className="font-mono text-sm font-bold text-amber-700 dark:text-[#FFC107]">{dockUpthrustP.toFixed(1)} tonnes</span>
               </div>
-              <div className="flex justify-between items-center py-2 border-b border-white/10">
-                <span className="text-xs text-zinc-400">Initial Solid $GM$:</span>
-                <span className="font-mono text-sm font-bold text-white">{initialGM.toFixed(2)} m</span>
+              <div className="flex justify-between items-center py-2 border-b border-slate-200 dark:border-white/10">
+                <span className="text-xs text-slate-600 dark:text-zinc-400">Initial Solid GM:</span>
+                <span className="font-mono text-sm font-bold text-slate-900 dark:text-white">{initialGM.toFixed(2)} m</span>
               </div>
-              <div className="flex justify-between items-center py-2 border-b border-white/10">
-                <span className="text-xs text-zinc-400">Virtual Loss of $GM$:</span>
-                <span className="font-mono text-sm font-bold text-red-400">-{lossOfGM.toFixed(3)} m</span>
+              <div className="flex justify-between items-center py-2 border-b border-slate-200 dark:border-white/10">
+                <span className="text-xs text-slate-600 dark:text-zinc-400">Virtual Loss of GM:</span>
+                <span className="font-mono text-sm font-bold text-rose-700 dark:text-red-400">-{lossOfGM.toFixed(3)} m</span>
               </div>
               <div className="flex justify-between items-center py-2">
-                <span className="text-xs font-bold text-white">Effective $GM$ at Critical Phase:</span>
-                <span className={`font-mono text-lg font-black ${effectiveGM > 0.15 ? 'text-emerald-400' : 'text-red-400'}`}>
+                <span className="text-xs font-bold text-slate-900 dark:text-white">Effective GM at Critical Phase:</span>
+                <span className={`font-mono text-lg font-black ${effectiveGM > 0.15 ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-700 dark:text-red-400'}`}>
                   {effectiveGM.toFixed(3)} m
                 </span>
               </div>
@@ -596,8 +596,8 @@ export const MarineEngineeringCalculator: React.FC = () => {
           <div className="lg:col-span-7 space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="text-xs font-bold text-zinc-300 block mb-1">
-                  Block Coefficient ($C_B$):
+                <label className="text-xs font-bold text-slate-700 dark:text-zinc-300 block mb-1">
+                  Block Coefficient (C_B):
                 </label>
                 <input
                   type="number"
@@ -606,13 +606,13 @@ export const MarineEngineeringCalculator: React.FC = () => {
                   max="0.9"
                   value={squatCb}
                   onChange={(e) => setSquatCb(parseFloat(e.target.value) || 0)}
-                  className="w-full bg-black/70 border border-white/15 rounded-xl px-3 py-2 text-sm text-white font-mono focus:outline-none focus:border-[#FFC107]"
+                  className="w-full bg-slate-50 dark:bg-black/70 border border-slate-300 dark:border-white/15 rounded-xl px-3 py-2 text-sm text-slate-900 dark:text-white font-mono focus:outline-none focus:border-[#FFC107]"
                 />
               </div>
 
               <div>
-                <label className="text-xs font-bold text-zinc-300 block mb-1">
-                  Vessel Speed ($V$ in knots):
+                <label className="text-xs font-bold text-slate-700 dark:text-zinc-300 block mb-1">
+                  Vessel Speed (V in knots):
                 </label>
                 <input
                   type="number"
@@ -621,32 +621,32 @@ export const MarineEngineeringCalculator: React.FC = () => {
                   max="25"
                   value={squatSpeedKnots}
                   onChange={(e) => setSquatSpeedKnots(parseFloat(e.target.value) || 0)}
-                  className="w-full bg-black/70 border border-white/15 rounded-xl px-3 py-2 text-sm text-white font-mono focus:outline-none focus:border-[#FFC107]"
+                  className="w-full bg-slate-50 dark:bg-black/70 border border-slate-300 dark:border-white/15 rounded-xl px-3 py-2 text-sm text-slate-900 dark:text-white font-mono focus:outline-none focus:border-[#FFC107]"
                 />
               </div>
             </div>
 
-            <div className="p-3 bg-black/40 rounded-xl border border-white/5 text-xs text-zinc-400">
-              <span className="text-[#FFC107] font-bold">Dr. C.B. Barrass Formulas: </span>
-              Open Water Squat = $(C_B \times V^2) / 100$ meters; Confined Channel / Canal Squat = $(C_B \times V^2) / 50$ meters.
+            <div className="p-3 bg-slate-50 dark:bg-black/40 rounded-xl border border-slate-200 dark:border-white/5 text-xs text-slate-600 dark:text-zinc-400">
+              <span className="text-amber-700 dark:text-[#FFC107] font-bold">Dr. C.B. Barrass Formulas: </span>
+              Open Water Squat = (C_B × V²) / 100 meters; Confined Channel / Canal Squat = (C_B × V²) / 50 meters.
             </div>
           </div>
 
-          <div className="lg:col-span-5 p-6 rounded-2xl bg-black/80 border border-white/10 space-y-4">
-            <span className="text-xs font-bold text-zinc-400 uppercase tracking-wider block">
+          <div className="lg:col-span-5 p-6 rounded-2xl bg-slate-50 dark:bg-black/80 border border-slate-200 dark:border-white/10 space-y-4">
+            <span className="text-xs font-bold text-slate-500 dark:text-zinc-400 uppercase tracking-wider block">
               Predicted Bodily Sinkage (Squat):
             </span>
             <div className="space-y-3">
-              <div className="flex justify-between items-center py-2 border-b border-white/10">
-                <span className="text-xs text-zinc-400">Open Shallow Water Squat:</span>
-                <span className="font-mono text-sm font-bold text-white">{squatOpenWaterM.toFixed(2)} m</span>
+              <div className="flex justify-between items-center py-2 border-b border-slate-200 dark:border-white/10">
+                <span className="text-xs text-slate-600 dark:text-zinc-400">Open Shallow Water Squat:</span>
+                <span className="font-mono text-sm font-bold text-slate-900 dark:text-white">{squatOpenWaterM.toFixed(2)} m</span>
               </div>
-              <div className="flex justify-between items-center py-2 border-b border-white/10">
-                <span className="text-xs text-zinc-400">Confined Channel (Canal) Squat:</span>
-                <span className="font-mono text-lg font-black text-[#FFC107]">{squatConfinedChannelM.toFixed(2)} m</span>
+              <div className="flex justify-between items-center py-2 border-b border-slate-200 dark:border-white/10">
+                <span className="text-xs text-slate-600 dark:text-zinc-400">Confined Channel (Canal) Squat:</span>
+                <span className="font-mono text-lg font-black text-amber-700 dark:text-[#FFC107]">{squatConfinedChannelM.toFixed(2)} m</span>
               </div>
-              <div className="text-[11px] text-zinc-500 pt-1">
-                Notice: Doubling speed quadruples squat sinkage ($V^2$ relationship).
+              <div className="text-[11px] text-slate-500 dark:text-zinc-500 pt-1">
+                Notice: Doubling speed quadruples squat sinkage (V² relationship).
               </div>
             </div>
           </div>

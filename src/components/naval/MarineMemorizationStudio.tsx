@@ -118,17 +118,17 @@ export const MarineMemorizationStudio: React.FC = () => {
   return (
     <section id="memorization-studio" className="space-y-6 animate-fadeIn max-w-7xl mx-auto px-4 sm:px-6">
       {/* Studio Header Card */}
-      <div className="rounded-2xl bg-zinc-950 border border-white/10 p-6 sm:p-8 shadow-xl">
+      <div className="rounded-2xl bg-white dark:bg-zinc-950 border border-slate-200 dark:border-white/10 p-6 sm:p-8 shadow-sm dark:shadow-xl">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-2.5 max-w-3xl">
-            <div className="flex items-center gap-2 text-[#FFC107] text-[11px] font-bold uppercase tracking-widest">
+            <div className="flex items-center gap-2 text-amber-700 dark:text-[#FFC107] text-[11px] font-bold uppercase tracking-widest">
               <Sparkles className="w-3.5 h-3.5" />
               <span>SAN25 Formula Mastery Deck · MEO Class 1, 2, 4 & NIT</span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-black text-white editorial-font tracking-tight">
+            <h1 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white editorial-font tracking-tight">
               Kukariri Kanuni & Vitu Muhimu vya Kukumbuka
             </h1>
-            <p className="text-sm text-zinc-400 leading-relaxed">
+            <p className="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
               Mkusanyiko uliopangiliwa kutoka mafaili 17 rasmi ya masomo. Kila fomula imeandikwa kwa mpangilio halisi wa kihisabati (kwa alama ya mstari mlalo wa kugawanya juu na chini) ili ikusaidie kukariri kwa haraka na usahihi mtihanini.
             </p>
           </div>
@@ -146,31 +146,31 @@ export const MarineMemorizationStudio: React.FC = () => {
 
             <button
               onClick={handleOpenRawSheet}
-              className="py-2.5 px-4 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-200 font-bold text-xs uppercase tracking-wider flex items-center gap-2 border border-white/10 transition-colors cursor-pointer"
+              className="py-2.5 px-4 rounded-xl bg-slate-100 dark:bg-zinc-900 hover:bg-slate-200 dark:hover:bg-zinc-800 text-slate-800 dark:text-zinc-200 font-bold text-xs uppercase tracking-wider flex items-center gap-2 border border-slate-200 dark:border-white/10 transition-colors cursor-pointer"
             >
-              <FileText className="w-4 h-4 text-[#FFC107]" />
+              <FileText className="w-4 h-4 text-amber-600 dark:text-[#FFC107]" />
               <span>Fungua Nakala</span>
             </button>
           </div>
         </div>
 
         {/* Clean Progress Bar & Stats Row */}
-        <div className="mt-6 pt-5 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="mt-6 pt-5 border-t border-slate-200 dark:border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-4 text-xs">
-            <span className="flex items-center gap-1.5 text-zinc-300 font-semibold">
-              <Award className="w-4 h-4 text-[#FFC107]" />
+            <span className="flex items-center gap-1.5 text-slate-700 dark:text-zinc-300 font-semibold">
+              <Award className="w-4 h-4 text-amber-600 dark:text-[#FFC107]" />
               Maendeleo ya Kukariri
             </span>
-            <span className="text-zinc-500">·</span>
-            <span className="font-mono font-bold text-emerald-400 tabular-nums">
+            <span className="text-slate-400 dark:text-zinc-500">·</span>
+            <span className="font-mono font-bold text-emerald-700 dark:text-emerald-400 tabular-nums">
               {masteredIds.length} / {MEMORIZATION_CARDS.length} Kanuni ({masteryPct}%)
             </span>
           </div>
 
           <div className="flex items-center gap-3 w-full sm:w-auto">
-            <div className="flex-1 sm:w-64 bg-zinc-900 rounded-full h-2 border border-white/10 overflow-hidden">
+            <div className="flex-1 sm:w-64 bg-slate-100 dark:bg-zinc-900 rounded-full h-2 border border-slate-200 dark:border-white/10 overflow-hidden">
               <div
-                className="bg-gradient-to-r from-[#FFC107] to-emerald-400 h-full transition-all duration-500"
+                className="bg-gradient-to-r from-[#FFC107] to-emerald-500 h-full transition-all duration-500"
                 style={{ width: `${masteryPct}%` }}
               />
             </div>
@@ -179,14 +179,14 @@ export const MarineMemorizationStudio: React.FC = () => {
       </div>
 
       {/* Control Toolbar: Mode Switch + Unmastered Toggle + Search */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 bg-zinc-900/90 p-2.5 rounded-2xl border border-white/10">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 bg-white dark:bg-zinc-900/90 p-2.5 rounded-2xl border border-slate-200 dark:border-white/10 shadow-sm dark:shadow-none">
         <div className="flex flex-wrap items-center gap-2">
           <button
             onClick={() => setActiveTab('flashcards')}
             className={`px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer flex items-center gap-2 ${
               activeTab === 'flashcards'
                 ? 'bg-[#FFC107] text-black font-black'
-                : 'text-zinc-400 hover:text-white hover:bg-zinc-800'
+                : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-zinc-800'
             }`}
           >
             <RotateCw className="w-3.5 h-3.5" />
@@ -198,14 +198,14 @@ export const MarineMemorizationStudio: React.FC = () => {
             className={`px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer flex items-center gap-2 ${
               activeTab === 'cheatsheet'
                 ? 'bg-[#FFC107] text-black font-black'
-                : 'text-zinc-400 hover:text-white hover:bg-zinc-800'
+                : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-zinc-800'
             }`}
           >
             <BookOpen className="w-3.5 h-3.5" />
             <span>Jedwali Kamili ({filteredCards.length})</span>
           </button>
 
-          <span className="hidden sm:inline text-zinc-700 px-1">|</span>
+          <span className="hidden sm:inline text-slate-300 dark:text-zinc-700 px-1">|</span>
 
           <button
             onClick={() => {
@@ -215,8 +215,8 @@ export const MarineMemorizationStudio: React.FC = () => {
             }}
             className={`px-3 py-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer border ${
               studyFilter === 'unmastered'
-                ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40'
-                : 'bg-zinc-950 text-zinc-400 border-white/10 hover:text-white'
+                ? 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 border-emerald-300 dark:border-emerald-500/40'
+                : 'bg-slate-50 dark:bg-zinc-950 text-slate-600 dark:text-zinc-400 border-slate-200 dark:border-white/10 hover:text-slate-900 dark:hover:text-white'
             }`}
           >
             {studyFilter === 'unmastered' ? 'Zilizobaki Tu (Unmastered)' : 'Kanuni Zote'}
@@ -225,7 +225,7 @@ export const MarineMemorizationStudio: React.FC = () => {
 
         {/* Search Field */}
         <div className="relative min-w-[260px] w-full lg:w-80">
-          <Search className="w-4 h-4 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-slate-400 dark:text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={searchQuery}
@@ -234,7 +234,7 @@ export const MarineMemorizationStudio: React.FC = () => {
               setCurrentCardIndex(0);
             }}
             placeholder="Tafuta kanuni, Schneekluth, GM, FSE..."
-            className="w-full bg-zinc-950 border border-white/10 rounded-xl pl-9 pr-3 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-[#FFC107]"
+            className="w-full bg-slate-50 dark:bg-zinc-950 border border-slate-300 dark:border-white/10 rounded-xl pl-9 pr-3 py-2 text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-zinc-500 focus:outline-none focus:border-[#FFC107]"
           />
         </div>
       </div>
@@ -252,7 +252,7 @@ export const MarineMemorizationStudio: React.FC = () => {
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer border ${
               selectedCategory === mod.id
                 ? 'bg-[#FFC107] text-black border-[#FFC107] font-bold'
-                : 'bg-zinc-900/70 text-zinc-400 border-white/10 hover:text-white hover:bg-zinc-800'
+                : 'bg-white dark:bg-zinc-900/70 text-slate-600 dark:text-zinc-400 border-slate-200 dark:border-white/10 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-zinc-800'
             }`}
           >
             {mod.label}
@@ -266,9 +266,9 @@ export const MarineMemorizationStudio: React.FC = () => {
       {activeTab === 'flashcards' && (
         <div className="space-y-5">
           {filteredCards.length === 0 || !currentCard ? (
-            <div className="p-12 text-center bg-zinc-950 border border-white/10 rounded-2xl space-y-3">
-              <Lightbulb className="w-10 h-10 text-zinc-600 mx-auto" />
-              <h3 className="text-lg font-bold text-white">
+            <div className="p-12 text-center bg-white dark:bg-zinc-950 border border-slate-200 dark:border-white/10 rounded-2xl space-y-3 shadow-sm dark:shadow-none">
+              <Lightbulb className="w-10 h-10 text-slate-400 dark:text-zinc-600 mx-auto" />
+              <h3 className="text-lg font-bold text-slate-900 dark:text-white">
                 {studyFilter === 'unmastered' && masteredIds.length === MEMORIZATION_CARDS.length
                   ? 'Hongera! Umekariri kanuni zote kikamilifu.'
                   : 'Hakuna kadi iliyopatikana kwa kichujio hiki'}
@@ -288,16 +288,16 @@ export const MarineMemorizationStudio: React.FC = () => {
             <div className="max-w-5xl mx-auto space-y-4">
               {/* Top Study Control Bar */}
               <div className="flex items-center justify-between gap-3 px-1">
-                <span className="text-xs font-mono text-zinc-400 tabular-nums">
-                  Kadi <strong className="text-white">{safeIndex + 1}</strong> / {filteredCards.length}
+                <span className="text-xs font-mono text-slate-500 dark:text-zinc-400 tabular-nums">
+                  Kadi <strong className="text-slate-900 dark:text-white">{safeIndex + 1}</strong> / {filteredCards.length}
                 </span>
 
                 <div className="flex items-center gap-2">
                   <button
                     onClick={handleShuffle}
-                    className="px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-300 hover:text-white border border-white/10 transition-colors cursor-pointer flex items-center gap-1.5 text-xs font-medium"
+                    className="px-3 py-1.5 rounded-lg bg-white dark:bg-zinc-900 hover:bg-slate-100 dark:hover:bg-zinc-800 text-slate-700 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-white/10 transition-colors cursor-pointer flex items-center gap-1.5 text-xs font-medium shadow-xs dark:shadow-none"
                   >
-                    <Shuffle className="w-3.5 h-3.5 text-[#FFC107]" />
+                    <Shuffle className="w-3.5 h-3.5 text-amber-600 dark:text-[#FFC107]" />
                     <span>Changanya</span>
                   </button>
 
@@ -305,13 +305,13 @@ export const MarineMemorizationStudio: React.FC = () => {
                     onClick={() => toggleMastered(currentCard.id)}
                     className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer flex items-center gap-1.5 border ${
                       masteredIds.includes(currentCard.id)
-                        ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40'
-                        : 'bg-zinc-900 text-zinc-300 border-white/10 hover:border-white/25'
+                        ? 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 border-emerald-300 dark:border-emerald-500/40'
+                        : 'bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 border-slate-200 dark:border-white/10 hover:border-slate-300 dark:hover:border-white/25'
                     }`}
                   >
                     <CheckCircle2
                       className={`w-3.5 h-3.5 ${
-                        masteredIds.includes(currentCard.id) ? 'text-emerald-400' : 'text-zinc-500'
+                        masteredIds.includes(currentCard.id) ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400 dark:text-zinc-500'
                       }`}
                     />
                     <span>{masteredIds.includes(currentCard.id) ? 'Imekaririwa' : 'Weka Alama ya Kukariri'}</span>
@@ -322,37 +322,37 @@ export const MarineMemorizationStudio: React.FC = () => {
               {/* Flashcard Surface */}
               <div
                 onClick={() => setIsFlipped(!isFlipped)}
-                className="cursor-pointer min-h-[440px] rounded-2xl bg-zinc-950 border border-white/15 hover:border-[#FFC107]/50 p-6 sm:p-8 transition-colors shadow-2xl flex flex-col justify-between select-none"
+                className="cursor-pointer min-h-[440px] rounded-2xl bg-white dark:bg-zinc-950 border border-slate-200 dark:border-white/15 hover:border-amber-400 dark:hover:border-[#FFC107]/50 p-6 sm:p-8 transition-colors shadow-lg dark:shadow-2xl flex flex-col justify-between select-none"
               >
                 {/* Uncluttered Header Metadata Line */}
-                <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-white/10">
-                  <div className="text-xs text-zinc-400 font-medium">
-                    <span className="font-mono font-bold text-[#FFC107]">{currentCard.moduleCode}</span>
-                    <span className="mx-2 text-zinc-600">·</span>
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-200 dark:border-white/10">
+                  <div className="text-xs text-slate-500 dark:text-zinc-400 font-medium">
+                    <span className="font-mono font-bold text-amber-700 dark:text-[#FFC107]">{currentCard.moduleCode}</span>
+                    <span className="mx-2 text-slate-300 dark:text-zinc-600">·</span>
                     <span>{currentCard.categoryLabel}</span>
                   </div>
 
-                  <div className="flex items-center gap-3 text-xs text-zinc-400">
+                  <div className="flex items-center gap-3 text-xs text-slate-500 dark:text-zinc-400">
                     {isFlipped && (
                       <button
                         onClick={(e) => handleCopyFormula(currentCard, e)}
-                        className="px-2.5 py-1 rounded-md bg-zinc-900 hover:bg-zinc-800 border border-white/10 text-zinc-300 flex items-center gap-1.5 text-[11px] cursor-pointer"
+                        className="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-zinc-900 hover:bg-slate-200 dark:hover:bg-zinc-800 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-zinc-300 flex items-center gap-1.5 text-[11px] cursor-pointer"
                       >
                         {copiedId === currentCard.id ? (
                           <>
-                            <Check className="w-3 h-3 text-emerald-400" />
-                            <span className="text-emerald-300">Imenakiliwa</span>
+                            <Check className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
+                            <span className="text-emerald-700 dark:text-emerald-300">Imenakiliwa</span>
                           </>
                         ) : (
                           <>
-                            <Copy className="w-3 h-3 text-[#FFC107]" />
+                            <Copy className="w-3 h-3 text-amber-600 dark:text-[#FFC107]" />
                             <span>Nakili</span>
                           </>
                         )}
                       </button>
                     )}
-                    <span className="flex items-center gap-1.5 text-zinc-400 font-medium">
-                      <RotateCw className="w-3.5 h-3.5 text-[#FFC107]" />
+                    <span className="flex items-center gap-1.5 text-slate-600 dark:text-zinc-400 font-medium">
+                      <RotateCw className="w-3.5 h-3.5 text-amber-600 dark:text-[#FFC107]" />
                       <span>{isFlipped ? 'Rudi Swali' : 'Onyesha Fomula'}</span>
                     </span>
                   </div>
@@ -361,18 +361,18 @@ export const MarineMemorizationStudio: React.FC = () => {
                 {/* Front Side: Prompt / Recall Challenge */}
                 {!isFlipped ? (
                   <div className="py-10 space-y-5 text-center my-auto max-w-2xl mx-auto">
-                    <div className="text-xs font-semibold uppercase tracking-widest text-[#FFC107]">
+                    <div className="text-xs font-semibold uppercase tracking-widest text-amber-700 dark:text-[#FFC107]">
                       {currentCard.sourceDoc}
                     </div>
-                    <h2 className="text-2xl sm:text-3xl font-black text-white editorial-font leading-snug">
+                    <h2 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white editorial-font leading-snug">
                       {currentCard.topic}
                     </h2>
-                    <p className="text-sm text-zinc-400 leading-relaxed">
+                    <p className="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
                       Andika au taja kwa kichwa kanuni ya{' '}
-                      <strong className="text-zinc-200">{currentCard.formulaTitle}</strong>, vigezo vyake vyote, na masharti makuu ya usalama au ukaguzi.
+                      <strong className="text-slate-900 dark:text-zinc-200">{currentCard.formulaTitle}</strong>, vigezo vyake vyote, na masharti makuu ya usalama au ukaguzi.
                     </p>
                     <div className="pt-2">
-                      <span className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-900 border border-[#FFC107]/30 text-[#FFC107] text-xs font-bold">
+                      <span className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-50 dark:bg-zinc-900 border border-amber-300 dark:border-[#FFC107]/30 text-amber-800 dark:text-[#FFC107] text-xs font-bold">
                         <Lightbulb className="w-4 h-4" />
                         Bofya kadi hii kugeuza na kuona kanuni iliyopangwa
                       </span>
@@ -383,12 +383,12 @@ export const MarineMemorizationStudio: React.FC = () => {
                   <div className="py-5 space-y-5 text-left animate-fadeIn">
                     {/* Prominent Mathematical Formula Plate */}
                     <div className="space-y-2">
-                      <div className="flex items-center justify-between gap-2 text-[11px] uppercase tracking-wider text-zinc-400 font-bold">
+                      <div className="flex items-center justify-between gap-2 text-[11px] uppercase tracking-wider text-slate-600 dark:text-zinc-400 font-bold">
                         <span>{currentCard.formulaTitle}</span>
-                        <span className="font-mono text-zinc-400 normal-case">Kipimo: {currentCard.units}</span>
+                        <span className="font-mono text-slate-500 dark:text-zinc-400 normal-case">Kipimo: {currentCard.units}</span>
                       </div>
-                      <div className="p-5 sm:p-6 rounded-xl bg-[#070B12] border border-[#FFC107]/30 overflow-x-auto">
-                        <div className="text-[#FFC107] min-w-fit">
+                      <div className="p-5 sm:p-6 rounded-xl bg-slate-50 dark:bg-[#070B12] border border-amber-300 dark:border-[#FFC107]/30 overflow-x-auto">
+                        <div className="text-slate-900 dark:text-[#FFC107] min-w-fit">
                           <MathExpression node={currentCard.formulaAst} size="xl" />
                         </div>
                       </div>
@@ -397,39 +397,39 @@ export const MarineMemorizationStudio: React.FC = () => {
                     {/* Two-Column Structured Study Grid */}
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
                       {/* Left: Variable Key */}
-                      <div className="lg:col-span-5 bg-zinc-900/60 border border-white/10 rounded-xl p-4 space-y-2.5">
-                        <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-400 block">
+                      <div className="lg:col-span-5 bg-slate-50 dark:bg-zinc-900/60 border border-slate-200 dark:border-white/10 rounded-xl p-4 space-y-2.5">
+                        <span className="text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-zinc-400 block">
                           Vigezo vya Kanuni
                         </span>
                         <div className="space-y-2">
                           {currentCard.parameterBreakdown.map((p, i) => (
-                            <div key={i} className="text-xs leading-relaxed border-b border-white/5 last:border-0 pb-1.5 last:pb-0">
-                              <span className="font-serif italic font-bold text-[#FFC107] mr-2">{p.symbol}</span>
-                              <span className="text-zinc-300">{p.meaning}</span>
-                              <span className="text-zinc-500 font-mono ml-1.5">[{p.unit}]</span>
+                            <div key={i} className="text-xs leading-relaxed border-b border-slate-200 dark:border-white/5 last:border-0 pb-1.5 last:pb-0">
+                              <span className="font-serif italic font-bold text-amber-700 dark:text-[#FFC107] mr-2">{p.symbol}</span>
+                              <span className="text-slate-700 dark:text-zinc-300">{p.meaning}</span>
+                              <span className="text-slate-500 dark:text-zinc-500 font-mono ml-1.5">[{p.unit}]</span>
                             </div>
                           ))}
                         </div>
                       </div>
 
                       {/* Right: Must-Know Points */}
-                      <div className="lg:col-span-7 bg-zinc-900/60 border border-white/10 rounded-xl p-4 space-y-2.5">
-                        <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-400 flex items-center gap-1.5">
+                      <div className="lg:col-span-7 bg-slate-50 dark:bg-zinc-900/60 border border-slate-200 dark:border-white/10 rounded-xl p-4 space-y-2.5">
+                        <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 flex items-center gap-1.5">
                           <CheckCircle2 className="w-3.5 h-3.5" /> Vitu Muhimu vya Kukumbuka
                         </span>
-                        <ul className="space-y-1.5 text-xs text-zinc-300 leading-relaxed">
+                        <ul className="space-y-1.5 text-xs text-slate-700 dark:text-zinc-300 leading-relaxed">
                           {currentCard.keyMustRemember.map((point, idx) => (
                             <li key={idx} className="flex items-start gap-2">
-                              <span className="text-[#FFC107] font-bold">–</span>
+                              <span className="text-amber-600 dark:text-[#FFC107] font-bold">–</span>
                               <span>{point}</span>
                             </li>
                           ))}
                         </ul>
                         {currentCard.workedExample && (
-                          <div className="mt-2 pt-2 border-t border-white/10 text-xs text-zinc-300 flex items-start gap-2">
-                            <Calculator className="w-3.5 h-3.5 text-[#FFC107] shrink-0 mt-0.5" />
+                          <div className="mt-2 pt-2 border-t border-slate-200 dark:border-white/10 text-xs text-slate-700 dark:text-zinc-300 flex items-start gap-2">
+                            <Calculator className="w-3.5 h-3.5 text-amber-600 dark:text-[#FFC107] shrink-0 mt-0.5" />
                             <span>
-                              <strong className="text-white">Mfano: </strong>
+                              <strong className="text-slate-900 dark:text-white">Mfano: </strong>
                               {currentCard.workedExample}
                             </span>
                           </div>
@@ -439,25 +439,25 @@ export const MarineMemorizationStudio: React.FC = () => {
 
                     {/* Memory Aid + Examiner Trap Strip */}
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                      <div className="p-3.5 rounded-xl bg-amber-500/5 border border-amber-500/25 flex items-start gap-2.5 text-xs">
-                        <Lightbulb className="w-4 h-4 text-[#FFC107] shrink-0 mt-0.5" />
+                      <div className="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-500/5 border border-amber-200 dark:border-amber-500/25 flex items-start gap-2.5 text-xs">
+                        <Lightbulb className="w-4 h-4 text-amber-600 dark:text-[#FFC107] shrink-0 mt-0.5" />
                         <div className="leading-relaxed">
-                          <span className="font-bold text-[#FFC107]">Mbinu ya Kukariri: </span>
-                          <span className="text-amber-100/90">{currentCard.mnemonicOrTrick}</span>
+                          <span className="font-bold text-amber-800 dark:text-[#FFC107]">Mbinu ya Kukariri: </span>
+                          <span className="text-amber-950 dark:text-amber-100/90">{currentCard.mnemonicOrTrick}</span>
                         </div>
                       </div>
 
                       {currentCard.examTrapWarning ? (
-                        <div className="p-3.5 rounded-xl bg-rose-950/30 border border-rose-500/30 flex items-start gap-2.5 text-xs">
-                          <ShieldAlert className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
+                        <div className="p-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-500/30 flex items-start gap-2.5 text-xs">
+                          <ShieldAlert className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
                           <div className="leading-relaxed">
-                            <span className="font-bold text-rose-300">Mtego wa Mtihani: </span>
-                            <span className="text-rose-100/90">{currentCard.examTrapWarning}</span>
+                            <span className="font-bold text-rose-800 dark:text-rose-300">Mtego wa Mtihani: </span>
+                            <span className="text-rose-900 dark:text-rose-100/90">{currentCard.examTrapWarning}</span>
                           </div>
                         </div>
                       ) : (
-                        <div className="p-3.5 rounded-xl bg-zinc-900/60 border border-white/10 text-xs leading-relaxed text-zinc-300">
-                          <span className="font-bold text-white">Kanuni ya Haraka: </span>
+                        <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-zinc-900/60 border border-slate-200 dark:border-white/10 text-xs leading-relaxed text-slate-700 dark:text-zinc-300">
+                          <span className="font-bold text-slate-900 dark:text-white">Kanuni ya Haraka: </span>
                           {currentCard.quickRuleOfThumb}
                         </div>
                       )}
@@ -466,14 +466,14 @@ export const MarineMemorizationStudio: React.FC = () => {
                 )}
 
                 {/* Card Footer */}
-                <div className="pt-4 mt-4 border-t border-white/10 flex items-center justify-between gap-3 text-xs text-zinc-400">
+                <div className="pt-4 mt-4 border-t border-slate-200 dark:border-white/10 flex items-center justify-between gap-3 text-xs text-slate-500 dark:text-zinc-400">
                   <span className="truncate">{currentCard.sourceDoc}</span>
                   <a
                     href={currentCard.pdfPath}
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={(e) => e.stopPropagation()}
-                    className="text-[#FFC107] hover:underline flex items-center gap-1 shrink-0 font-semibold"
+                    className="text-amber-700 dark:text-[#FFC107] hover:underline flex items-center gap-1 shrink-0 font-semibold"
                   >
                     <span>Fungua PDF Asili</span>
                     <ExternalLink className="w-3 h-3" />
@@ -485,25 +485,25 @@ export const MarineMemorizationStudio: React.FC = () => {
               <div className="flex items-center justify-between gap-3">
                 <button
                   onClick={handlePrevCard}
-                  className="flex-1 py-3 px-4 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-200 font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 border border-white/10 transition-colors cursor-pointer"
+                  className="flex-1 py-3 px-4 rounded-xl bg-white dark:bg-zinc-900 hover:bg-slate-100 dark:hover:bg-zinc-800 text-slate-800 dark:text-zinc-200 font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 border border-slate-200 dark:border-white/10 transition-colors cursor-pointer shadow-xs dark:shadow-none"
                 >
-                  <ChevronLeft className="w-4 h-4 text-[#FFC107]" />
+                  <ChevronLeft className="w-4 h-4 text-amber-600 dark:text-[#FFC107]" />
                   <span>Iliyopita</span>
                 </button>
 
                 <button
                   onClick={() => setIsFlipped(!isFlipped)}
-                  className="py-3 px-6 rounded-xl bg-[#FFC107] hover:bg-amber-400 text-black font-black text-xs uppercase tracking-wider transition-colors cursor-pointer"
+                  className="py-3 px-6 rounded-xl bg-[#FFC107] hover:bg-amber-400 text-black font-black text-xs uppercase tracking-wider transition-colors cursor-pointer shadow-sm"
                 >
                   {isFlipped ? 'Geuza Swali' : 'Onyesha Fomula'}
                 </button>
 
                 <button
                   onClick={handleNextCard}
-                  className="flex-1 py-3 px-4 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-200 font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 border border-white/10 transition-colors cursor-pointer"
+                  className="flex-1 py-3 px-4 rounded-xl bg-white dark:bg-zinc-900 hover:bg-slate-100 dark:hover:bg-zinc-800 text-slate-800 dark:text-zinc-200 font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 border border-slate-200 dark:border-white/10 transition-colors cursor-pointer shadow-xs dark:shadow-none"
                 >
                   <span>Inayofuata</span>
-                  <ChevronRight className="w-4 h-4 text-[#FFC107]" />
+                  <ChevronRight className="w-4 h-4 text-amber-600 dark:text-[#FFC107]" />
                 </button>
               </div>
             </div>
@@ -516,16 +516,16 @@ export const MarineMemorizationStudio: React.FC = () => {
       {/* ========================================================= */}
       {activeTab === 'cheatsheet' && (
         <div className="space-y-5">
-          <div className="flex items-center justify-between border-b border-white/10 pb-3 text-xs">
-            <span className="font-mono text-zinc-400 tabular-nums">
-              Inaonyesha kanuni <strong className="text-white">{filteredCards.length}</strong> kati ya{' '}
-              <strong className="text-white">{MEMORIZATION_CARDS.length}</strong>
+          <div className="flex items-center justify-between border-b border-slate-200 dark:border-white/10 pb-3 text-xs">
+            <span className="font-mono text-slate-500 dark:text-zinc-400 tabular-nums">
+              Inaonyesha kanuni <strong className="text-slate-900 dark:text-white">{filteredCards.length}</strong> kati ya{' '}
+              <strong className="text-slate-900 dark:text-white">{MEMORIZATION_CARDS.length}</strong>
             </span>
 
             <a
               href="/downloads/SAN25_Marine_Formulas_CheatSheet.md"
               download
-              className="text-[#FFC107] font-bold hover:underline flex items-center gap-1.5"
+              className="text-amber-700 dark:text-[#FFC107] font-bold hover:underline flex items-center gap-1.5"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Pakua Orodha Yote (.MD)</span>
@@ -536,38 +536,38 @@ export const MarineMemorizationStudio: React.FC = () => {
             {filteredCards.map((card) => (
               <article
                 key={card.id}
-                className="bg-zinc-950 border border-white/10 hover:border-[#FFC107]/40 rounded-2xl p-6 transition-colors flex flex-col justify-between space-y-4"
+                className="bg-white dark:bg-zinc-950 border border-slate-200 dark:border-white/10 hover:border-amber-400 dark:hover:border-[#FFC107]/40 rounded-2xl p-6 transition-colors flex flex-col justify-between space-y-4 shadow-sm dark:shadow-none"
               >
                 <div className="space-y-4">
                   {/* Unboxed Metadata Line + Actions */}
                   <div className="flex items-center justify-between gap-2">
-                    <div className="text-xs text-zinc-400">
-                      <span className="font-mono font-bold text-[#FFC107]">{card.moduleCode}</span>
-                      <span className="mx-2 text-zinc-600">·</span>
+                    <div className="text-xs text-slate-500 dark:text-zinc-400">
+                      <span className="font-mono font-bold text-amber-700 dark:text-[#FFC107]">{card.moduleCode}</span>
+                      <span className="mx-2 text-slate-300 dark:text-zinc-600">·</span>
                       <span>{card.categoryLabel}</span>
                     </div>
 
                     <div className="flex items-center gap-1.5 shrink-0">
                       <button
                         onClick={() => handleCopyFormula(card)}
-                        className="p-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-white/10 text-zinc-300 hover:text-white transition-colors cursor-pointer"
+                        className="p-1.5 rounded-lg bg-slate-100 dark:bg-zinc-900 hover:bg-slate-200 dark:hover:bg-zinc-800 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer"
                         title="Nakili Fomula"
                       >
                         {copiedId === card.id ? (
-                          <Check className="w-3.5 h-3.5 text-emerald-400" />
+                          <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                         ) : (
-                          <Copy className="w-3.5 h-3.5 text-[#FFC107]" />
+                          <Copy className="w-3.5 h-3.5 text-amber-600 dark:text-[#FFC107]" />
                         )}
                       </button>
 
                       <button
                         onClick={() => toggleMastered(card.id)}
-                        className="p-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-white/10 cursor-pointer transition-colors"
+                        className="p-1.5 rounded-lg bg-slate-100 dark:bg-zinc-900 hover:bg-slate-200 dark:hover:bg-zinc-800 border border-slate-200 dark:border-white/10 cursor-pointer transition-colors"
                         title={masteredIds.includes(card.id) ? 'Imekaririwa' : 'Tia alama ya kukariri'}
                       >
                         <CheckCircle2
                           className={`w-3.5 h-3.5 ${
-                            masteredIds.includes(card.id) ? 'text-emerald-400' : 'text-zinc-600 hover:text-zinc-400'
+                            masteredIds.includes(card.id) ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400 dark:text-zinc-600 hover:text-slate-600 dark:hover:text-zinc-400'
                           }`}
                         />
                       </button>
@@ -576,29 +576,29 @@ export const MarineMemorizationStudio: React.FC = () => {
 
                   {/* Topic Heading */}
                   <div>
-                    <h3 className="text-lg font-bold text-white leading-snug">{card.topic}</h3>
-                    <p className="text-xs text-zinc-400 mt-0.5">{card.formulaTitle}</p>
+                    <h3 className="text-lg font-bold text-slate-900 dark:text-white leading-snug">{card.topic}</h3>
+                    <p className="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">{card.formulaTitle}</p>
                   </div>
 
                   {/* Crisp Stacked Horizontal-Dash Equation Plate */}
-                  <div className="p-4 sm:p-5 rounded-xl bg-[#070B12] border border-[#FFC107]/30 overflow-x-auto space-y-2">
-                    <div className="text-[#FFC107] min-w-fit">
+                  <div className="p-4 sm:p-5 rounded-xl bg-slate-50 dark:bg-[#070B12] border border-amber-300 dark:border-[#FFC107]/30 overflow-x-auto space-y-2">
+                    <div className="text-slate-900 dark:text-[#FFC107] min-w-fit">
                       <MathExpression node={card.formulaAst} size="lg" />
                     </div>
-                    <div className="text-[11px] font-mono text-zinc-400 pt-1 border-t border-white/5">
+                    <div className="text-[11px] font-mono text-slate-500 dark:text-zinc-400 pt-1 border-t border-slate-200 dark:border-white/5">
                       Kipimo: {card.units}
                     </div>
                   </div>
 
                   {/* Key Points */}
                   <div className="space-y-1.5">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400 block">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400 block">
                       Vitu Muhimu vya Kukumbuka
                     </span>
-                    <ul className="space-y-1 text-xs text-zinc-300 leading-relaxed">
+                    <ul className="space-y-1 text-xs text-slate-700 dark:text-zinc-300 leading-relaxed">
                       {card.keyMustRemember.map((item, idx) => (
                         <li key={idx} className="flex items-start gap-2">
-                          <span className="text-[#FFC107] font-bold">–</span>
+                          <span className="text-amber-600 dark:text-[#FFC107] font-bold">–</span>
                           <span>{item}</span>
                         </li>
                       ))}
@@ -607,19 +607,19 @@ export const MarineMemorizationStudio: React.FC = () => {
 
                   {/* Mnemonic & Examiner Trap */}
                   <div className="space-y-2">
-                    <div className="p-3 rounded-xl bg-amber-500/5 border border-amber-500/20 text-xs text-amber-100/90 flex items-start gap-2">
-                      <Lightbulb className="w-3.5 h-3.5 text-[#FFC107] shrink-0 mt-0.5" />
+                    <div className="p-3 rounded-xl bg-amber-50 dark:bg-amber-500/5 border border-amber-200 dark:border-amber-500/20 text-xs text-amber-950 dark:text-amber-100/90 flex items-start gap-2">
+                      <Lightbulb className="w-3.5 h-3.5 text-amber-600 dark:text-[#FFC107] shrink-0 mt-0.5" />
                       <div>
-                        <span className="font-bold text-[#FFC107]">Mbinu: </span>
+                        <span className="font-bold text-amber-800 dark:text-[#FFC107]">Mbinu: </span>
                         <span>{card.mnemonicOrTrick}</span>
                       </div>
                     </div>
 
                     {card.examTrapWarning && (
-                      <div className="p-3 rounded-xl bg-rose-950/25 border border-rose-500/25 text-xs text-rose-200/90 flex items-start gap-2">
-                        <ShieldAlert className="w-3.5 h-3.5 text-rose-400 shrink-0 mt-0.5" />
+                      <div className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/25 border border-rose-200 dark:border-rose-500/25 text-xs text-rose-900 dark:text-rose-200/90 flex items-start gap-2">
+                        <ShieldAlert className="w-3.5 h-3.5 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
                         <div>
-                          <span className="font-bold text-rose-300">Tahadhari: </span>
+                          <span className="font-bold text-rose-800 dark:text-rose-300">Tahadhari: </span>
                           <span>{card.examTrapWarning}</span>
                         </div>
                       </div>
@@ -628,13 +628,13 @@ export const MarineMemorizationStudio: React.FC = () => {
                 </div>
 
                 {/* Footer */}
-                <div className="pt-3 border-t border-white/10 flex items-center justify-between gap-3 text-[11px] text-zinc-400">
+                <div className="pt-3 border-t border-slate-200 dark:border-white/10 flex items-center justify-between gap-3 text-[11px] text-slate-500 dark:text-zinc-400">
                   <span className="truncate">{card.sourceDoc}</span>
                   <a
                     href={card.pdfPath}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[#FFC107] hover:underline flex items-center gap-1 font-semibold shrink-0"
+                    className="text-amber-700 dark:text-[#FFC107] hover:underline flex items-center gap-1 font-semibold shrink-0"
                   >
                     <span>Soma PDF</span>
                     <ExternalLink className="w-3 h-3" />

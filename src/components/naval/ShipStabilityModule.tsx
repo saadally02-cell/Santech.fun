@@ -230,24 +230,24 @@ export const ShipStabilityModule: React.FC = () => {
   };
 
   return (
-    <div className="space-y-8 animate-fadeIn text-zinc-100">
+    <div className="space-y-8 animate-fadeIn text-slate-900 dark:text-zinc-100">
       {/* Header Banner */}
-      <div className="p-6 sm:p-8 rounded-3xl bg-zinc-950 border border-white/10 relative overflow-hidden shadow-2xl">
+      <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-zinc-950 border border-slate-200 dark:border-white/10 relative overflow-hidden shadow-sm dark:shadow-2xl">
         <div className="absolute top-0 right-0 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
         <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="space-y-2">
             <div className="flex items-center gap-2">
-              <span className="text-xs font-mono font-bold text-[#FFC107] uppercase tracking-wider">
+              <span className="text-xs font-mono font-bold text-amber-600 dark:text-[#FFC107] uppercase tracking-wider">
                 Naval Architecture & Hydrostatics
               </span>
-              <span className="text-zinc-500">·</span>
-              <span className="text-xs text-zinc-400">IMO Res. MSC.267(85) Compliant</span>
+              <span className="text-slate-400 dark:text-zinc-500">·</span>
+              <span className="text-xs text-slate-500 dark:text-zinc-400">IMO Res. MSC.267(85) Compliant</span>
             </div>
-            <h1 className="text-2xl sm:text-4xl font-black text-white tracking-tight editorial-font flex items-center gap-3">
-              <Compass className="w-8 h-8 text-[#FFC107]" />
+            <h1 className="text-2xl sm:text-4xl font-black text-slate-900 dark:text-white tracking-tight editorial-font flex items-center gap-3">
+              <Compass className="w-8 h-8 text-amber-600 dark:text-[#FFC107]" />
               Ship Stability & GZ Curve Laboratory
             </h1>
-            <p className="text-sm text-zinc-300 max-w-2xl leading-relaxed">
+            <p className="text-sm text-slate-600 dark:text-zinc-300 max-w-2xl leading-relaxed">
               Tathmini ya Uthabiti wa Meli: Metacentric Height ($GM$), Athari ya Maji Huru kwenye Matanki ($FSE$),
               Upimaji wa Vigezo vya IMO Intact Stability Criteria, na Mkao wa Meli (Trim & Longitudinal Stability).
             </p>
@@ -255,9 +255,9 @@ export const ShipStabilityModule: React.FC = () => {
 
           <button
             onClick={resetStandard}
-            className="px-4 py-2 bg-zinc-900 hover:bg-zinc-800 border border-white/10 text-xs font-bold text-zinc-300 hover:text-white rounded-xl transition-colors flex items-center gap-2 cursor-pointer shadow"
+            className="px-4 py-2 bg-slate-100 dark:bg-zinc-900 hover:bg-slate-200 dark:hover:bg-zinc-800 border border-slate-200 dark:border-white/10 text-xs font-bold text-slate-700 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white rounded-xl transition-colors flex items-center gap-2 cursor-pointer shadow-xs"
           >
-            <RotateCcw className="w-3.5 h-3.5 text-[#FFC107]" /> Rejesha Data ya Kawaida
+            <RotateCcw className="w-3.5 h-3.5 text-amber-600 dark:text-[#FFC107]" /> Rejesha Data ya Kawaida
           </button>
         </div>
       </div>
@@ -266,18 +266,18 @@ export const ShipStabilityModule: React.FC = () => {
       <div
         className={`p-5 rounded-2xl border transition-all flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 ${
           stabilityData.allPassed
-            ? 'bg-emerald-950/40 border-emerald-500/40 text-emerald-200'
-            : 'bg-rose-950/40 border-rose-500/50 text-rose-200'
+            ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-300 dark:border-emerald-500/40 text-emerald-900 dark:text-emerald-200'
+            : 'bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-500/50 text-rose-900 dark:text-rose-200'
         }`}
       >
         <div className="flex items-center gap-3">
           {stabilityData.allPassed ? (
-            <ShieldCheck className="w-8 h-8 text-emerald-400 shrink-0" />
+            <ShieldCheck className="w-8 h-8 text-emerald-600 dark:text-emerald-400 shrink-0" />
           ) : (
-            <AlertTriangle className="w-8 h-8 text-rose-400 shrink-0" />
+            <AlertTriangle className="w-8 h-8 text-rose-600 dark:text-rose-400 shrink-0" />
           )}
           <div>
-            <h3 className="text-base font-black text-white">
+            <h3 className="text-base font-black text-slate-900 dark:text-white">
               {stabilityData.allPassed
                 ? 'UTIIFU KAMILI WA IMO INTACT STABILITY CRITERIA'
                 : 'ONYO: MELI INAKIUKA VIGEZO VYA UTULIVU VYA IMO'}
@@ -291,19 +291,19 @@ export const ShipStabilityModule: React.FC = () => {
         </div>
 
         <div className="flex items-center gap-4 text-xs font-mono font-bold shrink-0">
-          <div className="text-center bg-black/40 px-3 py-1.5 rounded-lg border border-white/5">
-            <span className="text-[10px] text-zinc-400 block">Fluid GM</span>
-            <span className={stabilityData.GM_fluid >= 0.15 ? 'text-emerald-400' : 'text-rose-400'}>
+          <div className="text-center bg-white/80 dark:bg-black/40 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-white/5">
+            <span className="text-[10px] text-slate-500 dark:text-zinc-400 block">Fluid GM</span>
+            <span className={stabilityData.GM_fluid >= 0.15 ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-700 dark:text-rose-400'}>
               {stabilityData.GM_fluid.toFixed(2)} m
             </span>
           </div>
-          <div className="text-center bg-black/40 px-3 py-1.5 rounded-lg border border-white/5">
-            <span className="text-[10px] text-zinc-400 block">Max GZ</span>
-            <span className="text-[#FFC107]">{stabilityData.maxGZ.toFixed(2)} m</span>
+          <div className="text-center bg-white/80 dark:bg-black/40 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-white/5">
+            <span className="text-[10px] text-slate-500 dark:text-zinc-400 block">Max GZ</span>
+            <span className="text-amber-700 dark:text-[#FFC107]">{stabilityData.maxGZ.toFixed(2)} m</span>
           </div>
-          <div className="text-center bg-black/40 px-3 py-1.5 rounded-lg border border-white/5">
-            <span className="text-[10px] text-zinc-400 block">Total Trim</span>
-            <span className="text-white">
+          <div className="text-center bg-white/80 dark:bg-black/40 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-white/5">
+            <span className="text-[10px] text-slate-500 dark:text-zinc-400 block">Total Trim</span>
+            <span className="text-slate-900 dark:text-white">
               {Math.abs(stabilityData.totalTrim).toFixed(2)} m {stabilityData.totalTrim >= 0 ? '(By Stern)' : '(By Head)'}
             </span>
           </div>
@@ -315,84 +315,84 @@ export const ShipStabilityModule: React.FC = () => {
         {/* Left 5 Cols: Controls & Slack Tanks */}
         <div className="lg:col-span-5 space-y-6">
           {/* Hydrostatic Dimensions */}
-          <div className="bg-zinc-900/90 border border-white/10 rounded-2xl p-6 space-y-4 shadow-lg">
-            <h3 className="text-xs font-black uppercase tracking-wider text-white border-b border-white/10 pb-3 flex items-center gap-2">
-              <Anchor className="w-4 h-4 text-[#FFC107]" /> Vigezo vya Uzito & Sehemu ya Mvuto (Displacement & Centers)
+          <div className="bg-white dark:bg-zinc-900/90 border border-slate-200 dark:border-white/10 rounded-2xl p-6 space-y-4 shadow-sm dark:shadow-lg">
+            <h3 className="text-xs font-black uppercase tracking-wider text-slate-900 dark:text-white border-b border-slate-200 dark:border-white/10 pb-3 flex items-center gap-2">
+              <Anchor className="w-4 h-4 text-amber-600 dark:text-[#FFC107]" /> Vigezo vya Uzito & Sehemu ya Mvuto (Displacement & Centers)
             </h3>
 
             <div className="grid grid-cols-2 gap-3 text-xs">
               <div>
-                <label className="text-zinc-400 font-bold block mb-1">Displacement ($\Delta$):</label>
+                <label className="text-slate-600 dark:text-zinc-400 font-bold block mb-1">Displacement ($\Delta$):</label>
                 <div className="relative">
                   <input
                     type="number"
                     value={displacement}
                     onChange={(e) => setDisplacement(Math.max(100, parseFloat(e.target.value) || 100))}
-                    className="w-full bg-black/50 border border-white/10 rounded-xl px-3 py-2 text-white font-mono text-xs focus:border-[#FFC107] focus:outline-none"
+                    className="w-full bg-slate-50 dark:bg-black/50 border border-slate-300 dark:border-white/10 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono text-xs focus:border-amber-500 dark:focus:border-[#FFC107] focus:outline-none"
                   />
-                  <span className="absolute right-3 top-2 text-zinc-500 text-[10px]">t</span>
+                  <span className="absolute right-3 top-2 text-slate-400 dark:text-zinc-500 text-[10px]">t</span>
                 </div>
               </div>
 
               <div>
-                <label className="text-zinc-400 font-bold block mb-1">Mean Draft ($T_{'{mean}'}$):</label>
+                <label className="text-slate-600 dark:text-zinc-400 font-bold block mb-1">Mean Draft ($T_{'{mean}'}$):</label>
                 <div className="relative">
                   <input
                     type="number"
                     step={0.1}
                     value={draftMean}
                     onChange={(e) => setDraftMean(parseFloat(e.target.value) || 10)}
-                    className="w-full bg-black/50 border border-white/10 rounded-xl px-3 py-2 text-white font-mono text-xs focus:border-[#FFC107] focus:outline-none"
+                    className="w-full bg-slate-50 dark:bg-black/50 border border-slate-300 dark:border-white/10 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono text-xs focus:border-amber-500 dark:focus:border-[#FFC107] focus:outline-none"
                   />
-                  <span className="absolute right-3 top-2 text-zinc-500 text-[10px]">m</span>
+                  <span className="absolute right-3 top-2 text-slate-400 dark:text-zinc-500 text-[10px]">m</span>
                 </div>
               </div>
 
               <div>
-                <label className="text-zinc-400 font-bold block mb-1">Center of Gravity ($KG$):</label>
+                <label className="text-slate-600 dark:text-zinc-400 font-bold block mb-1">Center of Gravity ($KG$):</label>
                 <div className="relative">
                   <input
                     type="number"
                     step={0.05}
                     value={KG}
                     onChange={(e) => setKG(parseFloat(e.target.value) || 10)}
-                    className="w-full bg-black/50 border border-white/10 rounded-xl px-3 py-2 text-white font-mono text-xs focus:border-[#FFC107] focus:outline-none"
+                    className="w-full bg-slate-50 dark:bg-black/50 border border-slate-300 dark:border-white/10 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono text-xs focus:border-amber-500 dark:focus:border-[#FFC107] focus:outline-none"
                   />
-                  <span className="absolute right-3 top-2 text-zinc-500 text-[10px]">m</span>
+                  <span className="absolute right-3 top-2 text-slate-400 dark:text-zinc-500 text-[10px]">m</span>
                 </div>
               </div>
 
               <div>
-                <label className="text-zinc-400 font-bold block mb-1">Center of Buoyancy ($KB$):</label>
+                <label className="text-slate-600 dark:text-zinc-400 font-bold block mb-1">Center of Buoyancy ($KB$):</label>
                 <div className="relative">
                   <input
                     type="number"
                     step={0.05}
                     value={customKB}
                     onChange={(e) => setCustomKB(parseFloat(e.target.value) || 6)}
-                    className="w-full bg-black/50 border border-white/10 rounded-xl px-3 py-2 text-white font-mono text-xs focus:border-[#FFC107] focus:outline-none"
+                    className="w-full bg-slate-50 dark:bg-black/50 border border-slate-300 dark:border-white/10 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono text-xs focus:border-amber-500 dark:focus:border-[#FFC107] focus:outline-none"
                   />
-                  <span className="absolute right-3 top-2 text-zinc-500 text-[10px]">m</span>
+                  <span className="absolute right-3 top-2 text-slate-400 dark:text-zinc-500 text-[10px]">m</span>
                 </div>
               </div>
 
               <div>
-                <label className="text-zinc-400 font-bold block mb-1">Metacentric Radius ($BM$):</label>
+                <label className="text-slate-600 dark:text-zinc-400 font-bold block mb-1">Metacentric Radius ($BM$):</label>
                 <div className="relative">
                   <input
                     type="number"
                     step={0.05}
                     value={customBM}
                     onChange={(e) => setCustomBM(parseFloat(e.target.value) || 5)}
-                    className="w-full bg-black/50 border border-white/10 rounded-xl px-3 py-2 text-white font-mono text-xs focus:border-[#FFC107] focus:outline-none"
+                    className="w-full bg-slate-50 dark:bg-black/50 border border-slate-300 dark:border-white/10 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono text-xs focus:border-amber-500 dark:focus:border-[#FFC107] focus:outline-none"
                   />
-                  <span className="absolute right-3 top-2 text-zinc-500 text-[10px]">m</span>
+                  <span className="absolute right-3 top-2 text-slate-400 dark:text-zinc-500 text-[10px]">m</span>
                 </div>
               </div>
 
               <div>
-                <label className="text-zinc-400 font-bold block mb-1">Total $KM = KB + BM$:</label>
-                <div className="w-full bg-black/40 border border-white/5 rounded-xl px-3 py-2 text-[#FFC107] font-mono text-xs font-bold">
+                <label className="text-slate-600 dark:text-zinc-400 font-bold block mb-1">Total $KM = KB + BM$:</label>
+                <div className="w-full bg-slate-100 dark:bg-black/40 border border-slate-200 dark:border-white/5 rounded-xl px-3 py-2 text-amber-700 dark:text-[#FFC107] font-mono text-xs font-bold">
                   {stabilityData.KM.toFixed(2)} m
                 </div>
               </div>
@@ -400,17 +400,17 @@ export const ShipStabilityModule: React.FC = () => {
           </div>
 
           {/* Free Surface Effect (FSE) Slack Tanks Manager */}
-          <div className="bg-zinc-900/90 border border-white/10 rounded-2xl p-6 space-y-4 shadow-lg">
-            <div className="flex items-center justify-between border-b border-white/10 pb-3">
+          <div className="bg-white dark:bg-zinc-900/90 border border-slate-200 dark:border-white/10 rounded-2xl p-6 space-y-4 shadow-sm dark:shadow-lg">
+            <div className="flex items-center justify-between border-b border-slate-200 dark:border-white/10 pb-3">
               <div>
-                <h3 className="text-xs font-black uppercase tracking-wider text-white flex items-center gap-2">
-                  <Droplet className="w-4 h-4 text-[#FFC107]" /> Free Surface Effect (FSE Tanks)
+                <h3 className="text-xs font-black uppercase tracking-wider text-slate-900 dark:text-white flex items-center gap-2">
+                  <Droplet className="w-4 h-4 text-amber-600 dark:text-[#FFC107]" /> Free Surface Effect (FSE Tanks)
                 </h3>
-                <span className="text-[10px] text-zinc-400">
+                <span className="text-[10px] text-slate-500 dark:text-zinc-400">
                   Matanki yasiyojaa (Slack) yanasababisha $KG$ kupanda kiuhalisia ($GG_1$).
                 </span>
               </div>
-              <span className="font-mono text-xs font-bold text-amber-300">
+              <span className="font-mono text-xs font-bold text-amber-700 dark:text-amber-300">
                 ΔKG: +{stabilityData.deltaKG_FSE.toFixed(3)} m
               </span>
             </div>
@@ -422,13 +422,13 @@ export const ShipStabilityModule: React.FC = () => {
                   onClick={() => toggleTankSlack(tank.id)}
                   className={`p-3 rounded-xl border transition-all cursor-pointer flex items-center justify-between text-xs ${
                     tank.isSlack
-                      ? 'bg-amber-500/10 border-amber-500/40 text-amber-100'
-                      : 'bg-black/40 border-white/5 text-zinc-400 hover:border-white/20'
+                      ? 'bg-amber-50 dark:bg-amber-500/10 border-amber-400 dark:border-amber-500/40 text-amber-900 dark:text-amber-100'
+                      : 'bg-slate-50 dark:bg-black/40 border-slate-200 dark:border-white/5 text-slate-500 dark:text-zinc-400 hover:border-slate-300 dark:hover:border-white/20'
                   }`}
                 >
                   <div className="space-y-0.5">
-                    <span className="font-bold text-white block">{tank.name}</span>
-                    <span className="text-[10px] text-zinc-400 font-mono">
+                    <span className="font-bold text-slate-900 dark:text-white block">{tank.name}</span>
+                    <span className="text-[10px] text-slate-500 dark:text-zinc-400 font-mono">
                       {tank.length}m × {tank.breadth}m · ρ={tank.density} t/m³
                     </span>
                   </div>
@@ -438,7 +438,7 @@ export const ShipStabilityModule: React.FC = () => {
                       className={`px-2 py-0.5 rounded text-[10px] font-black uppercase tracking-wider ${
                         tank.isSlack
                           ? 'bg-amber-400 text-black'
-                          : 'bg-zinc-800 text-zinc-400'
+                          : 'bg-slate-200 dark:bg-zinc-800 text-slate-600 dark:text-zinc-400'
                       }`}
                     >
                       {tank.isSlack ? 'Slack (FSE Active)' : 'Pressed Up'}
@@ -448,60 +448,60 @@ export const ShipStabilityModule: React.FC = () => {
               ))}
             </div>
 
-            <div className="pt-2 text-[11px] text-zinc-400 leading-relaxed bg-black/40 p-3 rounded-xl border border-white/5">
+            <div className="pt-2 text-[11px] text-slate-600 dark:text-zinc-400 leading-relaxed bg-slate-50 dark:bg-black/40 p-3 rounded-xl border border-slate-200 dark:border-white/5">
               💡 <strong>Kanuni ya Uhandisi:</strong> Free surface moment ya tanki inategemea upana wake kwa nguvu ya tatu ($b^3$). Kugawa tanki kwa bulkhead ya katikati kunapunguza FSE kwa <strong>75%</strong>!
             </div>
           </div>
 
           {/* Longitudinal Trim Center of Gravity & Buoyancy */}
-          <div className="bg-zinc-900/90 border border-white/10 rounded-2xl p-6 space-y-4 shadow-lg">
-            <h3 className="text-xs font-black uppercase tracking-wider text-white border-b border-white/10 pb-3 flex items-center gap-2">
-              <Layers className="w-4 h-4 text-[#FFC107]" /> Longitudinal Centers ($LCG$, $LCB$ & $LCF$)
+          <div className="bg-white dark:bg-zinc-900/90 border border-slate-200 dark:border-white/10 rounded-2xl p-6 space-y-4 shadow-sm dark:shadow-lg">
+            <h3 className="text-xs font-black uppercase tracking-wider text-slate-900 dark:text-white border-b border-slate-200 dark:border-white/10 pb-3 flex items-center gap-2">
+              <Layers className="w-4 h-4 text-amber-600 dark:text-[#FFC107]" /> Longitudinal Centers ($LCG$, $LCB$ & $LCF$)
             </h3>
 
             <div className="grid grid-cols-3 gap-2 text-xs">
               <div>
-                <label className="text-zinc-400 block mb-1">LCG (from AP):</label>
+                <label className="text-slate-600 dark:text-zinc-400 block mb-1">LCG (from AP):</label>
                 <input
                   type="number"
                   step={0.1}
                   value={LCG}
                   onChange={(e) => setLCG(parseFloat(e.target.value) || 100)}
-                  className="w-full bg-black/50 border border-white/10 rounded-xl px-2.5 py-1.5 text-white font-mono text-xs focus:border-[#FFC107] focus:outline-none"
+                  className="w-full bg-slate-50 dark:bg-black/50 border border-slate-300 dark:border-white/10 rounded-xl px-2.5 py-1.5 text-slate-900 dark:text-white font-mono text-xs focus:border-amber-500 dark:focus:border-[#FFC107] focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="text-zinc-400 block mb-1">LCB (from AP):</label>
+                <label className="text-slate-600 dark:text-zinc-400 block mb-1">LCB (from AP):</label>
                 <input
                   type="number"
                   step={0.1}
                   value={LCB}
                   onChange={(e) => setLCB(parseFloat(e.target.value) || 100)}
-                  className="w-full bg-black/50 border border-white/10 rounded-xl px-2.5 py-1.5 text-white font-mono text-xs focus:border-[#FFC107] focus:outline-none"
+                  className="w-full bg-slate-50 dark:bg-black/50 border border-slate-300 dark:border-white/10 rounded-xl px-2.5 py-1.5 text-slate-900 dark:text-white font-mono text-xs focus:border-amber-500 dark:focus:border-[#FFC107] focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="text-zinc-400 block mb-1">LCF (from AP):</label>
+                <label className="text-slate-600 dark:text-zinc-400 block mb-1">LCF (from AP):</label>
                 <input
                   type="number"
                   step={0.1}
                   value={LCF}
                   onChange={(e) => setLCF(parseFloat(e.target.value) || 100)}
-                  className="w-full bg-black/50 border border-white/10 rounded-xl px-2.5 py-1.5 text-white font-mono text-xs focus:border-[#FFC107] focus:outline-none"
+                  className="w-full bg-slate-50 dark:bg-black/50 border border-slate-300 dark:border-white/10 rounded-xl px-2.5 py-1.5 text-slate-900 dark:text-white font-mono text-xs focus:border-amber-500 dark:focus:border-[#FFC107] focus:outline-none"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-2 gap-3 pt-2 text-xs font-mono">
-              <div className="bg-black/50 p-3 rounded-xl border border-white/5">
-                <span className="text-zinc-400 text-[10px] block">MCT 1 cm ($MCT_c$):</span>
-                <span className="text-white font-bold">{stabilityData.MCTc.toFixed(1)} t·m/cm</span>
+              <div className="bg-slate-50 dark:bg-black/50 p-3 rounded-xl border border-slate-200 dark:border-white/5">
+                <span className="text-slate-500 dark:text-zinc-400 text-[10px] block">MCT 1 cm ($MCT_c$):</span>
+                <span className="text-slate-900 dark:text-white font-bold">{stabilityData.MCTc.toFixed(1)} t·m/cm</span>
               </div>
-              <div className="bg-black/50 p-3 rounded-xl border border-white/5">
-                <span className="text-zinc-400 text-[10px] block">Trimming Moment:</span>
-                <span className="text-[#FFC107] font-bold">{Math.round(stabilityData.trimmingMoment)} t·m</span>
+              <div className="bg-slate-50 dark:bg-black/50 p-3 rounded-xl border border-slate-200 dark:border-white/5">
+                <span className="text-slate-500 dark:text-zinc-400 text-[10px] block">Trimming Moment:</span>
+                <span className="text-amber-700 dark:text-[#FFC107] font-bold">{Math.round(stabilityData.trimmingMoment)} t·m</span>
               </div>
             </div>
           </div>
@@ -510,33 +510,33 @@ export const ShipStabilityModule: React.FC = () => {
         {/* Right 7 Cols: GZ Curve Graph, IMO Pass/Fail Table & Drafts */}
         <div className="lg:col-span-7 space-y-6">
           {/* GZ Curve Visualizer */}
-          <div className="bg-zinc-900 border border-white/10 rounded-2xl p-6 space-y-4 shadow-xl">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-3">
+          <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-white/10 rounded-2xl p-6 space-y-4 shadow-sm dark:shadow-xl">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 dark:border-white/10 pb-3">
               <div>
-                <h4 className="text-sm font-black text-white uppercase tracking-wider flex items-center gap-2">
-                  <Compass className="w-4 h-4 text-[#FFC107]" /> Mchoro wa Righting Lever ($GZ$ Curve)
+                <h4 className="text-sm font-black text-slate-900 dark:text-white uppercase tracking-wider flex items-center gap-2">
+                  <Compass className="w-4 h-4 text-amber-600 dark:text-[#FFC107]" /> Mchoro wa Righting Lever ($GZ$ Curve)
                 </h4>
-                <p className="text-[11px] text-zinc-400">
+                <p className="text-[11px] text-slate-500 dark:text-zinc-400">
                   Mviringo wa nguvu inayorudisha meli inapoinama kwa upepo au wimbi (Righting Arm vs Heel Angle).
                 </p>
               </div>
 
               <div className="text-xs font-mono text-right">
-                <span className="text-zinc-400 text-[10px] block">Solid GM: {stabilityData.GM_solid.toFixed(2)}m</span>
-                <span className="text-[#FFC107] font-bold">Fluid GM: {stabilityData.GM_fluid.toFixed(2)}m</span>
+                <span className="text-slate-500 dark:text-zinc-400 text-[10px] block">Solid GM: {stabilityData.GM_solid.toFixed(2)}m</span>
+                <span className="text-amber-700 dark:text-[#FFC107] font-bold">Fluid GM: {stabilityData.GM_fluid.toFixed(2)}m</span>
               </div>
             </div>
 
             {/* SVG Plot for GZ */}
-            <div className="w-full h-72 bg-black/60 rounded-xl border border-white/5 p-4 relative flex items-end">
+            <div className="w-full h-72 bg-slate-50 dark:bg-black/60 rounded-xl border border-slate-200 dark:border-white/5 p-4 relative flex items-end">
               <svg className="w-full h-full overflow-visible" viewBox="0 0 500 220" preserveAspectRatio="none">
                 {/* Y Axis Guide lines */}
                 {[0, 0.5, 1.0, 1.5, 2.0].map((val) => {
                   const y = 200 - (val / 2.5) * 180;
                   return (
                     <g key={val}>
-                      <line x1="0" y1={y} x2="500" y2={y} stroke="rgba(255,255,255,0.08)" strokeDasharray="3 3" />
-                      <text x="5" y={y - 4} fill="rgba(255,255,255,0.3)" fontSize="10" fontFamily="monospace">
+                      <line x1="0" y1={y} x2="500" y2={y} className="stroke-slate-300 dark:stroke-white/10" strokeDasharray="3 3" />
+                      <text x="5" y={y - 4} className="fill-slate-500 dark:fill-white/40" fontSize="10" fontFamily="monospace">
                         {val.toFixed(1)} m
                       </text>
                     </g>
@@ -553,7 +553,7 @@ export const ShipStabilityModule: React.FC = () => {
                   strokeWidth="1.5"
                   strokeDasharray="4 4"
                 />
-                <text x="400" y={200 - (0.2 / 2.5) * 180 - 4} fill="#f43f5e" fontSize="9" fontFamily="monospace">
+                <text x="400" y={200 - (0.2 / 2.5) * 180 - 4} fill="#e11d48" fontSize="9" fontFamily="monospace">
                   IMO Min GZ (0.20m)
                 </text>
 
@@ -599,7 +599,7 @@ export const ShipStabilityModule: React.FC = () => {
                     })
                     .join(' ')}
                   fill="none"
-                  stroke="#FFC107"
+                  className="stroke-amber-600 dark:stroke-[#FFC107]"
                   strokeWidth="3.5"
                 />
 
@@ -609,11 +609,11 @@ export const ShipStabilityModule: React.FC = () => {
                   const maxY = 200 - (stabilityData.maxGZ / 2.5) * 180;
                   return (
                     <g>
-                      <circle cx={maxX} cy={maxY} r="6" fill="#FFC107" stroke="#000" strokeWidth="2" />
+                      <circle cx={maxX} cy={maxY} r="6" className="fill-amber-600 dark:fill-[#FFC107] stroke-white dark:stroke-black" strokeWidth="2" />
                       <text
                         x={maxX > 380 ? maxX - 120 : maxX + 10}
                         y={maxY - 10}
-                        fill="#FFC107"
+                        className="fill-amber-700 dark:fill-[#FFC107]"
                         fontSize="11"
                         fontWeight="bold"
                         fontFamily="monospace"
@@ -635,7 +635,7 @@ export const ShipStabilityModule: React.FC = () => {
                       y1="200"
                       x2={rad1X}
                       y2={rad1Y}
-                      stroke="rgba(255,255,255,0.4)"
+                      className="stroke-slate-500 dark:stroke-white/40"
                       strokeWidth="1.5"
                       strokeDasharray="2 3"
                     />
@@ -644,7 +644,7 @@ export const ShipStabilityModule: React.FC = () => {
               </svg>
             </div>
 
-            <div className="flex justify-between items-center text-[10px] text-zinc-500 font-mono px-2">
+            <div className="flex justify-between items-center text-[10px] text-slate-500 dark:text-zinc-500 font-mono px-2">
               <span>0°</span>
               <span>10°</span>
               <span>20°</span>
@@ -656,12 +656,12 @@ export const ShipStabilityModule: React.FC = () => {
           </div>
 
           {/* IMO Intact Stability Criteria Audit Table */}
-          <div className="bg-zinc-900 border border-white/10 rounded-2xl p-6 space-y-4 shadow-lg">
-            <div className="flex items-center justify-between border-b border-white/10 pb-3">
-              <h4 className="text-xs font-black uppercase tracking-wider text-white flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-[#FFC107]" /> Tathmini ya Vigezo 6 vya IMO Code on Intact Stability (2008)
+          <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-white/10 rounded-2xl p-6 space-y-4 shadow-sm dark:shadow-lg">
+            <div className="flex items-center justify-between border-b border-slate-200 dark:border-white/10 pb-3">
+              <h4 className="text-xs font-black uppercase tracking-wider text-slate-900 dark:text-white flex items-center gap-2">
+                <ShieldCheck className="w-4 h-4 text-amber-600 dark:text-[#FFC107]" /> Tathmini ya Vigezo 6 vya IMO Code on Intact Stability (2008)
               </h4>
-              <span className="text-[10px] text-zinc-400 font-mono">Res. MSC.267(85)</span>
+              <span className="text-[10px] text-slate-500 dark:text-zinc-400 font-mono">Res. MSC.267(85)</span>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-mono">
@@ -670,24 +670,24 @@ export const ShipStabilityModule: React.FC = () => {
                   key={key}
                   className={`p-3 rounded-xl border flex items-center justify-between ${
                     item.passed
-                      ? 'bg-emerald-950/20 border-emerald-500/30 text-emerald-200'
-                      : 'bg-rose-950/20 border-rose-500/40 text-rose-200'
+                      ? 'bg-emerald-50 dark:bg-emerald-950/20 border-emerald-200 dark:border-emerald-500/30 text-emerald-900 dark:text-emerald-200'
+                      : 'bg-rose-50 dark:bg-rose-950/20 border-rose-200 dark:border-rose-500/40 text-rose-900 dark:text-rose-200'
                   }`}
                 >
                   <div className="space-y-0.5">
-                    <span className="font-bold text-white block text-[11px]">{item.title}</span>
-                    <span className="text-[10px] text-zinc-400">
+                    <span className="font-bold text-slate-900 dark:text-white block text-[11px]">{item.title}</span>
+                    <span className="text-[10px] text-slate-600 dark:text-zinc-400">
                       Thamani: <strong>{item.value.toFixed(3)} {item.unit}</strong> (Min: {item.required} {item.unit})
                     </span>
                   </div>
 
                   <div className="shrink-0">
                     {item.passed ? (
-                      <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-[10px] font-bold">
+                      <span className="px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 border border-emerald-300 dark:border-emerald-500/30 text-[10px] font-bold">
                         PASS ✓
                       </span>
                     ) : (
-                      <span className="px-2 py-0.5 rounded bg-rose-500/20 text-rose-400 border border-rose-500/30 text-[10px] font-bold">
+                      <span className="px-2 py-0.5 rounded bg-rose-100 dark:bg-rose-500/20 text-rose-700 dark:text-rose-400 border border-rose-300 dark:border-rose-500/30 text-[10px] font-bold">
                         FAIL ✗
                       </span>
                     )}
@@ -698,42 +698,42 @@ export const ShipStabilityModule: React.FC = () => {
           </div>
 
           {/* Longitudinal Trim & Draft Forward/Aft */}
-          <div className="bg-zinc-900 border border-white/10 rounded-2xl p-6 space-y-4 shadow-lg">
-            <h4 className="text-xs font-black uppercase tracking-wider text-white flex items-center gap-2 border-b border-white/10 pb-3">
-              <TrendingDown className="w-4 h-4 text-[#FFC107]" /> Mkao wa Meli Majini (Drafts Forward & Aft)
+          <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-white/10 rounded-2xl p-6 space-y-4 shadow-sm dark:shadow-lg">
+            <h4 className="text-xs font-black uppercase tracking-wider text-slate-900 dark:text-white flex items-center gap-2 border-b border-slate-200 dark:border-white/10 pb-3">
+              <TrendingDown className="w-4 h-4 text-amber-600 dark:text-[#FFC107]" /> Mkao wa Meli Majini (Drafts Forward & Aft)
             </h4>
 
             <div className="grid grid-cols-3 gap-3 text-center font-mono text-xs">
-              <div className="bg-black/50 p-3 rounded-xl border border-white/5 space-y-1">
-                <span className="text-[10px] text-zinc-400 block">Draft Forward ($T_F$)</span>
-                <span className="text-xl font-black text-white">{stabilityData.draftFwd.toFixed(2)} m</span>
-                <span className="text-[9px] text-zinc-500 block">Bow Immersion</span>
+              <div className="bg-slate-50 dark:bg-black/50 p-3 rounded-xl border border-slate-200 dark:border-white/5 space-y-1">
+                <span className="text-[10px] text-slate-500 dark:text-zinc-400 block">Draft Forward ($T_F$)</span>
+                <span className="text-xl font-black text-slate-900 dark:text-white">{stabilityData.draftFwd.toFixed(2)} m</span>
+                <span className="text-[9px] text-slate-500 dark:text-zinc-500 block">Bow Immersion</span>
               </div>
 
-              <div className="bg-black/50 p-3 rounded-xl border border-white/5 space-y-1">
-                <span className="text-[10px] text-zinc-400 block">Mean Draft ($T_{'{mean}'}$)</span>
-                <span className="text-xl font-black text-[#FFC107]">{draftMean.toFixed(2)} m</span>
-                <span className="text-[9px] text-zinc-500 block">Midships Draft</span>
+              <div className="bg-slate-50 dark:bg-black/50 p-3 rounded-xl border border-slate-200 dark:border-white/5 space-y-1">
+                <span className="text-[10px] text-slate-500 dark:text-zinc-400 block">Mean Draft ($T_{'{mean}'}$)</span>
+                <span className="text-xl font-black text-amber-600 dark:text-[#FFC107]">{draftMean.toFixed(2)} m</span>
+                <span className="text-[9px] text-slate-500 dark:text-zinc-500 block">Midships Draft</span>
               </div>
 
-              <div className="bg-black/50 p-3 rounded-xl border border-white/5 space-y-1">
-                <span className="text-[10px] text-zinc-400 block">Draft Aft ($T_A$)</span>
-                <span className="text-xl font-black text-white">{stabilityData.draftAft.toFixed(2)} m</span>
-                <span className="text-[9px] text-zinc-500 block">Propeller Immersion</span>
+              <div className="bg-slate-50 dark:bg-black/50 p-3 rounded-xl border border-slate-200 dark:border-white/5 space-y-1">
+                <span className="text-[10px] text-slate-500 dark:text-zinc-400 block">Draft Aft ($T_A$)</span>
+                <span className="text-xl font-black text-slate-900 dark:text-white">{stabilityData.draftAft.toFixed(2)} m</span>
+                <span className="text-[9px] text-slate-500 dark:text-zinc-500 block">Propeller Immersion</span>
               </div>
             </div>
 
-            <div className="p-3 rounded-xl bg-black/40 border border-white/5 text-xs text-zinc-300 leading-relaxed">
+            <div className="p-3 rounded-xl bg-slate-50 dark:bg-black/40 border border-slate-200 dark:border-white/5 text-xs text-slate-700 dark:text-zinc-300 leading-relaxed">
               {stabilityData.totalTrim >= 0 ? (
                 <span>
                   🚢 Meli ina <strong>Trim by Stern</strong> ya mita{' '}
-                  <span className="text-[#FFC107] font-mono">{stabilityData.totalTrim.toFixed(2)}m</span>.
+                  <span className="text-amber-700 dark:text-[#FFC107] font-mono font-bold">{stabilityData.totalTrim.toFixed(2)}m</span>.
                   Hii ni hali inayopendekezwa baharini ili propeller na rudder vizamishwe vizuri ndani ya maji na kuzuia mshtuko wa cavitation.
                 </span>
               ) : (
-                <span className="text-amber-300">
+                <span className="text-amber-800 dark:text-amber-300">
                   ⚠️ Meli ina <strong>Trim by Head</strong> ya mita{' '}
-                  <span className="text-rose-400 font-mono">{Math.abs(stabilityData.totalTrim).toFixed(2)}m</span>.
+                  <span className="text-rose-600 dark:text-rose-400 font-mono font-bold">{Math.abs(stabilityData.totalTrim).toFixed(2)}m</span>.
                   Hali hii inaharibu uwezo wa usukani na kuongeza hatari ya slamming kwenye mawimbi ya mbele.
                 </span>
               )}

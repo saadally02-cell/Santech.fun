@@ -245,24 +245,24 @@ export const ShipHydrodynamicsModule: React.FC = () => {
   const maxPe = Math.max(...hydroData.curvePoints.map((p) => p.Pe), 1);
 
   return (
-    <div className="space-y-8 animate-fadeIn text-zinc-100">
+    <div className="space-y-8 animate-fadeIn text-slate-900 dark:text-zinc-100">
       {/* Module Header */}
-      <div className="p-6 sm:p-8 rounded-3xl bg-zinc-950 border border-white/10 relative overflow-hidden shadow-2xl">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-zinc-950 border border-slate-200 dark:border-white/10 relative overflow-hidden shadow-sm dark:shadow-2xl">
+        <div className="absolute top-0 right-0 w-96 h-96 bg-blue-500/5 dark:bg-blue-600/10 rounded-full blur-3xl pointer-events-none" />
         <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="space-y-2">
             <div className="flex items-center gap-2">
-              <span className="text-xs font-mono font-bold text-[#FFC107] uppercase tracking-wider">
+              <span className="text-xs font-mono font-bold text-amber-700 dark:text-[#FFC107] uppercase tracking-wider">
                 Naval Architecture & Ocean Engineering
               </span>
-              <span className="text-zinc-500">·</span>
-              <span className="text-xs text-zinc-400">ITTC 1957 & Holtrop-Mennen</span>
+              <span className="text-slate-400 dark:text-zinc-500">·</span>
+              <span className="text-xs text-slate-500 dark:text-zinc-400">ITTC 1957 & Holtrop-Mennen</span>
             </div>
-            <h1 className="text-2xl sm:text-4xl font-black text-white tracking-tight editorial-font flex items-center gap-3">
-              <Waves className="w-8 h-8 text-[#FFC107]" />
+            <h1 className="text-2xl sm:text-4xl font-black text-slate-900 dark:text-white tracking-tight editorial-font flex items-center gap-3">
+              <Waves className="w-8 h-8 text-amber-600 dark:text-[#FFC107]" />
               Ship Hydrodynamics & Resistance Module
             </h1>
-            <p className="text-sm text-zinc-300 max-w-2xl leading-relaxed">
+            <p className="text-sm text-slate-600 dark:text-zinc-300 max-w-2xl leading-relaxed">
               Hesabu za nguvu ya kusukuma meli (Total Resistance $R_T$), Wave-Making Resistance ($R_W$),
               Frictional Viscous Drag (ITTC 1957 Line), na Makadirio ya Nguvu ya Injini ($P_E$, $P_D$, $P_B$ na BHP).
             </p>
@@ -270,13 +270,13 @@ export const ShipHydrodynamicsModule: React.FC = () => {
 
           {/* Quick Preset Selector */}
           <div className="w-full md:w-80 space-y-2">
-            <label className="text-xs font-bold text-zinc-400 uppercase tracking-wider block">
+            <label className="text-xs font-bold text-slate-600 dark:text-zinc-400 uppercase tracking-wider block">
               Chagua Muundo wa Meli (Vessel Preset):
             </label>
             <select
               value={selectedPresetIndex}
               onChange={(e) => handleSelectPreset(Number(e.target.value))}
-              className="w-full bg-zinc-900 border border-white/20 rounded-xl px-3 py-2.5 text-xs text-white font-medium focus:outline-none focus:border-[#FFC107] transition-all"
+              className="w-full bg-slate-50 dark:bg-zinc-900 border border-slate-300 dark:border-white/20 rounded-xl px-3 py-2.5 text-xs text-slate-900 dark:text-white font-medium focus:outline-none focus:border-[#FFC107] transition-all"
             >
               {SHIP_PRESETS.map((p, idx) => (
                 <option key={idx} value={idx}>
@@ -284,9 +284,9 @@ export const ShipHydrodynamicsModule: React.FC = () => {
                 </option>
               ))}
             </select>
-            <div className="text-[11px] text-zinc-500 flex justify-between px-1">
+            <div className="text-[11px] text-slate-500 dark:text-zinc-500 flex justify-between px-1">
               <span>{currentPreset.type}</span>
-              <span className="text-[#FFC107] font-mono">{currentPreset.serviceSpeedKnots} kn @ MCR</span>
+              <span className="text-amber-700 dark:text-[#FFC107] font-mono">{currentPreset.serviceSpeedKnots} kn @ MCR</span>
             </div>
           </div>
         </div>
@@ -296,28 +296,28 @@ export const ShipHydrodynamicsModule: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Left 5 Cols: Hull & Operating Inputs */}
         <div className="lg:col-span-5 space-y-6">
-          <div className="bg-zinc-900/90 border border-white/10 rounded-2xl p-6 space-y-5 shadow-lg">
-            <div className="flex items-center justify-between border-b border-white/10 pb-3">
-              <h3 className="text-sm font-black uppercase tracking-wider text-white flex items-center gap-2">
-                <Sliders className="w-4 h-4 text-[#FFC107]" /> Vigezo vya Hull & Uendeshaji
+          <div className="bg-white dark:bg-zinc-900/90 border border-slate-200 dark:border-white/10 rounded-2xl p-6 space-y-5 shadow-sm dark:shadow-lg">
+            <div className="flex items-center justify-between border-b border-slate-200 dark:border-white/10 pb-3">
+              <h3 className="text-sm font-black uppercase tracking-wider text-slate-900 dark:text-white flex items-center gap-2">
+                <Sliders className="w-4 h-4 text-amber-600 dark:text-[#FFC107]" /> Vigezo vya Hull & Uendeshaji
               </h3>
               <button
                 onClick={() => handleSelectPreset(selectedPresetIndex)}
-                className="text-[11px] text-zinc-400 hover:text-[#FFC107] flex items-center gap-1 transition-colors cursor-pointer"
+                className="text-[11px] text-slate-500 dark:text-zinc-400 hover:text-amber-700 dark:hover:text-[#FFC107] flex items-center gap-1 transition-colors cursor-pointer"
               >
                 <RotateCcw className="w-3 h-3" /> Rejesha Preset
               </button>
             </div>
 
             {/* Speed Slider */}
-            <div className="space-y-2 p-4 rounded-xl bg-black/60 border border-white/5">
+            <div className="space-y-2 p-4 rounded-xl bg-slate-50 dark:bg-black/60 border border-slate-200 dark:border-white/5">
               <div className="flex justify-between items-center text-xs">
-                <span className="font-bold text-white flex items-center gap-1.5">
-                  <Gauge className="w-4 h-4 text-[#FFC107]" /> Kasi ya Meli (Service Speed):
+                <span className="font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+                  <Gauge className="w-4 h-4 text-amber-600 dark:text-[#FFC107]" /> Kasi ya Meli (Service Speed):
                 </span>
-                <span className="font-mono text-base font-black text-[#FFC107]">
+                <span className="font-mono text-base font-black text-amber-700 dark:text-[#FFC107]">
                   {speedKnots.toFixed(1)} knots{' '}
-                  <span className="text-xs text-zinc-400 font-normal">({hydroData.V_ms.toFixed(2)} m/s)</span>
+                  <span className="text-xs text-slate-500 dark:text-zinc-400 font-normal">({hydroData.V_ms.toFixed(2)} m/s)</span>
                 </span>
               </div>
               <input
@@ -329,7 +329,7 @@ export const ShipHydrodynamicsModule: React.FC = () => {
                 onChange={(e) => setSpeedKnots(parseFloat(e.target.value))}
                 className="w-full accent-[#FFC107] cursor-pointer"
               />
-              <div className="flex justify-between text-[10px] text-zinc-500 font-mono">
+              <div className="flex justify-between text-[10px] text-slate-500 dark:text-zinc-500 font-mono">
                 <span>8.0 kn (Maneuvering)</span>
                 <span>18.0 kn (Eco)</span>
                 <span>26.0 kn (Max High Speed)</span>
@@ -339,46 +339,46 @@ export const ShipHydrodynamicsModule: React.FC = () => {
             {/* Dimension Fields */}
             <div className="grid grid-cols-2 gap-3 text-xs">
               <div>
-                <label className="text-zinc-400 font-bold block mb-1">Length B.P ($L_{'{bp}'}$):</label>
+                <label className="text-slate-600 dark:text-zinc-400 font-bold block mb-1">Length B.P ($L_{'{bp}'}$):</label>
                 <div className="relative">
                   <input
                     type="number"
                     value={Lbp}
                     onChange={(e) => setLbp(Math.max(10, parseFloat(e.target.value) || 10))}
-                    className="w-full bg-black/50 border border-white/10 rounded-xl px-3 py-2 text-white font-mono text-xs focus:border-[#FFC107] focus:outline-none"
+                    className="w-full bg-slate-50 dark:bg-black/50 border border-slate-300 dark:border-white/10 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono text-xs focus:border-[#FFC107] focus:outline-none"
                   />
-                  <span className="absolute right-3 top-2 text-zinc-500 text-[10px]">m</span>
+                  <span className="absolute right-3 top-2 text-slate-400 dark:text-zinc-500 text-[10px]">m</span>
                 </div>
               </div>
 
               <div>
-                <label className="text-zinc-400 font-bold block mb-1">Beam Moulded ($B$):</label>
+                <label className="text-slate-600 dark:text-zinc-400 font-bold block mb-1">Beam Moulded ($B$):</label>
                 <div className="relative">
                   <input
                     type="number"
                     value={B}
                     onChange={(e) => setB(Math.max(2, parseFloat(e.target.value) || 2))}
-                    className="w-full bg-black/50 border border-white/10 rounded-xl px-3 py-2 text-white font-mono text-xs focus:border-[#FFC107] focus:outline-none"
+                    className="w-full bg-slate-50 dark:bg-black/50 border border-slate-300 dark:border-white/10 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono text-xs focus:border-[#FFC107] focus:outline-none"
                   />
-                  <span className="absolute right-3 top-2 text-zinc-500 text-[10px]">m</span>
+                  <span className="absolute right-3 top-2 text-slate-400 dark:text-zinc-500 text-[10px]">m</span>
                 </div>
               </div>
 
               <div>
-                <label className="text-zinc-400 font-bold block mb-1">Design Draft ($T$):</label>
+                <label className="text-slate-600 dark:text-zinc-400 font-bold block mb-1">Design Draft ($T$):</label>
                 <div className="relative">
                   <input
                     type="number"
                     value={T}
                     onChange={(e) => setT(Math.max(1, parseFloat(e.target.value) || 1))}
-                    className="w-full bg-black/50 border border-white/10 rounded-xl px-3 py-2 text-white font-mono text-xs focus:border-[#FFC107] focus:outline-none"
+                    className="w-full bg-slate-50 dark:bg-black/50 border border-slate-300 dark:border-white/10 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono text-xs focus:border-[#FFC107] focus:outline-none"
                   />
-                  <span className="absolute right-3 top-2 text-zinc-500 text-[10px]">m</span>
+                  <span className="absolute right-3 top-2 text-slate-400 dark:text-zinc-500 text-[10px]">m</span>
                 </div>
               </div>
 
               <div>
-                <label className="text-zinc-400 font-bold block mb-1">Block Coeff ($C_b$):</label>
+                <label className="text-slate-600 dark:text-zinc-400 font-bold block mb-1">Block Coeff ($C_b$):</label>
                 <input
                   type="number"
                   step={0.01}
@@ -386,25 +386,25 @@ export const ShipHydrodynamicsModule: React.FC = () => {
                   max={0.9}
                   value={Cb}
                   onChange={(e) => setCb(parseFloat(e.target.value) || 0.65)}
-                  className="w-full bg-black/50 border border-white/10 rounded-xl px-3 py-2 text-white font-mono text-xs focus:border-[#FFC107] focus:outline-none"
+                  className="w-full bg-slate-50 dark:bg-black/50 border border-slate-300 dark:border-white/10 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono text-xs focus:border-[#FFC107] focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="text-zinc-400 font-bold block mb-1">Wetted Surface ($S$):</label>
+                <label className="text-slate-600 dark:text-zinc-400 font-bold block mb-1">Wetted Surface ($S$):</label>
                 <div className="relative">
                   <input
                     type="number"
                     value={S}
                     onChange={(e) => setS(Math.max(100, parseFloat(e.target.value) || 100))}
-                    className="w-full bg-black/50 border border-white/10 rounded-xl px-3 py-2 text-white font-mono text-xs focus:border-[#FFC107] focus:outline-none"
+                    className="w-full bg-slate-50 dark:bg-black/50 border border-slate-300 dark:border-white/10 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono text-xs focus:border-[#FFC107] focus:outline-none"
                   />
-                  <span className="absolute right-3 top-2 text-zinc-500 text-[10px]">m²</span>
+                  <span className="absolute right-3 top-2 text-slate-400 dark:text-zinc-500 text-[10px]">m²</span>
                 </div>
               </div>
 
               <div>
-                <label className="text-zinc-400 font-bold block mb-1">Form Factor ($1+k$):</label>
+                <label className="text-slate-600 dark:text-zinc-400 font-bold block mb-1">Form Factor ($1+k$):</label>
                 <input
                   type="number"
                   step={0.01}
@@ -412,16 +412,16 @@ export const ShipHydrodynamicsModule: React.FC = () => {
                   max={1.4}
                   value={1 + k}
                   onChange={(e) => setK((parseFloat(e.target.value) || 1.15) - 1)}
-                  className="w-full bg-black/50 border border-white/10 rounded-xl px-3 py-2 text-white font-mono text-xs focus:border-[#FFC107] focus:outline-none"
+                  className="w-full bg-slate-50 dark:bg-black/50 border border-slate-300 dark:border-white/10 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono text-xs focus:border-[#FFC107] focus:outline-none"
                 />
               </div>
             </div>
 
             {/* Sea Margin & Environmental Inputs */}
-            <div className="pt-2 border-t border-white/10 space-y-3">
+            <div className="pt-2 border-t border-slate-200 dark:border-white/10 space-y-3">
               <div className="flex justify-between items-center text-xs">
-                <span className="text-zinc-300 font-bold">Sea Margin (Upepo & Mawimbi):</span>
-                <span className="font-mono text-[#FFC107] font-bold">{seaMarginPct}%</span>
+                <span className="text-slate-700 dark:text-zinc-300 font-bold">Sea Margin (Upepo & Mawimbi):</span>
+                <span className="font-mono text-amber-700 dark:text-[#FFC107] font-bold">{seaMarginPct}%</span>
               </div>
               <input
                 type="range"
@@ -435,7 +435,7 @@ export const ShipHydrodynamicsModule: React.FC = () => {
 
               <div className="grid grid-cols-2 gap-3 pt-2 text-xs">
                 <div>
-                  <label className="text-zinc-400 font-bold block mb-1">Significant Wave $H_s$:</label>
+                  <label className="text-slate-600 dark:text-zinc-400 font-bold block mb-1">Significant Wave $H_s$:</label>
                   <div className="relative">
                     <input
                       type="number"
@@ -444,18 +444,18 @@ export const ShipHydrodynamicsModule: React.FC = () => {
                       max={12}
                       value={waveHeight}
                       onChange={(e) => setWaveHeight(parseFloat(e.target.value) || 2.5)}
-                      className="w-full bg-black/50 border border-white/10 rounded-xl px-3 py-1.5 text-white font-mono text-xs focus:border-[#FFC107] focus:outline-none"
+                      className="w-full bg-slate-50 dark:bg-black/50 border border-slate-300 dark:border-white/10 rounded-xl px-3 py-1.5 text-slate-900 dark:text-white font-mono text-xs focus:border-[#FFC107] focus:outline-none"
                     />
-                    <span className="absolute right-3 top-2 text-zinc-500 text-[10px]">m</span>
+                    <span className="absolute right-3 top-2 text-slate-400 dark:text-zinc-500 text-[10px]">m</span>
                   </div>
                 </div>
 
                 <div>
-                  <label className="text-zinc-400 font-bold block mb-1">Wave Heading ($\mu$):</label>
+                  <label className="text-slate-600 dark:text-zinc-400 font-bold block mb-1">Wave Heading ($\mu$):</label>
                   <select
                     value={waveHeadingDeg}
                     onChange={(e) => setWaveHeadingDeg(Number(e.target.value))}
-                    className="w-full bg-black/50 border border-white/10 rounded-xl px-3 py-1.5 text-white font-mono text-xs focus:border-[#FFC107] focus:outline-none"
+                    className="w-full bg-slate-50 dark:bg-black/50 border border-slate-300 dark:border-white/10 rounded-xl px-3 py-1.5 text-slate-900 dark:text-white font-mono text-xs focus:border-[#FFC107] focus:outline-none"
                   >
                     <option value={180}>180° Head Seas (Mbele)</option>
                     <option value={135}>135° Bow Quartering</option>
@@ -469,23 +469,23 @@ export const ShipHydrodynamicsModule: React.FC = () => {
           </div>
 
           {/* Dimensionless Numbers Card */}
-          <div className="bg-zinc-900/60 border border-white/10 rounded-2xl p-5 space-y-3 font-mono text-xs">
-            <span className="text-[10px] text-zinc-500 font-bold uppercase tracking-widest block">
+          <div className="bg-white dark:bg-zinc-900/60 border border-slate-200 dark:border-white/10 rounded-2xl p-5 space-y-3 font-mono text-xs shadow-sm dark:shadow-none">
+            <span className="text-[10px] text-slate-500 dark:text-zinc-500 font-bold uppercase tracking-widest block">
               Vipimo Visivyo na Vipande (Dimensionless Numbers)
             </span>
             <div className="grid grid-cols-2 gap-3">
-              <div className="bg-black/50 p-3 rounded-xl border border-white/5">
-                <span className="text-zinc-400 block text-[10px]">Froude Number ($F_n$):</span>
-                <span className="text-lg font-black text-[#FFC107]">{hydroData.Fn.toFixed(3)}</span>
-                <span className="block text-[10px] text-zinc-500 mt-1">
+              <div className="bg-slate-50 dark:bg-black/50 p-3 rounded-xl border border-slate-200 dark:border-white/5">
+                <span className="text-slate-500 dark:text-zinc-400 block text-[10px]">Froude Number ($F_n$):</span>
+                <span className="text-lg font-black text-amber-700 dark:text-[#FFC107]">{hydroData.Fn.toFixed(3)}</span>
+                <span className="block text-[10px] text-slate-500 dark:text-zinc-500 mt-1">
                   {hydroData.Fn < 0.25 ? 'Displacement Regime' : hydroData.Fn < 0.4 ? 'Semi-Displacement' : 'Planing'}
                 </span>
               </div>
 
-              <div className="bg-black/50 p-3 rounded-xl border border-white/5">
-                <span className="text-zinc-400 block text-[10px]">Reynolds Number ($R_n$):</span>
-                <span className="text-base font-black text-white">{hydroData.Rn.toExponential(3)}</span>
-                <span className="block text-[10px] text-emerald-400 mt-1">Fully Turbulent Boundary</span>
+              <div className="bg-slate-50 dark:bg-black/50 p-3 rounded-xl border border-slate-200 dark:border-white/5">
+                <span className="text-slate-500 dark:text-zinc-400 block text-[10px]">Reynolds Number ($R_n$):</span>
+                <span className="text-base font-black text-slate-900 dark:text-white">{hydroData.Rn.toExponential(3)}</span>
+                <span className="block text-[10px] text-emerald-700 dark:text-emerald-400 mt-1">Fully Turbulent Boundary</span>
               </div>
             </div>
           </div>
@@ -495,70 +495,70 @@ export const ShipHydrodynamicsModule: React.FC = () => {
         <div className="lg:col-span-7 space-y-6">
           {/* Top Power KPI Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div className="p-5 rounded-2xl bg-zinc-900 border border-white/10 space-y-1 shadow">
-              <span className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest block">
+            <div className="p-5 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-white/10 space-y-1 shadow-sm dark:shadow">
+              <span className="text-[10px] font-bold text-slate-500 dark:text-zinc-400 uppercase tracking-widest block">
                 Total Resistance ($R_T$)
               </span>
-              <div className="text-2xl font-mono font-black text-white">
+              <div className="text-2xl font-mono font-black text-slate-900 dark:text-white">
                 {hydroData.Rt.toFixed(1)}{' '}
-                <span className="text-xs font-normal text-zinc-400">kN</span>
+                <span className="text-xs font-normal text-slate-500 dark:text-zinc-400">kN</span>
               </div>
-              <span className="text-[10px] text-zinc-500">
+              <span className="text-[10px] text-slate-500 dark:text-zinc-500">
                 Friction: {hydroData.Rf.toFixed(0)} kN · Wave: {hydroData.Rw.toFixed(0)} kN
               </span>
             </div>
 
-            <div className="p-5 rounded-2xl bg-zinc-900 border border-white/10 space-y-1 shadow">
-              <span className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest block">
+            <div className="p-5 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-white/10 space-y-1 shadow-sm dark:shadow">
+              <span className="text-[10px] font-bold text-slate-500 dark:text-zinc-400 uppercase tracking-widest block">
                 Effective Power ($P_E$)
               </span>
-              <div className="text-2xl font-mono font-black text-[#FFC107]">
+              <div className="text-2xl font-mono font-black text-amber-700 dark:text-[#FFC107]">
                 {(hydroData.PE / 1000).toFixed(2)}{' '}
-                <span className="text-xs font-normal text-zinc-400">MW</span>
+                <span className="text-xs font-normal text-slate-500 dark:text-zinc-400">MW</span>
               </div>
-              <span className="text-[10px] text-zinc-500">Towing power requirement</span>
+              <span className="text-[10px] text-slate-500 dark:text-zinc-500">Towing power requirement</span>
             </div>
 
-            <div className="p-5 rounded-2xl bg-gradient-to-br from-amber-500/20 to-black border border-[#FFC107]/40 space-y-1 shadow-lg">
-              <span className="text-[10px] font-black text-[#FFC107] uppercase tracking-widest block">
+            <div className="p-5 rounded-2xl bg-gradient-to-br from-amber-50 to-white dark:from-amber-500/20 dark:to-black border border-amber-300 dark:border-[#FFC107]/40 space-y-1 shadow-sm dark:shadow-lg">
+              <span className="text-[10px] font-black text-amber-800 dark:text-[#FFC107] uppercase tracking-widest block">
                 Brake Engine Power ($P_B$)
               </span>
-              <div className="text-2xl font-mono font-black text-amber-300">
+              <div className="text-2xl font-mono font-black text-amber-900 dark:text-amber-300">
                 {(hydroData.PB_service / 1000).toFixed(2)}{' '}
-                <span className="text-xs font-normal text-amber-200">MW</span>
+                <span className="text-xs font-normal text-amber-700 dark:text-amber-200">MW</span>
               </div>
-              <span className="text-[10px] text-amber-200/70 font-mono">
+              <span className="text-[10px] text-amber-800/80 dark:text-amber-200/70 font-mono">
                 {Math.round(hydroData.BHP_service).toLocaleString()} BHP @ Sea Margin
               </span>
             </div>
           </div>
 
           {/* Interactive Resistance Breakdown SVG Graph */}
-          <div className="bg-zinc-900/90 border border-white/10 rounded-2xl p-6 space-y-4 shadow-xl">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-3">
+          <div className="bg-white dark:bg-zinc-900/90 border border-slate-200 dark:border-white/10 rounded-2xl p-6 space-y-4 shadow-sm dark:shadow-xl">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 dark:border-white/10 pb-3">
               <div>
-                <h4 className="text-sm font-black text-white uppercase tracking-wider flex items-center gap-2">
-                  <Activity className="w-4 h-4 text-[#FFC107]" /> Mchoro wa Resistance & Nguvu dhidi ya Kasi (Speed vs Resistance)
+                <h4 className="text-sm font-black text-slate-900 dark:text-white uppercase tracking-wider flex items-center gap-2">
+                  <Activity className="w-4 h-4 text-amber-600 dark:text-[#FFC107]" /> Mchoro wa Resistance & Nguvu dhidi ya Kasi (Speed vs Resistance)
                 </h4>
-                <p className="text-[11px] text-zinc-400">
+                <p className="text-[11px] text-slate-500 dark:text-zinc-400">
                   Uhusiano wa $R_F$ (Frictional), $R_W$ (Wave Making) na $R_T$ (Total Drag).
                 </p>
               </div>
               <div className="flex items-center gap-3 text-[10px] font-mono">
-                <span className="flex items-center gap-1 text-emerald-400">
-                  <span className="w-2.5 h-0.5 bg-emerald-400 inline-block" /> Frictional ($R_F$)
+                <span className="flex items-center gap-1 text-emerald-700 dark:text-emerald-400">
+                  <span className="w-2.5 h-0.5 bg-emerald-600 dark:bg-emerald-400 inline-block" /> Frictional ($R_F$)
                 </span>
-                <span className="flex items-center gap-1 text-blue-400">
-                  <span className="w-2.5 h-0.5 bg-blue-400 inline-block" /> Wave ($R_W$)
+                <span className="flex items-center gap-1 text-blue-700 dark:text-blue-400">
+                  <span className="w-2.5 h-0.5 bg-blue-600 dark:bg-blue-400 inline-block" /> Wave ($R_W$)
                 </span>
-                <span className="flex items-center gap-1 text-[#FFC107]">
-                  <span className="w-2.5 h-1 bg-[#FFC107] inline-block" /> Total ($R_T$)
+                <span className="flex items-center gap-1 text-amber-700 dark:text-[#FFC107]">
+                  <span className="w-2.5 h-1 bg-amber-600 dark:bg-[#FFC107] inline-block" /> Total ($R_T$)
                 </span>
               </div>
             </div>
 
             {/* SVG Plot */}
-            <div className="w-full h-64 bg-black/60 rounded-xl border border-white/5 p-3 relative flex items-end">
+            <div className="w-full h-64 bg-slate-50 dark:bg-black/60 rounded-xl border border-slate-200 dark:border-white/5 p-3 relative flex items-end">
               <svg className="w-full h-full overflow-visible" viewBox="0 0 500 200" preserveAspectRatio="none">
                 {/* Horizontal Gridlines */}
                 {[0, 50, 100, 150].map((y) => (
@@ -568,7 +568,7 @@ export const ShipHydrodynamicsModule: React.FC = () => {
                     y1={y}
                     x2="500"
                     y2={y}
-                    stroke="rgba(255,255,255,0.06)"
+                    className="stroke-slate-300 dark:stroke-white/10"
                     strokeDasharray="3 3"
                   />
                 ))}
@@ -583,7 +583,7 @@ export const ShipHydrodynamicsModule: React.FC = () => {
                     })
                     .join(' ')}
                   fill="none"
-                  stroke="#34d399"
+                  stroke="#10b981"
                   strokeWidth="2"
                 />
 
@@ -597,7 +597,7 @@ export const ShipHydrodynamicsModule: React.FC = () => {
                     })
                     .join(' ')}
                   fill="none"
-                  stroke="#60a5fa"
+                  stroke="#2563eb"
                   strokeWidth="2"
                 />
 
@@ -611,7 +611,7 @@ export const ShipHydrodynamicsModule: React.FC = () => {
                     })
                     .join(' ')}
                   fill="none"
-                  stroke="#FFC107"
+                  className="stroke-amber-600 dark:stroke-[#FFC107]"
                   strokeWidth="3.5"
                 />
 
@@ -627,15 +627,15 @@ export const ShipHydrodynamicsModule: React.FC = () => {
                         y1="0"
                         x2={currentX}
                         y2="200"
-                        stroke="#FFC107"
+                        className="stroke-amber-600 dark:stroke-[#FFC107]"
                         strokeWidth="1.5"
                         strokeDasharray="4 2"
                       />
-                      <circle cx={currentX} cy={currentY} r="6" fill="#FFC107" stroke="#000" strokeWidth="2" />
+                      <circle cx={currentX} cy={currentY} r="6" className="fill-amber-600 dark:fill-[#FFC107] stroke-white dark:stroke-black" strokeWidth="2" />
                       <text
                         x={currentX > 350 ? currentX - 110 : currentX + 10}
                         y={Math.max(20, currentY - 10)}
-                        fill="#FFC107"
+                        className="fill-amber-700 dark:fill-[#FFC107]"
                         fontSize="11"
                         fontWeight="bold"
                         fontFamily="monospace"
@@ -648,7 +648,7 @@ export const ShipHydrodynamicsModule: React.FC = () => {
               </svg>
             </div>
 
-            <div className="flex justify-between items-center text-[10px] text-zinc-500 font-mono px-2">
+            <div className="flex justify-between items-center text-[10px] text-slate-500 dark:text-zinc-500 font-mono px-2">
               <span>8.0 kn</span>
               <span>12.0 kn</span>
               <span>16.0 kn</span>
@@ -659,34 +659,34 @@ export const ShipHydrodynamicsModule: React.FC = () => {
           </div>
 
           {/* Propulsion Chain Efficiencies breakdown */}
-          <div className="bg-zinc-900 border border-white/10 rounded-2xl p-5 space-y-4">
-            <h4 className="text-xs font-black uppercase tracking-wider text-white flex items-center gap-2">
-              <Zap className="w-4 h-4 text-[#FFC107]" /> Mnyororo wa Ufanisi wa Usukumaji (Propulsion Efficiency Chain)
+          <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-white/10 rounded-2xl p-5 space-y-4 shadow-sm dark:shadow-none">
+            <h4 className="text-xs font-black uppercase tracking-wider text-slate-900 dark:text-white flex items-center gap-2">
+              <Zap className="w-4 h-4 text-amber-600 dark:text-[#FFC107]" /> Mnyororo wa Ufanisi wa Usukumaji (Propulsion Efficiency Chain)
             </h4>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center font-mono text-xs">
-              <div className="bg-black/50 p-2.5 rounded-xl border border-white/5">
-                <span className="text-[10px] text-zinc-400 block">Hull Eff ($\eta_H$)</span>
-                <span className="text-sm font-bold text-white">{hydroData.eta_H.toFixed(3)}</span>
-                <span className="text-[9px] text-zinc-500 block">w: {hydroData.wakeFraction_w.toFixed(2)}</span>
+              <div className="bg-slate-50 dark:bg-black/50 p-2.5 rounded-xl border border-slate-200 dark:border-white/5">
+                <span className="text-[10px] text-slate-500 dark:text-zinc-400 block">Hull Eff ($\eta_H$)</span>
+                <span className="text-sm font-bold text-slate-900 dark:text-white">{hydroData.eta_H.toFixed(3)}</span>
+                <span className="text-[9px] text-slate-500 dark:text-zinc-500 block">w: {hydroData.wakeFraction_w.toFixed(2)}</span>
               </div>
 
-              <div className="bg-black/50 p-2.5 rounded-xl border border-white/5">
-                <span className="text-[10px] text-zinc-400 block">Open Water ($\eta_O$)</span>
-                <span className="text-sm font-bold text-white">{hydroData.eta_O.toFixed(3)}</span>
-                <span className="text-[9px] text-zinc-500 block">Propeller in open</span>
+              <div className="bg-slate-50 dark:bg-black/50 p-2.5 rounded-xl border border-slate-200 dark:border-white/5">
+                <span className="text-[10px] text-slate-500 dark:text-zinc-400 block">Open Water ($\eta_O$)</span>
+                <span className="text-sm font-bold text-slate-900 dark:text-white">{hydroData.eta_O.toFixed(3)}</span>
+                <span className="text-[9px] text-slate-500 dark:text-zinc-500 block">Propeller in open</span>
               </div>
 
-              <div className="bg-black/50 p-2.5 rounded-xl border border-white/5">
-                <span className="text-[10px] text-zinc-400 block">Rotative ($\eta_R$)</span>
-                <span className="text-sm font-bold text-white">{hydroData.eta_R.toFixed(3)}</span>
-                <span className="text-[9px] text-zinc-500 block">Behind hull flow</span>
+              <div className="bg-slate-50 dark:bg-black/50 p-2.5 rounded-xl border border-slate-200 dark:border-white/5">
+                <span className="text-[10px] text-slate-500 dark:text-zinc-400 block">Rotative ($\eta_R$)</span>
+                <span className="text-sm font-bold text-slate-900 dark:text-white">{hydroData.eta_R.toFixed(3)}</span>
+                <span className="text-[9px] text-slate-500 dark:text-zinc-500 block">Behind hull flow</span>
               </div>
 
-              <div className="bg-black/50 p-2.5 rounded-xl border border-[#FFC107]/20">
-                <span className="text-[10px] text-[#FFC107] block font-bold">Quasi-Prop ($\eta_D$)</span>
-                <span className="text-sm font-black text-[#FFC107]">{hydroData.eta_D.toFixed(3)}</span>
-                <span className="text-[9px] text-zinc-400 block">Overall propulsive</span>
+              <div className="bg-amber-50 dark:bg-black/50 p-2.5 rounded-xl border border-amber-300 dark:border-[#FFC107]/20">
+                <span className="text-[10px] text-amber-800 dark:text-[#FFC107] block font-bold">Quasi-Prop ($\eta_D$)</span>
+                <span className="text-sm font-black text-amber-900 dark:text-[#FFC107]">{hydroData.eta_D.toFixed(3)}</span>
+                <span className="text-[9px] text-amber-800/70 dark:text-zinc-400 block">Overall propulsive</span>
               </div>
             </div>
           </div>
@@ -695,26 +695,26 @@ export const ShipHydrodynamicsModule: React.FC = () => {
           <div
             className={`p-5 rounded-2xl border transition-all ${
               hydroData.isParametricRollRisk
-                ? 'bg-rose-950/40 border-rose-500/60 text-rose-200'
-                : 'bg-zinc-900 border-white/10 text-zinc-300'
+                ? 'bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-500/60 text-rose-900 dark:text-rose-200'
+                : 'bg-white dark:bg-zinc-900 border-slate-200 dark:border-white/10 text-slate-700 dark:text-zinc-300 shadow-sm dark:shadow-none'
             }`}
           >
             <div className="flex items-start gap-3">
               {hydroData.isParametricRollRisk ? (
-                <AlertTriangle className="w-5 h-5 text-rose-400 shrink-0 mt-0.5" />
+                <AlertTriangle className="w-5 h-5 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
               ) : (
-                <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
+                <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
               )}
               <div className="space-y-1">
-                <div className="flex items-center gap-2">
-                  <h5 className="text-xs font-black uppercase tracking-wider text-white">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <h5 className="text-xs font-black uppercase tracking-wider text-slate-900 dark:text-white">
                     Seakeeping & Parametric Rolling Assessment
                   </h5>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-black/40">
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-black/40 text-slate-700 dark:text-zinc-300">
                     Wave Encounter $T_e$: {hydroData.Te.toFixed(1)}s · Natural Roll $T_r$: {hydroData.Tr.toFixed(1)}s
                   </span>
                 </div>
-                <p className="text-xs leading-relaxed text-zinc-400">
+                <p className="text-xs leading-relaxed text-slate-600 dark:text-zinc-400">
                   {hydroData.isParametricRollRisk
                     ? 'HATARI YA PARAMETRIC ROLLING: Kipindi cha mawimbi (Te) kinalingana na nusu ya kipindi asili cha roll (Te ≈ 0.5 Tr) kwenye mawimbi ya mbele yenye kimo zaidi ya mita 3. Shauri: Badilisha speed au badilisha kozi (heading) kwa digrii 15-20 mara moja.'
                     : 'Hali ya utulivu wa meli (Seakeeping) iko salama. Hakuna mshikamano hatari wa synchronous roll au parametric resonance chini ya hali hii ya mawimbi.'}

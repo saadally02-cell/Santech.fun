@@ -524,13 +524,13 @@ export const AcademicLibrarySection: React.FC = () => {
   return (
     <section id="academic-library" className="space-y-8 animate-fadeIn max-w-7xl mx-auto px-4 sm:px-6">
       {/* NIT Dar es Salaam Official Partnership & Courseware Header */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-zinc-950 via-zinc-900 to-black border border-white/10 p-6 sm:p-10 shadow-2xl">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-[#FFC107]/5 rounded-full blur-3xl -z-10 pointer-events-none" />
+      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-amber-50/70 via-white to-slate-50 dark:from-zinc-950 dark:via-zinc-900 dark:to-black border border-slate-200 dark:border-white/10 p-6 sm:p-10 shadow-xl dark:shadow-2xl">
+        <div className="absolute top-0 right-0 w-96 h-96 bg-[#FFC107]/10 dark:bg-[#FFC107]/5 rounded-full blur-3xl -z-10 pointer-events-none" />
         
         <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
           <div className="flex items-center gap-5">
             {/* NIT Crest Image from /assets/aistudio/IMG-20261104-WA0113_1__cc428c64.jpg */}
-            <div className="shrink-0 w-20 h-20 sm:w-24 sm:sm-24 rounded-2xl bg-white p-2 shadow-xl border-2 border-[#FFC107] flex items-center justify-center">
+            <div className="shrink-0 w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-white p-2 shadow-lg border-2 border-[#FFC107] flex items-center justify-center">
               <img
                 src="/assets/aistudio/IMG-20261104-WA0113_1__cc428c64.jpg"
                 alt="National Institute of Transport (NIT) Crest"
@@ -539,34 +539,34 @@ export const AcademicLibrarySection: React.FC = () => {
             </div>
 
             <div className="space-y-1.5">
-              <div className="inline-flex items-center gap-2 text-[#FFC107] text-xs font-bold uppercase tracking-wider">
+              <div className="inline-flex items-center gap-2 text-amber-700 dark:text-[#FFC107] text-xs font-bold uppercase tracking-wider">
                 <GraduationCap className="w-4 h-4" />
                 <span>National Institute of Transport (NIT) Courseware & Textbooks</span>
               </div>
-              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-white editorial-font tracking-tight">
+              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 dark:text-white editorial-font tracking-tight">
                 Marine Engineering & Naval Architecture Digital Library
               </h1>
-              <p className="text-sm text-zinc-300 max-w-2xl leading-relaxed">
+              <p className="text-sm text-slate-600 dark:text-zinc-300 max-w-2xl leading-relaxed">
                 Direct access to official NIT Dar es Salaam lecture series, Dr. C.B. Barrass authoritative naval architecture textbooks, and practical stability worked exercises. Designed for seafarers, cadet engineers, and MEO Class 1, 2, and 4 candidates.
               </p>
             </div>
           </div>
 
           <div className="shrink-0 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full lg:w-auto">
-            <div className="p-3 bg-zinc-900/80 rounded-2xl border border-white/10 text-center">
-              <span className="block text-2xl font-black text-[#FFC107] tabular-nums">{ACADEMIC_DOCUMENTS.length}</span>
-              <span className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider">Official Modules</span>
+            <div className="p-3 bg-white dark:bg-zinc-900/80 rounded-2xl border border-slate-200 dark:border-white/10 text-center shadow-xs">
+              <span className="block text-2xl font-black text-amber-700 dark:text-[#FFC107] tabular-nums">{ACADEMIC_DOCUMENTS.length}</span>
+              <span className="text-[10px] font-bold text-slate-500 dark:text-zinc-400 uppercase tracking-wider">Official Modules</span>
             </div>
-            <div className="p-3 bg-zinc-900/80 rounded-2xl border border-white/10 text-center">
-              <span className="block text-2xl font-black text-emerald-400 tabular-nums">100%</span>
-              <span className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider">Free PDF Access</span>
+            <div className="p-3 bg-white dark:bg-zinc-900/80 rounded-2xl border border-slate-200 dark:border-white/10 text-center shadow-xs">
+              <span className="block text-2xl font-black text-emerald-700 dark:text-emerald-400 tabular-nums">100%</span>
+              <span className="text-[10px] font-bold text-slate-500 dark:text-zinc-400 uppercase tracking-wider">Free PDF Access</span>
             </div>
           </div>
         </div>
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 bg-zinc-900/60 p-3 rounded-2xl border border-white/10 backdrop-blur-md">
+      <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 bg-white dark:bg-zinc-900/60 p-3 rounded-2xl border border-slate-200 dark:border-white/10 backdrop-blur-md shadow-sm">
         {/* Category Buttons */}
         <div className="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 scrollbar-thin">
           {categories.map((cat) => (
@@ -576,7 +576,7 @@ export const AcademicLibrarySection: React.FC = () => {
               className={`px-3 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
                 selectedCategory === cat.id
                   ? 'bg-[#FFC107] text-black font-black shadow-md'
-                  : 'text-zinc-400 hover:text-white hover:bg-zinc-800'
+                  : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-zinc-800'
               }`}
             >
               {cat.label}
@@ -586,13 +586,13 @@ export const AcademicLibrarySection: React.FC = () => {
 
         {/* Search Input */}
         <div className="relative min-w-[240px]">
-          <Search className="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-slate-400 dark:text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search syllabus, formulas, code..."
-            className="w-full bg-zinc-950 border border-white/15 rounded-xl pl-9 pr-3 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-[#FFC107]"
+            className="w-full bg-slate-50 dark:bg-zinc-950 border border-slate-300 dark:border-white/15 rounded-xl pl-9 pr-3 py-2 text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-zinc-500 focus:outline-none focus:border-[#FFC107]"
           />
         </div>
       </div>
@@ -602,54 +602,54 @@ export const AcademicLibrarySection: React.FC = () => {
         {filteredDocs.map((doc) => (
           <div
             key={doc.id}
-            className="group relative flex flex-col justify-between bg-zinc-900/90 hover:bg-zinc-900 border border-white/10 hover:border-[#FFC107]/50 rounded-3xl p-6 transition-all duration-300 shadow-lg hover:shadow-2xl"
+            className="group relative flex flex-col justify-between bg-white dark:bg-zinc-900/90 hover:bg-slate-50/70 dark:hover:bg-zinc-900 border border-slate-200 dark:border-white/10 hover:border-amber-400 dark:hover:border-[#FFC107]/50 rounded-3xl p-6 transition-all duration-300 shadow-sm hover:shadow-xl"
           >
             <div className="space-y-4">
               {/* Header Badges */}
               <div className="flex items-center justify-between gap-2 flex-wrap">
-                <span className="px-3 py-1 rounded-full text-[11px] font-black bg-[#FFC107]/15 text-[#FFC107] border border-[#FFC107]/30 tracking-wider uppercase font-mono">
+                <span className="px-3 py-1 rounded-full text-[11px] font-black bg-amber-100 dark:bg-[#FFC107]/15 text-amber-800 dark:text-[#FFC107] border border-amber-300 dark:border-[#FFC107]/30 tracking-wider uppercase font-mono">
                   {doc.code}
                 </span>
-                <span className="text-[11px] font-mono text-zinc-400 flex items-center gap-1.5">
-                  <FileText className="w-3.5 h-3.5 text-zinc-500" />
+                <span className="text-[11px] font-mono text-slate-500 dark:text-zinc-400 flex items-center gap-1.5">
+                  <FileText className="w-3.5 h-3.5 text-slate-400 dark:text-zinc-500" />
                   {doc.fileSize}
                 </span>
               </div>
 
               {/* Title & Subtitle */}
               <div>
-                <h3 className="text-xl font-bold text-white group-hover:text-[#FFC107] transition-colors leading-snug">
+                <h3 className="text-xl font-bold text-slate-900 dark:text-white group-hover:text-amber-700 dark:group-hover:text-[#FFC107] transition-colors leading-snug">
                   {doc.title}
                 </h3>
-                <p className="text-xs font-semibold text-zinc-400 mt-1">
+                <p className="text-xs font-semibold text-slate-500 dark:text-zinc-400 mt-1">
                   {doc.subtitle}
                 </p>
               </div>
 
               {/* Source & Author */}
-              <div className="p-3 bg-black/40 rounded-xl border border-white/5 space-y-1">
-                <div className="text-[11px] text-zinc-300 font-medium">
-                  <span className="text-zinc-500">Source:</span> {doc.source}
+              <div className="p-3 bg-slate-50 dark:bg-black/40 rounded-xl border border-slate-200 dark:border-white/5 space-y-1">
+                <div className="text-[11px] text-slate-700 dark:text-zinc-300 font-medium">
+                  <span className="text-slate-500 dark:text-zinc-500">Source:</span> {doc.source}
                 </div>
-                <div className="text-[11px] text-zinc-400">
-                  <span className="text-zinc-500">Author:</span> {doc.author}
+                <div className="text-[11px] text-slate-600 dark:text-zinc-400">
+                  <span className="text-slate-500 dark:text-zinc-500">Author:</span> {doc.author}
                 </div>
               </div>
 
               {/* Description */}
-              <p className="text-xs text-zinc-300 leading-relaxed">
+              <p className="text-xs text-slate-700 dark:text-zinc-300 leading-relaxed">
                 {doc.description}
               </p>
 
               {/* Key Topics List */}
               <div className="space-y-1.5 pt-1">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400 block">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400 block">
                   Core Topics Covered:
                 </span>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
                   {doc.keyTopics.map((topic, i) => (
-                    <div key={i} className="flex items-start gap-1.5 text-[11px] text-zinc-300">
-                      <span className="text-[#FFC107] font-bold">•</span>
+                    <div key={i} className="flex items-start gap-1.5 text-[11px] text-slate-700 dark:text-zinc-300">
+                      <span className="text-amber-700 dark:text-[#FFC107] font-bold">•</span>
                       <span>{topic}</span>
                     </div>
                   ))}
@@ -658,12 +658,12 @@ export const AcademicLibrarySection: React.FC = () => {
 
               {/* Key Formulas if available */}
               {doc.keyFormulas && doc.keyFormulas.length > 0 && (
-                <div className="p-3 bg-zinc-950/80 rounded-xl border border-amber-400/20 space-y-1">
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-[#FFC107] font-bold block">
+                <div className="p-3 bg-amber-50/70 dark:bg-zinc-950/80 rounded-xl border border-amber-200 dark:border-amber-400/20 space-y-1">
+                  <span className="text-[10px] font-mono uppercase tracking-wider text-amber-800 dark:text-[#FFC107] font-bold block">
                     Key Exam Formulas:
                   </span>
                   {doc.keyFormulas.map((f, idx) => (
-                    <div key={idx} className="text-[11px] font-mono text-amber-200">
+                    <div key={idx} className="text-[11px] font-mono text-slate-900 dark:text-amber-200">
                       {f}
                     </div>
                   ))}
@@ -672,9 +672,9 @@ export const AcademicLibrarySection: React.FC = () => {
             </div>
 
             {/* Actions: View in Modal, Download PDF, Target audience */}
-            <div className="pt-6 mt-6 border-t border-white/10 space-y-3">
-              <div className="text-[10px] text-zinc-400 font-medium">
-                <span className="text-zinc-500 font-bold uppercase">Audience:</span> {doc.recommendedFor}
+            <div className="pt-6 mt-6 border-t border-slate-200 dark:border-white/10 space-y-3">
+              <div className="text-[10px] text-slate-500 dark:text-zinc-400 font-medium">
+                <span className="text-slate-600 dark:text-zinc-500 font-bold uppercase">Audience:</span> {doc.recommendedFor}
               </div>
 
               <div className="flex items-center gap-3">
@@ -691,10 +691,10 @@ export const AcademicLibrarySection: React.FC = () => {
                 <a
                   href={doc.filePath}
                   download={doc.filename}
-                  className="py-2.5 px-4 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 border border-white/10"
+                  className="py-2.5 px-4 rounded-xl bg-slate-100 dark:bg-zinc-800 hover:bg-slate-200 dark:hover:bg-zinc-700 text-slate-900 dark:text-white font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 border border-slate-300 dark:border-white/10"
                   title="Download PDF to device"
                 >
-                  <Download className="w-4 h-4 text-[#FFC107]" />
+                  <Download className="w-4 h-4 text-amber-700 dark:text-[#FFC107]" />
                   <span className="hidden sm:inline">Download</span>
                 </a>
               </div>
@@ -705,19 +705,19 @@ export const AcademicLibrarySection: React.FC = () => {
 
       {/* In-App PDF Reader Modal */}
       {activePdfModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-2 sm:p-6 animate-fadeIn">
-          <div className="relative w-full max-w-6xl h-[92vh] bg-zinc-950 border border-white/20 rounded-3xl shadow-2xl flex flex-col overflow-hidden">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 dark:bg-black/80 backdrop-blur-md p-2 sm:p-6 animate-fadeIn">
+          <div className="relative w-full max-w-6xl h-[92vh] bg-white dark:bg-zinc-950 border border-slate-200 dark:border-white/20 rounded-3xl shadow-2xl flex flex-col overflow-hidden">
             {/* Modal Header */}
-            <div className="p-4 sm:p-5 bg-zinc-900 border-b border-white/10 flex items-center justify-between gap-4">
+            <div className="p-4 sm:p-5 bg-slate-50 dark:bg-zinc-900 border-b border-slate-200 dark:border-white/10 flex items-center justify-between gap-4">
               <div className="flex items-center gap-3 overflow-hidden">
                 <div className="w-10 h-10 rounded-xl bg-[#FFC107] text-black font-black flex items-center justify-center shrink-0">
                   <FileText className="w-5 h-5" />
                 </div>
                 <div className="overflow-hidden">
-                  <h3 className="text-base font-bold text-white truncate">
+                  <h3 className="text-base font-bold text-slate-900 dark:text-white truncate">
                     {activePdfModal.title}
                   </h3>
-                  <p className="text-xs text-zinc-400 truncate">
+                  <p className="text-xs text-slate-500 dark:text-zinc-400 truncate">
                     {activePdfModal.code} • {activePdfModal.source}
                   </p>
                 </div>
@@ -727,9 +727,9 @@ export const AcademicLibrarySection: React.FC = () => {
                 <a
                   href={activePdfModal.filePath}
                   download={activePdfModal.filename}
-                  className="px-3 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-bold text-white flex items-center gap-1.5 border border-white/15"
+                  className="px-3 py-1.5 rounded-xl bg-white dark:bg-zinc-800 hover:bg-slate-100 dark:hover:bg-zinc-700 text-xs font-bold text-slate-800 dark:text-white flex items-center gap-1.5 border border-slate-300 dark:border-white/15"
                 >
-                  <Download className="w-3.5 h-3.5 text-[#FFC107]" />
+                  <Download className="w-3.5 h-3.5 text-amber-700 dark:text-[#FFC107]" />
                   <span className="hidden sm:inline">Save</span>
                 </a>
 
@@ -737,15 +737,15 @@ export const AcademicLibrarySection: React.FC = () => {
                   href={activePdfModal.filePath}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-3 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-bold text-white flex items-center gap-1.5 border border-white/15"
+                  className="px-3 py-1.5 rounded-xl bg-white dark:bg-zinc-800 hover:bg-slate-100 dark:hover:bg-zinc-700 text-xs font-bold text-slate-800 dark:text-white flex items-center gap-1.5 border border-slate-300 dark:border-white/15"
                 >
-                  <ExternalLink className="w-3.5 h-3.5 text-[#FFC107]" />
+                  <ExternalLink className="w-3.5 h-3.5 text-amber-700 dark:text-[#FFC107]" />
                   <span className="hidden sm:inline">Open in New Tab</span>
                 </a>
 
                 <button
                   onClick={() => setActivePdfModal(null)}
-                  className="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white cursor-pointer transition-colors"
+                  className="p-1.5 rounded-xl bg-slate-200 dark:bg-white/10 hover:bg-slate-300 dark:hover:bg-white/20 text-slate-800 dark:text-white cursor-pointer transition-colors"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -753,7 +753,7 @@ export const AcademicLibrarySection: React.FC = () => {
             </div>
 
             {/* PDF Embedded View */}
-            <div className="flex-1 bg-zinc-900 relative w-full h-full">
+            <div className="flex-1 bg-slate-100 dark:bg-zinc-900 relative w-full h-full">
               <iframe
                 src={`${activePdfModal.filePath}#toolbar=1&navpanes=1`}
                 title={activePdfModal.title}
@@ -762,9 +762,9 @@ export const AcademicLibrarySection: React.FC = () => {
             </div>
 
             {/* Modal Footer */}
-            <div className="px-5 py-3 bg-zinc-900/90 border-t border-white/10 flex items-center justify-between text-xs text-zinc-400">
+            <div className="px-5 py-3 bg-slate-50 dark:bg-zinc-900/90 border-t border-slate-200 dark:border-white/10 flex items-center justify-between text-xs text-slate-500 dark:text-zinc-400">
               <span>National Institute of Transport & Barrass Marine Engineering Repository</span>
-              <span className="text-[#FFC107] font-bold font-mono">{activePdfModal.filename}</span>
+              <span className="text-amber-700 dark:text-[#FFC107] font-bold font-mono">{activePdfModal.filename}</span>
             </div>
           </div>
         </div>

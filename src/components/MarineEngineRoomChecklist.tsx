@@ -101,28 +101,28 @@ export const MarineEngineRoomChecklist: React.FC = () => {
   const isAllDone = completedCount === current.items.length;
 
   return (
-    <section id="marine-checklists" className="my-8 rounded-3xl bg-zinc-950 p-6 sm:p-8 border border-white/10 shadow-2xl">
+    <section id="marine-checklists" className="my-8 rounded-3xl bg-white dark:bg-zinc-950 p-6 sm:p-8 border border-slate-200 dark:border-white/10 shadow-xl dark:shadow-2xl">
       {/* Header */}
-      <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mb-6 pb-4 border-b border-white/10">
+      <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-200 dark:border-white/10">
         <div className="flex items-center gap-3">
           <div className="w-12 h-12 rounded-2xl bg-[#FFC107] text-black flex items-center justify-center font-black shadow-lg">
             <ClipboardCheck className="w-6 h-6" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-[11px] font-bold text-[#FFC107] uppercase tracking-wider">
+              <span className="text-[11px] font-bold text-amber-700 dark:text-[#FFC107] uppercase tracking-wider">
                 ISM & STCW Operations
               </span>
-              <span className="px-2 py-0.5 rounded text-[10px] font-black bg-blue-500/20 text-blue-300 border border-blue-500/30">
+              <span className="px-2 py-0.5 rounded text-[10px] font-black bg-blue-50 dark:bg-blue-500/20 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-500/30">
                 Audit Verified
               </span>
             </div>
-            <h2 className="text-xl sm:text-2xl font-black text-white editorial-font">
+            <h2 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white editorial-font">
               Marine Engine Room Operational Checklists
             </h2>
           </div>
         </div>
-        <p className="text-xs text-zinc-400 max-w-sm">
+        <p className="text-xs text-slate-600 dark:text-zinc-400 max-w-sm">
           Interactive watchkeeping and emergency response checklists meeting Class 1 Chief Engineer and Port State Control inspection standards.
         </p>
       </div>
@@ -134,7 +134,7 @@ export const MarineEngineRoomChecklist: React.FC = () => {
           className={`p-3 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
             activeChecklist === 'departure'
               ? 'bg-[#FFC107] text-black font-black shadow-lg scale-102'
-              : 'bg-zinc-900 text-zinc-300 hover:bg-zinc-800 border border-white/5'
+              : 'bg-slate-100 dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 hover:bg-slate-200 dark:hover:bg-zinc-800 border border-slate-200 dark:border-white/5'
           }`}
         >
           <Ship className="w-3.5 h-3.5" />
@@ -146,7 +146,7 @@ export const MarineEngineRoomChecklist: React.FC = () => {
           className={`p-3 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
             activeChecklist === 'watch'
               ? 'bg-[#FFC107] text-black font-black shadow-lg scale-102'
-              : 'bg-zinc-900 text-zinc-300 hover:bg-zinc-800 border border-white/5'
+              : 'bg-slate-100 dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 hover:bg-slate-200 dark:hover:bg-zinc-800 border border-slate-200 dark:border-white/5'
           }`}
         >
           <ClipboardCheck className="w-3.5 h-3.5" />
@@ -158,7 +158,7 @@ export const MarineEngineRoomChecklist: React.FC = () => {
           className={`p-3 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
             activeChecklist === 'bunker'
               ? 'bg-[#FFC107] text-black font-black shadow-lg scale-102'
-              : 'bg-zinc-900 text-zinc-300 hover:bg-zinc-800 border border-white/5'
+              : 'bg-slate-100 dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 hover:bg-slate-200 dark:hover:bg-zinc-800 border border-slate-200 dark:border-white/5'
           }`}
         >
           <Flame className="w-3.5 h-3.5" />
@@ -170,7 +170,7 @@ export const MarineEngineRoomChecklist: React.FC = () => {
           className={`p-3 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
             activeChecklist === 'enclosed'
               ? 'bg-[#FFC107] text-black font-black shadow-lg scale-102'
-              : 'bg-zinc-900 text-zinc-300 hover:bg-zinc-800 border border-white/5'
+              : 'bg-slate-100 dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 hover:bg-slate-200 dark:hover:bg-zinc-800 border border-slate-200 dark:border-white/5'
           }`}
         >
           <ShieldCheck className="w-3.5 h-3.5" />
@@ -182,7 +182,7 @@ export const MarineEngineRoomChecklist: React.FC = () => {
           className={`p-3 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
             activeChecklist === 'blackout'
               ? 'bg-[#FFC107] text-black font-black shadow-lg scale-102'
-              : 'bg-zinc-900 text-zinc-300 hover:bg-zinc-800 border border-white/5'
+              : 'bg-slate-100 dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 hover:bg-slate-200 dark:hover:bg-zinc-800 border border-slate-200 dark:border-white/5'
           }`}
         >
           <AlertOctagon className="w-3.5 h-3.5" />
@@ -191,22 +191,22 @@ export const MarineEngineRoomChecklist: React.FC = () => {
       </div>
 
       {/* Progress & Title Bar */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 p-4 bg-zinc-900/80 rounded-2xl border border-white/10 mb-4">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 p-4 bg-slate-50 dark:bg-zinc-900/80 rounded-2xl border border-slate-200 dark:border-white/10 mb-4">
         <div>
-          <h3 className="text-base font-black text-white">{current.title}</h3>
-          <p className="text-xs text-zinc-400 mt-0.5">{current.subtitle}</p>
+          <h3 className="text-base font-black text-slate-900 dark:text-white">{current.title}</h3>
+          <p className="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">{current.subtitle}</p>
         </div>
 
         <div className="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-end">
           <div className="text-xs font-bold">
-            <span className={isAllDone ? 'text-emerald-400 font-black' : 'text-[#FFC107]'}>
+            <span className={isAllDone ? 'text-emerald-700 dark:text-emerald-400 font-black' : 'text-amber-700 dark:text-[#FFC107]'}>
               {completedCount} / {current.items.length} Completed
             </span>
           </div>
 
           <button
             onClick={resetCurrentChecklist}
-            className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-zinc-400 hover:text-white transition-colors cursor-pointer"
+            className="p-1.5 rounded-lg bg-white dark:bg-white/5 hover:bg-slate-100 dark:hover:bg-white/10 text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-transparent transition-colors cursor-pointer"
             title="Reset Checklist"
           >
             <RotateCcw className="w-4 h-4" />
@@ -224,19 +224,19 @@ export const MarineEngineRoomChecklist: React.FC = () => {
               onClick={() => toggleItem(item.id)}
               className={`p-3.5 rounded-xl border transition-all cursor-pointer flex items-start gap-3 ${
                 isDone
-                  ? 'bg-emerald-950/20 border-emerald-500/30 text-zinc-300'
-                  : 'bg-black/50 border-white/5 hover:border-white/20 text-white'
+                  ? 'bg-emerald-50 dark:bg-emerald-950/20 border-emerald-300 dark:border-emerald-500/30 text-slate-600 dark:text-zinc-300'
+                  : 'bg-slate-50/70 dark:bg-black/50 border-slate-200 dark:border-white/5 hover:border-amber-400 dark:hover:border-white/20 text-slate-900 dark:text-white'
               }`}
             >
-              <button className="mt-0.5 shrink-0 text-[#FFC107]">
-                {isDone ? <CheckSquare className="w-4 h-4 text-emerald-400" /> : <Square className="w-4 h-4 text-zinc-500" />}
+              <button className="mt-0.5 shrink-0 text-amber-700 dark:text-[#FFC107]">
+                {isDone ? <CheckSquare className="w-4 h-4 text-emerald-700 dark:text-emerald-400" /> : <Square className="w-4 h-4 text-slate-400 dark:text-zinc-500" />}
               </button>
 
               <div className="flex-1 min-w-0">
-                <span className={`text-xs font-bold block ${isDone ? 'line-through text-zinc-500' : 'text-zinc-200'}`}>
+                <span className={`text-xs font-bold block ${isDone ? 'line-through text-slate-400 dark:text-zinc-500' : 'text-slate-800 dark:text-zinc-200'}`}>
                   {item.text}
                 </span>
-                <span className="text-[11px] text-zinc-400 mt-0.5 block italic">
+                <span className="text-[11px] text-slate-500 dark:text-zinc-400 mt-0.5 block italic">
                   {item.hint}
                 </span>
               </div>

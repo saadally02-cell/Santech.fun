@@ -154,26 +154,26 @@ export const MarineExamPrepQuiz: React.FC = () => {
   };
 
   return (
-    <section id="marine-quiz" className="my-8 rounded-3xl bg-zinc-950 p-6 sm:p-8 border border-white/10 shadow-2xl">
-      <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mb-6 pb-4 border-b border-white/10">
+    <section id="marine-quiz" className="my-8 rounded-3xl bg-white dark:bg-zinc-950 p-6 sm:p-8 border border-slate-200 dark:border-white/10 shadow-xl dark:shadow-2xl">
+      <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-200 dark:border-white/10">
         <div>
           <div className="flex items-center gap-2">
-            <span className="text-[11px] font-bold text-[#FFC107] uppercase tracking-wider">
+            <span className="text-[11px] font-bold text-amber-700 dark:text-[#FFC107] uppercase tracking-wider">
               MEO Class 1, 2 & 4 Exam Prep
             </span>
-            <span className="px-2 py-0.5 rounded text-[10px] font-black bg-amber-500/20 text-[#FFC107] border border-amber-500/30">
+            <span className="px-2 py-0.5 rounded text-[10px] font-black bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-[#FFC107] border border-amber-300 dark:border-amber-500/30">
               TASAC, UK MCA & STCW Standards
             </span>
           </div>
-          <h2 className="text-xl sm:text-2xl font-black text-white editorial-font">
+          <h2 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white editorial-font">
             Marine Engineering & Naval Architecture Examination Quiz
           </h2>
         </div>
 
         {!quizFinished && (
           <div className="text-right">
-            <span className="text-xs text-zinc-400">Question:</span>
-            <div className="text-sm font-black text-[#FFC107]">
+            <span className="text-xs text-slate-500 dark:text-zinc-400">Question:</span>
+            <div className="text-sm font-black text-amber-700 dark:text-[#FFC107]">
               {currentIndex + 1} / {QUESTIONS.length}
             </div>
           </div>
@@ -181,13 +181,13 @@ export const MarineExamPrepQuiz: React.FC = () => {
       </div>
 
       {quizFinished ? (
-        <div className="p-8 text-center bg-zinc-900/90 rounded-2xl border border-white/10 space-y-4 max-w-xl mx-auto">
-          <Award className="w-16 h-16 text-[#FFC107] mx-auto animate-bounce" />
-          <h3 className="text-2xl font-black text-white">Examination Completed!</h3>
-          <p className="text-sm text-zinc-300">
-            Final Score: <span className="text-[#FFC107] font-black text-lg">{score}</span> of <span className="font-bold">{QUESTIONS.length}</span> ({Math.round((score / QUESTIONS.length) * 100)}%)
+        <div className="p-8 text-center bg-slate-50 dark:bg-zinc-900/90 rounded-2xl border border-slate-200 dark:border-white/10 space-y-4 max-w-xl mx-auto">
+          <Award className="w-16 h-16 text-amber-600 dark:text-[#FFC107] mx-auto animate-bounce" />
+          <h3 className="text-2xl font-black text-slate-900 dark:text-white">Examination Completed!</h3>
+          <p className="text-sm text-slate-700 dark:text-zinc-300">
+            Final Score: <span className="text-amber-700 dark:text-[#FFC107] font-black text-lg">{score}</span> of <span className="font-bold">{QUESTIONS.length}</span> ({Math.round((score / QUESTIONS.length) * 100)}%)
           </p>
-          <p className="text-xs text-zinc-400">
+          <p className="text-xs text-slate-600 dark:text-zinc-400">
             {score >= 6
               ? 'Outstanding performance! You have demonstrated strong competency in STCW watchkeeping, diesel thermodynamics, ship stability, and drydocking safety.'
               : 'Continue reviewing our modules on Main Propulsion, Naval Architecture, and MARPOL Regulations to sharpen your technical scores.'}
@@ -203,12 +203,12 @@ export const MarineExamPrepQuiz: React.FC = () => {
       ) : (
         <div className="space-y-6">
           {/* Question Card */}
-          <div className="bg-zinc-900/80 rounded-2xl p-6 border border-white/10 space-y-4">
-            <span className="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-white/5 text-[#FFC107] border border-white/10">
+          <div className="bg-slate-50 dark:bg-zinc-900/80 rounded-2xl p-6 border border-slate-200 dark:border-white/10 space-y-4">
+            <span className="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-amber-100 dark:bg-white/5 text-amber-800 dark:text-[#FFC107] border border-amber-300 dark:border-white/10">
               {currentQ.category}
             </span>
 
-            <h3 className="text-base sm:text-lg font-black text-white leading-relaxed">
+            <h3 className="text-base sm:text-lg font-black text-slate-900 dark:text-white leading-relaxed">
               {currentQ.question}
             </h3>
 
@@ -217,15 +217,15 @@ export const MarineExamPrepQuiz: React.FC = () => {
               {currentQ.options.map((opt, idx) => {
                 const isSelected = selectedOption === idx;
                 const isCorrect = idx === currentQ.correctAnswer;
-                let btnStyle = 'bg-black/50 border-white/10 hover:border-[#FFC107]/50 text-zinc-200';
+                let btnStyle = 'bg-white dark:bg-black/50 border-slate-200 dark:border-white/10 hover:border-amber-400 dark:hover:border-[#FFC107]/50 text-slate-800 dark:text-zinc-200';
 
                 if (selectedOption !== null) {
                   if (isCorrect) {
-                    btnStyle = 'bg-emerald-500/20 border-emerald-500 text-emerald-200 font-bold';
+                    btnStyle = 'bg-emerald-50 dark:bg-emerald-500/20 border-emerald-500 text-emerald-900 dark:text-emerald-200 font-bold';
                   } else if (isSelected) {
-                    btnStyle = 'bg-rose-500/20 border-rose-500 text-rose-200 font-bold';
+                    btnStyle = 'bg-rose-50 dark:bg-rose-500/20 border-rose-500 text-rose-900 dark:text-rose-200 font-bold';
                   } else {
-                    btnStyle = 'bg-black/30 border-white/5 text-zinc-500 opacity-60';
+                    btnStyle = 'bg-slate-100 dark:bg-black/30 border-slate-200 dark:border-white/5 text-slate-400 dark:text-zinc-500 opacity-60';
                   }
                 }
 
@@ -238,10 +238,10 @@ export const MarineExamPrepQuiz: React.FC = () => {
                   >
                     <span>{opt}</span>
                     {selectedOption !== null && isCorrect && (
-                      <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 ml-2" />
+                      <CheckCircle2 className="w-4 h-4 text-emerald-700 dark:text-emerald-400 shrink-0 ml-2" />
                     )}
                     {selectedOption !== null && isSelected && !isCorrect && (
-                      <XCircle className="w-4 h-4 text-rose-400 shrink-0 ml-2" />
+                      <XCircle className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0 ml-2" />
                     )}
                   </button>
                 );
@@ -250,8 +250,8 @@ export const MarineExamPrepQuiz: React.FC = () => {
 
             {/* Explanation box */}
             {showExplanation && (
-              <div className="mt-4 p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs text-zinc-300 space-y-1">
-                <div className="flex items-center gap-2 text-amber-300 font-black">
+              <div className="mt-4 p-4 rounded-xl bg-amber-50 dark:bg-amber-500/10 border border-amber-300 dark:border-amber-500/30 text-xs text-slate-700 dark:text-zinc-300 space-y-1">
+                <div className="flex items-center gap-2 text-amber-800 dark:text-amber-300 font-black">
                   <HelpCircle className="w-4 h-4" />
                   <span>Technical Examiner Note:</span>
                 </div>
